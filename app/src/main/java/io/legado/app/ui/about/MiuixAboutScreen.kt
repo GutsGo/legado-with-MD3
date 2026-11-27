@@ -363,6 +363,8 @@ private fun AboutContent(
                         .fillParentMaxHeight()
                         .padding(bottom = scrollPadding.calculateBottomPadding()),
                 ) {
+                    // stringResource 是 @Composable，不能在 onClick 这种普通 lambda 里调用，先在这里取值
+                    val githubUrl = stringResource(R.string.github_url)
                     Card(
                         modifier = Modifier
                             .then(
@@ -398,7 +400,7 @@ private fun AboutContent(
                             endActions = {
                                 ValueText("GitHub")
                             },
-                            onClick = { onIntent(AboutIntent.OpenUrl("https://github.com/HapeLee/legado-with-MD3")) },
+                            onClick = { onIntent(AboutIntent.OpenUrl(githubUrl)) },
                         )
                     }
 

@@ -24,7 +24,11 @@ object AppUpdateGitHub : AppUpdate.AppUpdateInterface {
 
     private val otherSettingsGateway get() = org.koin.core.context.GlobalContext.get().get<io.legado.app.domain.gateway.OtherSettingsGateway>()
 
-    private const val repoPath = "HapeLee/legado-with-MD3"
+    /**
+     * 更新来源仓库。这是 fork：清单（raw.githubusercontent.com/<repoPath>/update-manifests/）、
+     * GitHub API 和按 tag 查历史更新日志都以它为准，必须和 CI 发布的目标仓库一致。
+     */
+    private const val repoPath = "GutsGo/legado-with-MD3"
     private const val githubApiBaseUrl = "https://api.github.com/repos/$repoPath/releases"
     private const val manifestTimeoutMillis = 2500L
     private const val checkTimeoutMillis = 15000L
