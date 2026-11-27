@@ -4,6 +4,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -38,6 +39,7 @@ import androidx.compose.ui.text.style.BaselineShift
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -71,13 +73,20 @@ fun HtmlContent(
     onImageClick: (click: String) -> Unit = {},
     onImageLongClick: (source: String) -> Unit = {},
     imageModel: (String) -> Any? = { it },
+    paragraphSpacing: Dp = 0.dp,
 ) {
     val document = remember(html) { HtmlParser.parse(html) }
     val linkColor = LegadoTheme.colorScheme.primary
 
     BoxWithConstraints(modifier = modifier) {
         val availableWidthPx = constraints.maxWidth
-        Column {
+        Column(
+            verticalArrangement = if (paragraphSpacing > 0.dp) {
+                Arrangement.spacedBy(paragraphSpacing)
+            } else {
+                Arrangement.Top
+            },
+        ) {
             document.paragraphs.forEachIndexed { paragraphIndex, paragraph ->
                 HtmlParagraphContent(
                     paragraph = paragraph,

@@ -26,7 +26,7 @@ by appCtx.getSharedPreferences("local", Context.MODE_PRIVATE) {
     private const val HTTP_TTS_VERSION = 6
     private const val TXT_TOC_RULE_VERSION = 4
     private const val RSS_SOURCE_VERSION = 6
-    private const val DICT_RULE_VERSION = 3
+    private const val DICT_RULE_VERSION = 4
 
     private val localPreferencesRepository: SettingsRepository
         by lazy { get(SettingsRepository::class.java) }
