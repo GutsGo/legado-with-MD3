@@ -42,7 +42,14 @@ enum class MangaTranslateEngine {
 /** Resolves [MangaTranslateEngine.FOLLOW_SETTINGS] against the global translation provider. */
 fun MangaTranslationSettings.resolvedEngine(globalProvider: String): MangaTranslateEngine = when (textEngine) {
     MangaTranslateEngine.FOLLOW_SETTINGS ->
-        if (globalProvider == TranslationConstants.PROVIDER_GOOGLE) MangaTranslateEngine.GOOGLE else MangaTranslateEngine.AI
+        // Index-Translate 暂未接入漫画的 OCR/回填链路；避免误用未配置的 AI 预设，文本阶段回退 Google。
+        if (globalProvider == TranslationConstants.PROVIDER_GOOGLE ||
+            globalProvider == TranslationConstants.PROVIDER_INDEX_TRANSLATE
+        ) {
+            MangaTranslateEngine.GOOGLE
+        } else {
+            MangaTranslateEngine.AI
+        }
     else -> textEngine
 }
 

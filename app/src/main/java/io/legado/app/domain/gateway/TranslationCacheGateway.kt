@@ -6,18 +6,26 @@ import io.legado.app.data.entities.TranslationCache
 import java.io.File
 
 interface TranslationCacheGateway {
-    fun getCacheFile(book: Book, bookChapter: BookChapter, targetLanguage: String): File
+    fun getCacheFile(
+        book: Book,
+        bookChapter: BookChapter,
+        targetLanguage: String,
+        provider: String? = null
+    ): File
+
     suspend fun readTranslation(
         book: Book,
         bookChapter: BookChapter,
-        targetLanguage: String
+        targetLanguage: String,
+        provider: String? = null
     ): String?
 
     suspend fun writeTranslation(
         book: Book,
         bookChapter: BookChapter,
         targetLanguage: String,
-        content: String
+        content: String,
+        provider: String? = null
     )
 
     suspend fun deleteTranslation(book: Book, bookChapter: BookChapter, targetLanguage: String)

@@ -22,6 +22,7 @@ import io.legado.app.domain.gateway.MangaExportGateway
 import io.legado.app.domain.gateway.OtherSettingsGateway
 import io.legado.app.domain.gateway.ReadSettingsGateway
 import io.legado.app.domain.gateway.TranslationSettingsGateway
+import io.legado.app.domain.model.TranslationConstants
 import io.legado.app.domain.model.settings.BookExportSettings
 import io.legado.app.exception.NoStackTraceException
 import io.legado.app.help.AppWebDav
@@ -379,7 +380,10 @@ class ExportBookService : BaseService(), KoinComponent {
     private suspend fun hasAnyTranslatedChapter(book: Book, targetLanguage: String): Boolean {
         val chapters = appDb.bookChapterDao.getChapterList(book.bookUrl)
         return chapters.any { chapter ->
-            translationCacheRepository.getCacheFile(book, chapter, targetLanguage).exists()
+            val provider = translationSettingsGateway.currentSettings.provider
+            translationCacheRepository.getCacheFile(book, chapter, targetLanguage, provider).exists() ||
+                (provider != TranslationConstants.PROVIDER_INDEX_TRANSLATE &&
+                    translationCacheRepository.getCacheFile(book, chapter, targetLanguage).exists())
         }
     }
 
@@ -434,7 +438,12 @@ class ExportBookService : BaseService(), KoinComponent {
         val targetLanguage = currentTargetLanguage
         val content = when (source) {
             ContentSource.Original -> BookHelp.getContent(book, chapter)
-            ContentSource.Translation -> translationCacheRepository.readTranslation(book, chapter, targetLanguage)
+            ContentSource.Translation -> translationCacheRepository.readTranslation(
+                book,
+                chapter,
+                targetLanguage,
+                translationSettingsGateway.currentSettings.provider,
+            )
         }
         val processedContent = MixedContentSegments.toPlainText(contentProcessor
             .getContent(
@@ -681,7 +690,12 @@ class ExportBookService : BaseService(), KoinComponent {
         }.mapAsyncIndexed(threads) { index, chapter ->
             val content = when (source) {
                 ContentSource.Original -> BookHelp.getContent(book, chapter)
-                ContentSource.Translation -> translationCacheRepository.readTranslation(book, chapter, targetLanguage)
+                ContentSource.Translation -> translationCacheRepository.readTranslation(
+                book,
+                chapter,
+                targetLanguage,
+                translationSettingsGateway.currentSettings.provider,
+            )
             }
             // For translation source, don't extract images (skip fixPic)
             val (contentFix, resources) = if (source == ContentSource.Translation) {

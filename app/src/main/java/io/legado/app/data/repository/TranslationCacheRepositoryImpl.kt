@@ -5,6 +5,7 @@ import io.legado.app.data.entities.Book
 import io.legado.app.data.entities.BookChapter
 import io.legado.app.data.entities.TranslationCache
 import io.legado.app.domain.gateway.TranslationCacheGateway
+import io.legado.app.domain.model.TranslationConstants
 import io.legado.app.help.book.BookHelp
 import io.legado.app.utils.MD5Utils
 import kotlinx.coroutines.Dispatchers
@@ -16,12 +17,39 @@ class TranslationCacheRepositoryImpl : TranslationCacheGateway {
     private val cacheDir: File = File(BookHelp.cachePath)
     private val gson = Gson()
 
-    override fun getCacheFile(book: Book, bookChapter: BookChapter, targetLanguage: String): File {
+    override fun getCacheFile(
+        book: Book,
+        bookChapter: BookChapter,
+        targetLanguage: String,
+        provider: String?
+    ): File {
         val bookFolder = File(cacheDir, book.getFolderName())
         // getFileName() returns "{index}-{titleMD5}.nb", remove .nb to avoid double extension
         val chapterFileName = bookChapter.getFileName().removeSuffix(".nb")
-        val translationFileName = "$chapterFileName.$targetLanguage.nb"
+        val providerSuffix = provider?.takeIf { it.isNotBlank() }?.let { ".$it" }.orEmpty()
+        val translationFileName = "$chapterFileName.$targetLanguage$providerSuffix.nb"
         return File(bookFolder, translationFileName)
+    }
+
+    /**
+     * 找一个可读的整章译文。
+     *
+     * Index-Translate 上线后整章缓存按 provider 分文件；旧的无 provider 文件只在
+     * 非 Index 引擎下作为兼容回退，避免把 Google 的旧译文当成 Index 的结果。
+     */
+    private fun resolveReadFile(
+        book: Book,
+        bookChapter: BookChapter,
+        targetLanguage: String,
+        provider: String?
+    ): File? {
+        val primary = getCacheFile(book, bookChapter, targetLanguage, provider)
+        if (primary.exists()) return primary
+        if (provider != null && provider != TranslationConstants.PROVIDER_INDEX_TRANSLATE) {
+            val legacy = getCacheFile(book, bookChapter, targetLanguage, null)
+            if (legacy.exists()) return legacy
+        }
+        return null
     }
 
     private fun getChunkFile(book: Book, bookChapter: BookChapter, targetLanguage: String): File {
@@ -33,24 +61,22 @@ class TranslationCacheRepositoryImpl : TranslationCacheGateway {
     override suspend fun readTranslation(
         book: Book,
         bookChapter: BookChapter,
-        targetLanguage: String
+        targetLanguage: String,
+        provider: String?
     ): String? = withContext(Dispatchers.IO) {
-        val cacheFile = getCacheFile(book, bookChapter, targetLanguage)
-        if (cacheFile.exists()) {
-            val content = cacheFile.readText()
-            content.ifEmpty { null }
-        } else {
-            null
-        }
+        val cacheFile = resolveReadFile(book, bookChapter, targetLanguage, provider)
+            ?: return@withContext null
+        cacheFile.readText().ifEmpty { null }
     }
 
     override suspend fun writeTranslation(
         book: Book,
         bookChapter: BookChapter,
         targetLanguage: String,
-        content: String
+        content: String,
+        provider: String?
     ) = withContext(Dispatchers.IO) {
-        val cacheFile = getCacheFile(book, bookChapter, targetLanguage)
+        val cacheFile = getCacheFile(book, bookChapter, targetLanguage, provider)
         cacheFile.parentFile?.mkdirs()
         cacheFile.writeText(content)
     }
@@ -60,8 +86,12 @@ class TranslationCacheRepositoryImpl : TranslationCacheGateway {
         bookChapter: BookChapter,
         targetLanguage: String
     ) = withContext(Dispatchers.IO) {
-        val cacheFile = getCacheFile(book, bookChapter, targetLanguage)
-        cacheFile.delete()
+        val bookFolder = File(cacheDir, book.getFolderName())
+        val chapterFileName = bookChapter.getFileName().removeSuffix(".nb")
+        val prefix = "$chapterFileName.$targetLanguage"
+        bookFolder.listFiles()
+            ?.filter { it.isFile && it.name.startsWith("$prefix.") && it.name.endsWith(".nb") }
+            ?.forEach { it.delete() }
         clearChunkCacheForChapter(book, bookChapter, targetLanguage)
         Unit
     }
@@ -69,7 +99,9 @@ class TranslationCacheRepositoryImpl : TranslationCacheGateway {
     override suspend fun deleteTranslationForBook(book: Book, targetLanguage: String) = withContext(Dispatchers.IO) {
         val bookFolder = File(cacheDir, book.getFolderName())
         if (bookFolder.exists()) {
-            bookFolder.listFiles()?.filter { it.name.endsWith(".$targetLanguage.nb") }?.forEach { it.delete() }
+            bookFolder.listFiles()
+                ?.filter { it.isFile && it.name.contains(".$targetLanguage.") && it.name.endsWith(".nb") }
+                ?.forEach { it.delete() }
         }
         clearChunkCacheForBook(book, targetLanguage)
         Unit

@@ -17,6 +17,7 @@ import io.legado.app.ui.widget.components.AppScaffold
 import io.legado.app.ui.widget.components.SplicedColumnGroup
 import io.legado.app.ui.widget.components.settingItem.ClickableSettingItem
 import io.legado.app.ui.widget.components.settingItem.DropdownListSettingItem
+import io.legado.app.ui.widget.components.settingItem.SettingItem
 import io.legado.app.ui.widget.components.settingItem.SliderSettingItem
 import io.legado.app.ui.widget.components.topbar.GlassMediumFlexibleTopAppBar
 import io.legado.app.ui.widget.components.topbar.GlassTopAppBarDefaults
@@ -74,6 +75,14 @@ fun TranslationConfigScreen(
                             entryValues = TranslationConstants.providerValues.toTypedArray(),
                             onValueChange = { onIntent(TranslationConfigIntent.SetProvider(it)) },
                         )
+                    }
+                    if (settings.provider == TranslationConstants.PROVIDER_INDEX_TRANSLATE) {
+                        SearchableSetting("translation.index_translate") {
+                            SettingItem(
+                                title = stringResource(R.string.translation_index_translate_title),
+                                description = stringResource(R.string.translation_index_translate_summary),
+                            )
+                        }
                     }
                 }
             }

@@ -1,39 +1,10 @@
 package io.legado.app.ui.book.read
 
 import android.content.Context
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Chat
-import androidx.compose.material.icons.automirrored.filled.List
-import androidx.compose.material.icons.automirrored.filled.Login
-import androidx.compose.material.icons.automirrored.filled.Toc
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.Block
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.Brightness6
-import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.Comment
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Extension
-import androidx.compose.material.icons.filled.Face
-import androidx.compose.material.icons.filled.FindReplace
-import androidx.compose.material.icons.filled.Groups
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Payment
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.RecordVoiceOver
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.SkipNext
-import androidx.compose.material.icons.filled.SkipPrevious
-import androidx.compose.material.icons.filled.SmartToy
-import androidx.compose.material.icons.filled.SwapHoriz
-import androidx.compose.material.icons.filled.TableRows
-import androidx.compose.material.icons.filled.Translate
-import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.ui.graphics.vector.ImageVector
 import io.legado.app.R
+import io.legado.app.domain.model.isTranslatable
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 
 /**
  * 阅读菜单按钮注册表：顶栏、浮动图标行、底栏三处共用的唯一事实来源。
@@ -112,6 +83,8 @@ internal fun isReadMenuActionApplicable(id: String, state: ReadBookUiState): Boo
     "edit_source", "disable_source" -> !state.isLocalBook
     "toc_rule" -> state.isLocalBook && state.isLocalTxt
     "charset" -> state.isLocalBook
+    // 中文书翻成中文、或正文本身就是双语的书不提供翻译入口。
+    "translate" -> state.translationEligibility.isTranslatable
     else -> true
 }
 
@@ -130,164 +103,164 @@ internal fun readMenuActionScopeLabelRes(id: String): Int? = when (id) {
 internal fun topBarActionButtonInfos(context: Context): List<ReadMenuButtonInfo> = listOf(
     ReadMenuButtonInfo(
         "download",
-        Icons.Default.CloudDownload,
+        AppSymbols.CloudDownload,
         context.getString(R.string.offline_cache),
     ),
     ReadMenuButtonInfo(
         "refresh",
-        Icons.Default.Refresh,
+        AppSymbols.Refresh,
         context.getString(R.string.menu_refresh),
     ),
     ReadMenuButtonInfo(
         "change_source",
-        Icons.Default.SwapHoriz,
+        AppSymbols.SwapHoriz,
         context.getString(R.string.change_origin),
     ),
     ReadMenuButtonInfo(
         "audio_download",
-        Icons.Default.Download,
+        AppSymbols.Download,
         context.getString(R.string.read_aloud_audio_download_entry),
     ),
     ReadMenuButtonInfo(
         "source_custom_button",
-        Icons.Default.Extension,
+        AppSymbols.Extension,
         context.getString(R.string.custom_button),
     ),
     ReadMenuButtonInfo(
         "toc_rule",
-        Icons.AutoMirrored.Filled.Toc,
+        AppSymbols.Toc,
         context.getString(R.string.txt_toc_rule),
     ),
     ReadMenuButtonInfo(
         "charset",
-        Icons.Default.Translate,
+        AppSymbols.Translate,
         context.getString(R.string.set_charset),
     ),
     ReadMenuButtonInfo(
         "source_login",
-        Icons.AutoMirrored.Filled.Login,
+        AppSymbols.Login,
         context.getString(R.string.login),
     ),
     ReadMenuButtonInfo(
         "source_pay",
-        Icons.Default.Payment,
+        AppSymbols.Payment,
         context.getString(R.string.chapter_pay),
     ),
     ReadMenuButtonInfo(
         "edit_source",
-        Icons.Default.Edit,
+        AppSymbols.Edit,
         context.getString(R.string.edit_source),
     ),
     ReadMenuButtonInfo(
         "disable_source",
-        Icons.Default.Block,
+        AppSymbols.Block,
         context.getString(R.string.disable_source),
     ),
 )
 
 /** 共享图标池（[ReadBookButtonIds]）的图标与文案。 */
 internal fun readMenuButtonInfos(context: Context): List<ReadMenuButtonInfo> = listOf(
-    ReadMenuButtonInfo("search", Icons.Default.Search, context.getString(R.string.search_content)),
+    ReadMenuButtonInfo("search", AppSymbols.Search, context.getString(R.string.search_content)),
     ReadMenuButtonInfo(
         "auto_page",
-        Icons.Default.PlayArrow,
+        AppSymbols.PlayArrow,
         context.getString(R.string.auto_next_page),
     ),
     ReadMenuButtonInfo(
         "catalog",
-        Icons.AutoMirrored.Filled.List,
+        AppSymbols.List,
         context.getString(R.string.chapter_list),
     ),
     ReadMenuButtonInfo(
         "read_aloud",
-        Icons.Default.RecordVoiceOver,
+        AppSymbols.RecordVoiceOver,
         context.getString(R.string.read_aloud),
     ),
-    ReadMenuButtonInfo("setting", Icons.Default.Settings, context.getString(R.string.setting)),
-    ReadMenuButtonInfo("addBookmark", Icons.Default.Bookmark, context.getString(R.string.bookmark)),
+    ReadMenuButtonInfo("setting", AppSymbols.Settings, context.getString(R.string.setting)),
+    ReadMenuButtonInfo("addBookmark", AppSymbols.Bookmark, context.getString(R.string.bookmark)),
     ReadMenuButtonInfo(
         "theme",
-        Icons.Default.Brightness6,
+        AppSymbols.Brightness6,
         context.getString(R.string.day_night_switch),
     ),
     ReadMenuButtonInfo(
         "eye_protection",
-        Icons.Default.Visibility,
+        AppSymbols.Visibility,
         context.getString(R.string.eye_protection),
     ),
     ReadMenuButtonInfo(
         "prev_chapter",
-        Icons.Default.SkipPrevious,
+        AppSymbols.SkipPrevious,
         context.getString(R.string.previous_chapter),
     ),
     ReadMenuButtonInfo(
         "next_chapter",
-        Icons.Default.SkipNext,
+        AppSymbols.SkipNext,
         context.getString(R.string.next_chapter),
     ),
     ReadMenuButtonInfo(
         "replace",
-        Icons.Default.FindReplace,
+        AppSymbols.FindReplace,
         context.getString(R.string.text_processing),
     ),
     ReadMenuButtonInfo(
         "replace_badge",
-        Icons.Default.FindReplace,
+        AppSymbols.FindReplace,
         context.getString(R.string.text_processing),
     ),
     ReadMenuButtonInfo(
         "translate",
-        Icons.Default.Translate,
+        AppSymbols.Translate,
         context.getString(R.string.translate),
     ),
     ReadMenuButtonInfo(
         "refresh_current",
-        Icons.Default.Refresh,
+        AppSymbols.Refresh,
         context.getString(R.string.menu_refresh_dur),
     ),
     ReadMenuButtonInfo(
         "bubble_style",
-        Icons.Default.Comment,
+        AppSymbols.Comment,
         context.getString(R.string.bubble_config),
     ),
     ReadMenuButtonInfo(
         "ai_chat",
-        Icons.AutoMirrored.Filled.Chat,
+        AppSymbols.Chat,
         context.getString(R.string.ai_chat),
     ),
     ReadMenuButtonInfo(
         "ai_summary",
-        Icons.Default.AutoAwesome,
+        AppSymbols.AutoAwesome,
         context.getString(R.string.ai_chapter_summary),
     ),
     ReadMenuButtonInfo(
         "ai_rewrite",
-        Icons.Default.Edit,
+        AppSymbols.Edit,
         context.getString(R.string.ai_text_rewrite),
     ),
     ReadMenuButtonInfo(
         "multi_role_read",
-        Icons.Default.Groups,
+        AppSymbols.Groups,
         context.getString(R.string.use_multi_speaker),
     ),
     ReadMenuButtonInfo(
         "multi_role_cast",
-        Icons.Default.Face,
+        AppSymbols.Face,
         context.getString(R.string.multi_role_cast),
     ),
     ReadMenuButtonInfo(
         "cast_table",
-        Icons.Default.TableRows,
+        AppSymbols.TableRows,
         context.getString(R.string.book_voice_casting),
     ),
     ReadMenuButtonInfo(
         "ai_cast",
-        Icons.Default.SmartToy,
+        AppSymbols.SmartToy,
         context.getString(R.string.ai_cast_roles),
     ),
     ReadMenuButtonInfo(
         "more_actions",
-        Icons.Default.MoreVert,
+        AppSymbols.MoreVert,
         context.getString(R.string.more_actions),
     ),
 )
@@ -400,6 +373,7 @@ internal fun buildReadMenuActionDefs(
             isActive = isActive,
             onClick = onClick,
             onLongClick = onLongClick,
+            applicable = isReadMenuActionApplicable(info.id, state),
         )
     }
     return listOf(
@@ -471,6 +445,9 @@ internal fun buildReadMenuActionDefs(
             },
         ) {
             onIntent(ReadBookIntent.ToggleTranslation)
+            // 立即收起菜单，让正文区的「正在翻译」胶囊可见；否则只看到按钮高亮，
+            // 网络返回前没有任何进度感。
+            onIntent(ReadBookIntent.HideMenu)
         },
         def("refresh_current") {
             onIntent(ReadBookIntent.RefreshCurrentChapter)

@@ -50,6 +50,7 @@ internal fun FloatingIconRow(
         state.isReadAloudRunning,
         state.isAutoPage,
         state.translationMode,
+        state.translationEligibility,
         state.useReplaceRule,
         state.useMultiSpeaker,
         state.multiRoleCast,

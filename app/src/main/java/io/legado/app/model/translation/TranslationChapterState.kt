@@ -33,3 +33,19 @@ data class TranslationChapterState(
     val translatedContent: String? = null,
     val errorMessage: String? = null
 )
+
+/**
+ * UI 侧只读的翻译进度快照（放在 model 层，供 VM / Compose 共用）。
+ *
+ * [totalChunks] 为 0 表示分块还没算出来：此时状态是「正在准备/正在首次请求」，
+ * 胶囊显示不确定进度而不是 0%。
+ */
+data class TranslationChapterProgress(
+    val status: TranslationChapterStatus = TranslationChapterStatus.Idle,
+    val currentChunk: Int = 0,
+    val totalChunks: Int = 0,
+) {
+    val isActive: Boolean
+        get() = status == TranslationChapterStatus.Translating ||
+                status == TranslationChapterStatus.Thinking
+}
