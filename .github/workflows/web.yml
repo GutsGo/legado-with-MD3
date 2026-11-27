@@ -3,8 +3,9 @@ name: Build Web
 on:
   push:
     branches:
-      # 本仓库默认分支是 main；原写 master 导致下面的「自动提交产物」步骤从未触发过。
-      - main
+      # 本仓库的构建分支是 dev，web 产物要提交回 dev，
+      # 否则 dev 上的 APK 一直打包的是旧 assets/web/vue。
+      - dev
     paths:
       - '**/modules/web/**'
   pull_request:

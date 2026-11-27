@@ -9,7 +9,9 @@ permissions:
 
 jobs:
   release:
-    if: github.actor == 'HapeLee' && github.ref == 'refs/heads/main'
+    # 本仓库是 fork：没有上游维护者账号，门禁改为仓库归属判断；
+    # 分支不设限，dev 上手动 dispatch 也能发版。
+    if: github.repository == 'GutsGo/legado-with-MD3'
     uses: ./.github/workflows/auto-release.yml
     with:
       publish: true

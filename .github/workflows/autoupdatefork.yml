@@ -1,26 +1,34 @@
-#更新fork
+#同步上游到 dev
 name: update fork
 
-on: 
+on:
   schedule:
-    - cron: '0 16 * * *' #0点定时任务
+    - cron: '0 16 * * *' # 北京时间 0 点
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    if: ${{ github.event.repository.owner.id == github.event.sender.id && github.actor != 'gedoor' }}
+    # 只在仓库 owner 自己触发时跑；别人 fork 出去不会互相干扰
+    if: ${{ github.event.repository.owner.id == github.event.sender.id }}
     steps:
-    - name: Checkout
-      uses: actions/checkout@v5
-    - name: Set env
-      run: |
-        git config --global user.email "github-actions@github.com"
-        git config --global user.name "github-actions"
-    - name: Update fork
-      run: |
-        git remote add upstream https://github.com/gedoor/legado.git
-        git remote -v
-        git fetch upstream
-        git checkout master
-        git merge upstream/master
-        git push origin master
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          ref: dev
+          fetch-depth: 0
+
+      - name: Set env
+        run: |
+          git config --global user.email "github-actions@github.com"
+          git config --global user.name "github-actions"
+
+      # 上游是同名仓库 HapeLee/legado-with-MD3，不是 gedoor/legado；本仓库也没有 master 分支。
+      # 这里有冲突时 merge 失败、不会推送，dev 保持原样，需要人工解决。
+      - name: Update fork
+        run: |
+          git remote add upstream https://github.com/HapeLee/legado-with-MD3.git
+          git remote -v
+          git fetch upstream
+          git merge upstream/main --no-edit
+          git push origin dev
