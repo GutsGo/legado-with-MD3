@@ -27,12 +27,7 @@ import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan
 import androidx.compose.foundation.lazy.staggeredgrid.itemsIndexed
 import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -44,7 +39,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -69,6 +63,7 @@ import io.legado.app.ui.widget.components.book.SearchBookGridItem
 import io.legado.app.ui.widget.components.button.series.SmallTonalButton
 import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.ui.widget.components.icon.AppIcon
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.text.AppText
 import kotlinx.collections.immutable.ImmutableList
 
@@ -88,8 +83,15 @@ fun HomepageModuleFeed(
     onErrorClick: (String) -> Unit
 ) {
     if (modules.isEmpty()) {
-        Box(modifier = modifier, contentAlignment = Alignment.Center) {
-            AppText(stringResource(emptyMessageRes))
+        Box(
+            modifier = modifier.padding(top = 28.dp),
+            contentAlignment = Alignment.TopCenter,
+        ) {
+            AppText(
+                text = stringResource(emptyMessageRes),
+                style = LegadoTheme.typography.bodySmall,
+                color = LegadoTheme.colorScheme.onSurfaceVariant,
+            )
         }
     } else {
         val processedModules = remember(modules) {
@@ -213,7 +215,7 @@ fun HomepageModuleFeed(
                                                         )
                                                     ) {
                                                         AppIcon(
-                                                            imageVector = Icons.Outlined.Info,
+                                                            imageVector = AppSymbols.Info,
                                                             contentDescription = null,
                                                             tint = LegadoTheme.colorScheme.error
                                                         )
@@ -253,7 +255,7 @@ fun HomepageModuleFeed(
                                                             verticalAlignment = Alignment.CenterVertically
                                                         ) {
                                                             AppIcon(
-                                                                imageVector = Icons.Default.Refresh,
+                                                                imageVector = AppSymbols.Refresh,
                                                                 contentDescription = null,
                                                                 tint = LegadoTheme.colorScheme.error
                                                             )
@@ -515,7 +517,7 @@ private fun ModuleHeader(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 4.dp),
+            .padding(top = 10.dp, bottom = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (hasSourceTabs) {
@@ -548,8 +550,9 @@ private fun ModuleHeader(
         if (onNavigate != null) {
             SmallTonalButton(
                 onClick = onNavigate,
-                icon = Icons.AutoMirrored.Filled.ArrowForward,
+                icon = AppSymbols.ArrowForward,
                 contentDescription = stringResource(R.string.homepage_show_all),
+                containerColor = Color.Transparent,
             )
         }
     }
@@ -565,12 +568,11 @@ private fun ModuleHeaderTab(
 ) {
     AppText(
         text = title,
-        style = MaterialTheme.typography.titleMedium,
-        fontWeight = FontWeight.Bold,
+        style = LegadoTheme.typography.titleMediumEmphasized,
         color = when {
             selected && highlightSelected -> LegadoTheme.colorScheme.primary
             selected -> Color.Unspecified
-            else -> LegadoTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.72f)
+            else -> LegadoTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f)
         },
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,

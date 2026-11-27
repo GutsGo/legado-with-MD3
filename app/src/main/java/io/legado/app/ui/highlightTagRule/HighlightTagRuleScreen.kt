@@ -261,6 +261,7 @@ fun HighlightTagRuleScreen(
         },
         onSearchQueryChange = { onIntent(HighlightTagRuleIntent.UpdateSearchQuery(it)) },
         searchPlaceholder = stringResource(R.string.search_highlight_tag_rule),
+        emptyMessage = stringResource(R.string.highlight_tag_empty),
         onClearSelection = { onIntent(HighlightTagRuleIntent.ClearSelection) },
         onSelectAll = { onIntent(HighlightTagRuleIntent.SelectAll) },
         onSelectInvert = {

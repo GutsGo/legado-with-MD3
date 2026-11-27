@@ -10,8 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.SnackbarHostState
@@ -43,6 +41,7 @@ import io.legado.app.ui.widget.components.button.series.SmallPlainButton
 import io.legado.app.ui.widget.components.card.ReorderableSelectionItem
 import io.legado.app.ui.widget.components.dialog.TextListInputDialog
 import io.legado.app.ui.widget.components.filePicker.FilePickerSheet
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.importComponents.BatchImportDialog
 import io.legado.app.ui.widget.components.importComponents.SourceInputDialog
 import io.legado.app.ui.widget.components.lazylist.FastScrollLazyColumn
@@ -158,7 +157,6 @@ fun RssSourceScreen(
         }
     )
 
-
     TextListInputDialog(
         show = showAddToGroupDialog,
         title = stringResource(R.string.add_group),
@@ -193,7 +191,6 @@ fun RssSourceScreen(
         onDeleteGroup = { onIntent(RssSourceIntent.DeleteGroup(it)) },
         onDeleteGroups = { onIntent(RssSourceIntent.DeleteGroups(it)) }
     )
-
 
     FilePickerSheet(
         show = showFilePickerSheet,
@@ -253,6 +250,7 @@ fun RssSourceScreen(
         onSearchToggle = { active -> onIntent(RssSourceIntent.SetSearchMode(active)) },
         onSearchQueryChange = { onIntent(RssSourceIntent.SetSearchQuery(it)) },
         searchPlaceholder = stringResource(R.string.search_rss_source),
+        emptyMessage = stringResource(R.string.rss_source_empty),
         onClearSelection = { onIntent(RssSourceIntent.SetSelection(emptySet())) },
         onSelectAll = { onIntent(RssSourceIntent.SetSelection(rules.map { it.id }.toSet())) },
         onSelectInvert = {
@@ -398,7 +396,7 @@ fun RssSourceScreen(
                         trailingAction = {
                             SmallPlainButton(
                                 onClick = { showDeleteRuleDialog = item.source },
-                                icon = Icons.Default.Delete,
+                                icon = AppSymbols.Delete,
                                 contentDescription = stringResource(R.string.delete)
                             )
                         }

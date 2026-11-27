@@ -10,16 +10,18 @@ import io.legado.app.R
 import io.legado.app.utils.dpToPx
 import androidx.core.content.withStyledAttributes
 
+/**
+ * 遗留 View 版空状态：只显示一行提示文案。
+ *
+ * 原颜文字占位已移除；容器宽度上限按文案可读性固定为 240dp。
+ * 仍被 `dialog_recycler_view.xml` 的导入弹窗使用，待这些弹窗迁到 Compose 的
+ * `EmptyMessage` 后可整体删除。
+ */
 class EmptyMessageView @JvmOverloads constructor(
     context: Context, attrs: AttributeSet? = null
 ) : LinearLayout(context, attrs) {
 
-    private val faceTextView: TextView
     private val messageTextView: TextView
-
-    private val faces = listOf(
-        "(；′⌒`)", "(つ﹏⊂)", "(•̀ᴗ•́)و", "(๑•́ ₃ •̀๑)", "(눈‸눈)", "(ಥ﹏ಥ)", "(｡•́︿•̀｡)"
-    )
 
     init {
         orientation = VERTICAL
@@ -27,36 +29,20 @@ class EmptyMessageView @JvmOverloads constructor(
         layoutParams = LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT)
         setPadding(16.dpToPx(), 16.dpToPx(), 16.dpToPx(), 16.dpToPx())
 
-        post {
-            val faceWidth = faceTextView.width
-            if (faceWidth > 0) {
-                messageTextView.maxWidth = (faceWidth * 2f).toInt()
-            }
-        }
-
-        faceTextView = TextView(context).apply {
+        messageTextView = TextView(context).apply {
             layoutParams = LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT)
             gravity = Gravity.CENTER
-            textSize = 32f
-            text = faces.random()
+            maxWidth = 240.dpToPx()
+            setText(R.string.empty)
         }
 
-        messageTextView = TextView(context).apply {
-            layoutParams = LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply {
-                topMargin = 8.dpToPx()
-            }
-            gravity = Gravity.CENTER
-            text = R.string.empty.toString()
-        }
-
-        addView(faceTextView)
         addView(messageTextView)
 
         attrs?.let {
             context.withStyledAttributes(it, R.styleable.EmptyMessageView) {
-                val msg = getString(R.styleable.EmptyMessageView_messageText)
-                messageTextView.text = msg ?: ""
-                faceTextView.text = faces.random()
+                getString(R.styleable.EmptyMessageView_messageText)?.let { msg ->
+                    messageTextView.text = msg
+                }
             }
         }
     }

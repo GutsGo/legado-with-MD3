@@ -291,6 +291,7 @@ fun DictRuleScreen(
         },
         onSearchQueryChange = { onIntent(DictRuleIntent.UpdateSearchQuery(it)) },
         searchPlaceholder = stringResource(R.string.search_dict_rule),
+        emptyMessage = stringResource(R.string.dict_rule_empty),
         onClearSelection = { onIntent(DictRuleIntent.ClearSelection) },
         onSelectAll = { onIntent(DictRuleIntent.SelectAll) },
         onSelectInvert = {

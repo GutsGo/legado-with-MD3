@@ -5929,17 +5929,6 @@
 
     <issue
         id="SetTextI18n"
-        message="Number formatting does not take into account locale settings. Consider using `String.format` instead."
-        errorLine1="            text = R.string.empty.toString()"
-        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/io/legado/app/ui/widget/EmptyMessageView.kt"
-            line="49"
-            column="20"/>
-    </issue>
-
-    <issue
-        id="SetTextI18n"
         message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
         errorLine1="        binding.message.text = &quot;${viewModel.sourceName} 正在请求跳转链接/应用，是否跳转？&quot;"
         errorLine2="                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">

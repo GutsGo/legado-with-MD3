@@ -76,7 +76,6 @@ import io.legado.app.ui.widget.components.importComponents.BatchImportDialog
 import io.legado.app.ui.widget.components.importComponents.ImportStatus
 import io.legado.app.ui.widget.components.importComponents.SourceInputDialog
 import io.legado.app.ui.widget.components.lazylist.FastScrollLazyColumn
-
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
 import io.legado.app.ui.widget.components.rules.RuleListScaffold
@@ -436,6 +435,7 @@ fun BookSourceScreen(
         onSearchToggle = { onIntent(BookSourceIntent.SetSearchMode(it)) },
         onSearchQueryChange = { onIntent(BookSourceIntent.SetSearchQuery(it)) },
         searchPlaceholder = stringResource(R.string.search_book_source),
+        emptyMessage = stringResource(R.string.book_source_empty),
         onClearSelection = { onIntent(BookSourceIntent.SetSelection(emptySet())) },
         onSelectAll = {
             onIntent(BookSourceIntent.SetSelection(displayedRules.map { it.id }.toSet()))

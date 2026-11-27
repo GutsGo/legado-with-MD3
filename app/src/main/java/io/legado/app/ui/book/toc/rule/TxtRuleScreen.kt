@@ -345,6 +345,7 @@ fun TxtRuleScreen(
         },
         onSearchQueryChange = { onIntent(TxtTocRuleIntent.UpdateSearchQuery(it)) },
         searchPlaceholder = stringResource(R.string.search_txt_toc_rule),
+        emptyMessage = stringResource(R.string.txt_toc_rule_empty),
         onClearSelection = { onIntent(TxtTocRuleIntent.ClearSelection) },
         onSelectAll = { onIntent(TxtTocRuleIntent.SelectAll) },
         onSelectInvert = { onIntent(TxtTocRuleIntent.InvertSelection) },

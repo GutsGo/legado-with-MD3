@@ -2,33 +2,35 @@ package io.legado.app.ui.widget.components
 
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.button.series.SmallTonalButton
+import io.legado.app.ui.widget.components.icon.AppIcon
 import io.legado.app.ui.widget.components.icon.AppIcons
 import io.legado.app.ui.widget.components.progressIndicator.AppContainedLoadingIndicator
 import io.legado.app.ui.widget.components.text.AnimatedTextLine
 
+/**
+ * 空状态：图标 + 文案，可选操作按钮。
+ *
+ * 图标是装饰性的（`contentDescription = null`），可读语义完全由 [message] 承担，
+ * 避免读屏把占位图形当内容念出来。默认用幽灵图标，调用方可按场景传入更贴切的图标。
+ */
 @Composable
 fun EmptyMessage(
     message: String,
@@ -37,15 +39,9 @@ fun EmptyMessage(
     buttonText: String? = null,
     buttonImageVector: ImageVector = AppIcons.Search,
     onButtonClick: (() -> Unit)? = null,
-    faces: List<String> = listOf(
-        "(；′⌒`)", "(つ﹏⊂)", "(•̀ᴗ•́)و", "(๑•́ ₃ •̀๑)",
-        "(눈‸눈)", "(ಥ﹏ಥ)", "(｡•́︿•̀｡)"
-    ),
-    faceTextSize: TextUnit = 32.sp,
-    onFaceClick: (() -> Unit)? = null
+    icon: ImageVector = AppIcons.Ghost,
+    iconSize: Dp = 32.dp
 ) {
-    var currentFace by remember { mutableStateOf(faces.random()) }
-
     Column(
         modifier = modifier
             .wrapContentSize()
@@ -55,20 +51,17 @@ fun EmptyMessage(
     ) {
         AnimatedContent(
             targetState = isLoading,
+            contentAlignment = Alignment.Center,
             label = "LoadingStateAnimation"
         ) { loading ->
             if (loading) {
                 AppContainedLoadingIndicator()
             } else {
-                AnimatedTextLine(
-                    text = currentFace,
-                    fontSize = faceTextSize,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier
-                        .clickable {
-                            currentFace = faces.random()
-                            onFaceClick?.invoke()
-                        }
+                AppIcon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = LegadoTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(iconSize)
                 )
             }
         }
@@ -101,12 +94,8 @@ fun EmptyMessage(
     buttonText: String? = null,
     buttonImageVector: ImageVector = AppIcons.Search,
     onButtonClick: (() -> Unit)? = null,
-    faces: List<String> = listOf(
-        "(；′⌒`)", "(つ﹏⊂)", "(•̀ᴗ•́)و", "(๑•́ ₃ •̀๑)",
-        "(눈‸눈)", "(ಥ﹏ಥ)", "(｡•́︿•̀｡)"
-    ),
-    faceTextSize: TextUnit = 32.sp,
-    onFaceClick: (() -> Unit)? = null
+    icon: ImageVector = AppIcons.Ghost,
+    iconSize: Dp = 32.dp
 ) {
     val message = stringResource(id = messageResId)
     EmptyMessage(
@@ -116,8 +105,7 @@ fun EmptyMessage(
         buttonText = buttonText,
         buttonImageVector = buttonImageVector,
         onButtonClick = onButtonClick,
-        faces = faces,
-        faceTextSize = faceTextSize,
-        onFaceClick = onFaceClick
+        icon = icon,
+        iconSize = iconSize
     )
 }
