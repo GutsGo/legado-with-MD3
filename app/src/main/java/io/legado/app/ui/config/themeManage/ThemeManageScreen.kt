@@ -15,10 +15,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -39,6 +35,7 @@ import io.legado.app.ui.widget.components.SplicedColumnGroup
 import io.legado.app.ui.widget.components.alert.AppAlertDialog
 import io.legado.app.ui.widget.components.button.series.SmallPlainButton
 import io.legado.app.ui.widget.components.card.GlassCard
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.settingItem.ClickableSettingItem
 import io.legado.app.ui.widget.components.text.AppText
 import io.legado.app.ui.widget.components.topbar.GlassMediumFlexibleTopAppBar
@@ -295,17 +292,17 @@ private fun SavedThemeItem(
             }
             SmallPlainButton(
                 onClick = onEdit,
-                icon = Icons.Default.Edit,
+                icon = AppSymbols.Edit,
                 contentDescription = stringResource(R.string.edit)
             )
             SmallPlainButton(
                 onClick = onExport,
-                icon = Icons.Default.Share,
+                icon = AppSymbols.Share,
                 contentDescription = stringResource(R.string.share)
             )
             SmallPlainButton(
                 onClick = onDelete,
-                icon = Icons.Default.Delete,
+                icon = AppSymbols.Delete,
                 contentDescription = stringResource(R.string.delete)
             )
         }

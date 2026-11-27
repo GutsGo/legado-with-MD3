@@ -13,12 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Save
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -51,6 +45,7 @@ import io.legado.app.ui.widget.components.AppScaffold
 import io.legado.app.ui.widget.components.AppTextField
 import io.legado.app.ui.widget.components.SplicedColumnGroup
 import io.legado.app.ui.widget.components.alert.AppAlertDialog
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.settingItem.ClickableSettingItem
 import io.legado.app.ui.widget.components.settingItem.DropdownListSettingItem
 import io.legado.app.ui.widget.components.settingItem.InputSettingItem
@@ -153,7 +148,7 @@ fun AiProviderEditScreen(
         floatingActionButton = {
             AppFloatingActionButton(
                 onClick = { onIntent(AiProviderEditIntent.SaveProvider) },
-                icon = Icons.Default.Save,
+                icon = AppSymbols.Save,
                 tooltipText = stringResource(R.string.ai_save_provider)
             )
         }
@@ -295,7 +290,7 @@ fun AiProviderEditScreen(
                     visualTransformation = if (apiKeyVisible) VisualTransformation.None else PasswordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                     trailingIcon = {
-                        val image = if (apiKeyVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff
+                        val image = if (apiKeyVisible) AppSymbols.Visibility else AppSymbols.VisibilityOff
                         val description = if (apiKeyVisible) {
                             stringResource(R.string.hide_password)
                         } else {
@@ -402,7 +397,7 @@ private fun HeaderRowsEditor(
                 )
                 IconButton(onClick = { onRowsChange(rows.filterIndexed { i, _ -> i != index }) }) {
                     Icon(
-                        imageVector = Icons.Default.Delete,
+                        imageVector = AppSymbols.Delete,
                         contentDescription = stringResource(R.string.ai_delete_header)
                     )
                 }
@@ -413,7 +408,7 @@ private fun HeaderRowsEditor(
             onClick = { onRowsChange(rows + AiProviderHeaderUi()) },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Icon(imageVector = Icons.Default.Add, contentDescription = null)
+            Icon(imageVector = AppSymbols.Add, contentDescription = null)
             Spacer(modifier = Modifier.width(8.dp))
             AppText(text = stringResource(R.string.ai_add_header))
         }

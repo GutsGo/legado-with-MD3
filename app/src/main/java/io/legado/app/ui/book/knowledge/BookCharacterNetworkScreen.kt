@@ -15,11 +15,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -48,6 +43,7 @@ import io.legado.app.ui.widget.components.button.series.MediumTonalButton
 import io.legado.app.ui.widget.components.button.series.SmallTonalButton
 import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.ui.widget.components.icon.AppIcon
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.progressIndicator.AppCircularProgressIndicator
 import io.legado.app.ui.widget.components.text.AnimatedTextLine
 import io.legado.app.ui.widget.components.text.AppText
@@ -304,7 +300,7 @@ private fun AddRelationCard(
             MediumTonalButton(
                 onClick = { onIntent(CharacterNetworkIntent.AddRelation) },
                 enabled = !state.isSaving,
-                icon = Icons.Default.Add,
+                icon = AppSymbols.Add,
                 text = stringResource(R.string.add_character_relation),
             )
         }
@@ -340,13 +336,13 @@ private fun RelationEditorCard(
                 SmallTonalButton(
                     onClick = { onIntent(CharacterNetworkIntent.SaveRelation(relation.id)) },
                     enabled = !isSaving,
-                    icon = Icons.Default.Save,
+                    icon = AppSymbols.Save,
                     contentDescription = stringResource(R.string.save),
                 )
                 SmallTonalButton(
                     onClick = { showDeleteDialog.value = true },
                     enabled = !isSaving,
-                    icon = Icons.Default.Delete,
+                    icon = AppSymbols.Delete,
                     contentDescription = stringResource(R.string.delete),
                 )
             }
@@ -417,7 +413,7 @@ private fun CharacterAvatar(
                 onError = { avatarLoadFailed.value = true },
             )
         } else {
-            AppIcon(Icons.Default.Person, null)
+            AppIcon(AppSymbols.Person, null)
         }
     }
 }

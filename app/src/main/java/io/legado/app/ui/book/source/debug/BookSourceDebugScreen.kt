@@ -14,10 +14,6 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ClearAll
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Stop
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -27,6 +23,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.legado.app.model.Debug
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.MarkdownSheet
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.fadingEdge
@@ -75,7 +72,7 @@ fun BookSourceDebugScreen(
                 actions = {
                     TopBarActionButton(
                         onClick = { onIntent(BookSourceDebugIntent.Clear) },
-                        imageVector = Icons.Default.ClearAll,
+                        imageVector = AppSymbols.ClearAll,
                         contentDescription = "清空日志",
                     )
                 },
@@ -90,7 +87,7 @@ fun BookSourceDebugScreen(
                         else BookSourceDebugIntent.Start
                     )
                 },
-                icon = if (state.status == BookSourceDebugStatus.Running) Icons.Default.Stop else Icons.Default.PlayArrow,
+                icon = if (state.status == BookSourceDebugStatus.Running) AppSymbols.Stop else AppSymbols.PlayArrow,
                 tooltipText = if (state.status == BookSourceDebugStatus.Running) "停止" else "开始调试",
             )
         },

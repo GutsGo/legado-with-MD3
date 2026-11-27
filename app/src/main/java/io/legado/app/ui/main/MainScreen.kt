@@ -34,10 +34,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.MenuOpen
-import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ExtendedFloatingActionButton
@@ -112,6 +108,7 @@ import io.legado.app.ui.theme.LocalAppUiConfiguration
 import io.legado.app.ui.theme.LocalBottomOverlayPadding
 import io.legado.app.ui.theme.LocalMiuixBarBackdrop
 import io.legado.app.ui.theme.ProvideAppContentColor
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.mochi.AppMochiNavigationBar
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -434,7 +431,7 @@ fun MainScreen(
                             onClick = { onNavigateToSearch(null) },
                         ) {
                             AppIcon(
-                                Icons.Default.Search,
+                                AppSymbols.Search,
                                 contentDescription = null,
                                 tint = Color.White
                             )
@@ -509,9 +506,9 @@ fun MainScreen(
                                 }
                             },
                             icon = if (expanded) {
-                                Icons.AutoMirrored.Filled.MenuOpen
+                                AppSymbols.MenuOpen
                             } else {
-                                Icons.Default.Menu
+                                AppSymbols.Menu
                             },
                             contentDescription = stringResource(
                                 if (expanded) R.string.collapse else R.string.expand
@@ -524,7 +521,7 @@ fun MainScreen(
                             modifier = Modifier.padding(start = 20.dp),
                             onClick = { onNavigateToSearch(null) },
                             expanded = expanded,
-                            icon = { AppIcon(Icons.Default.Search, contentDescription = null) },
+                            icon = { AppIcon(AppSymbols.Search, contentDescription = null) },
                             text = { AppText(stringResource(R.string.search)) }
                         )
                     }

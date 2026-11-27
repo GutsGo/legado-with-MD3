@@ -28,18 +28,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.Colorize
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.FormatColorFill
-import androidx.compose.material.icons.outlined.FormatColorText
-import androidx.compose.material.icons.outlined.FormatUnderlined
-import androidx.compose.material.icons.outlined.Highlight
-import androidx.compose.material.icons.outlined.MoreHoriz
-import androidx.compose.material.icons.outlined.StrikethroughS
-import androidx.compose.material.icons.outlined.Style
-import androidx.compose.material.icons.outlined.Waves
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -80,6 +68,7 @@ import io.legado.app.ui.widget.components.AppTextField
 import io.legado.app.ui.widget.components.button.series.SmallOutlinedButton
 import io.legado.app.ui.widget.components.dialog.ColorPickerSheet
 import io.legado.app.ui.widget.components.icon.AppIcon
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.text.AppText
 import io.legado.app.utils.GSON
 import io.legado.app.utils.fromJsonObject
@@ -353,7 +342,7 @@ fun MarkingSelectionMenu(
                                 SmallOutlinedButton(
                                     modifier = Modifier
                                         .align(Alignment.End),
-                                    icon = Icons.Outlined.Delete,
+                                    icon = AppSymbols.Delete,
                                     text = stringResource(R.string.bookmark_mark_delete_note),
                                     contentDescription = null,
                                     onClick = onDelete
@@ -405,7 +394,7 @@ private fun MarkingColorRow(
             RoundIconButton(
                 selected = useRules,
                 enabled = true,
-                icon = Icons.Outlined.Style,
+                icon = AppSymbols.Style,
                 contentDescription = stringResource(R.string.bookmark_mark_reuse_rule),
                 onClick = onToggleRules,
             )
@@ -425,7 +414,7 @@ private fun MarkingColorRow(
             ) {
                 if (color == selectedColor && !useRules) {
                     AppIcon(
-                        imageVector = Icons.Outlined.Check,
+                        imageVector = AppSymbols.Check,
                         contentDescription = null,
                         tint = if (Color(color).luminance() > 0.5f) Color.Black else Color.White,
                         modifier = Modifier.size(16.dp),
@@ -437,7 +426,7 @@ private fun MarkingColorRow(
             RoundIconButton(
                 selected = false,
                 enabled = enabled,
-                icon = Icons.Outlined.Colorize,
+                icon = AppSymbols.Colorize,
                 contentDescription = stringResource(R.string.bookmark_mark_custom_color),
                 onClick = onCustomColor,
             )
@@ -503,13 +492,13 @@ private fun MarkingEffectIcon(effect: MarkingEffect) {
     // AppIcon 的默认着色跟随引擎（Miuix/Mochi 用 LegadoTheme.colorScheme.onSurface），
     // 这里不再逐个传 tint：Miuix 引擎不提供 Material3 的 LocalContentColor，漏传会变黑。
     val icon = when (effect) {
-        MarkingEffect.SOLID -> Icons.Outlined.FormatUnderlined
-        MarkingEffect.BG -> Icons.Outlined.FormatColorFill
-        MarkingEffect.TEXT -> Icons.Outlined.FormatColorText
-        MarkingEffect.WAVE -> Icons.Outlined.Waves
-        MarkingEffect.DASHED -> Icons.Outlined.MoreHoriz
-        MarkingEffect.STRIKE -> Icons.Outlined.StrikethroughS
-        MarkingEffect.HIGHLIGHT -> Icons.Outlined.Highlight
+        MarkingEffect.SOLID -> AppSymbols.FormatUnderlined
+        MarkingEffect.BG -> AppSymbols.FormatColorFill
+        MarkingEffect.TEXT -> AppSymbols.FormatColorText
+        MarkingEffect.WAVE -> AppSymbols.Waves
+        MarkingEffect.DASHED -> AppSymbols.MoreHoriz
+        MarkingEffect.STRIKE -> AppSymbols.StrikethroughS
+        MarkingEffect.HIGHLIGHT -> AppSymbols.Highlight
     }
     AppIcon(
         imageVector = icon,

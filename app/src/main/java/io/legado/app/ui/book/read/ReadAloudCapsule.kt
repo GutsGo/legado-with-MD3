@@ -25,10 +25,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
@@ -76,6 +72,7 @@ import io.legado.app.ui.book.readaloud.morph.LocalReadAloudMorph
 import io.legado.app.ui.book.readaloud.morph.computeCapsuleCoverAlpha
 import io.legado.app.ui.book.readaloud.morph.computeMorphPanelAlpha
 import io.legado.app.ui.theme.LegadoTheme
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.image.cover.BookCoverImage
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -425,7 +422,7 @@ private fun CapsuleContent(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        imageVector = if (isPaused) Icons.Default.PlayArrow else Icons.Default.Pause,
+                        imageVector = if (isPaused) AppSymbols.PlayArrow else AppSymbols.Pause,
                         contentDescription = stringResource(
                             if (isPaused) R.string.resume_read_aloud else R.string.pause_read_aloud
                         ),
@@ -446,7 +443,7 @@ private fun CapsuleContent(
                         trackColor = mutedColor.copy(alpha = 0.25f),
                     )
                     Icon(
-                        imageVector = Icons.Default.Close,
+                        imageVector = AppSymbols.Close,
                         contentDescription = stringResource(R.string.stop_read_aloud),
                         modifier = Modifier
                             .size(24.dp)

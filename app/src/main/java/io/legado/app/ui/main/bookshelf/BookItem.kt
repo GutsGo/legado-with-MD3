@@ -26,9 +26,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Update
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -67,6 +64,7 @@ import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.ui.widget.components.card.NormalCard
 import io.legado.app.ui.widget.components.card.TextCard
 import io.legado.app.ui.widget.components.icon.AppIcon
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.image.cover.BookshelfCover
 import io.legado.app.ui.widget.components.image.cover.CoilBookCover
 import io.legado.app.ui.widget.components.privacy.PrivateLockedCover
@@ -650,7 +648,7 @@ fun BookGroupItemHorizontalCovers(
                     }
                     AppIcon(
                         modifier = Modifier.padding(end = 4.dp),
-                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        imageVector = AppSymbols.KeyboardArrowRight,
                         contentDescription = null,
                         tint = LegadoTheme.colorScheme.onSurfaceVariant
                     )
@@ -911,7 +909,7 @@ fun BookItem(
             {
                 TextCard(
                     text = unreadText,
-                    icon = if (showUpdateBadge) Icons.Default.Update else null,
+                    icon = if (showUpdateBadge) AppSymbols.Update else null,
                     iconSize = 12.dp,
                     cornerRadius = 4.dp,
                     horizontalPadding = 4.dp,

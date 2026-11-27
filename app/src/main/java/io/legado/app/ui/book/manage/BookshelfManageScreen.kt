@@ -30,21 +30,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Bookmarks
-import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.SelectAll
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Stop
-import androidx.compose.material.icons.filled.Upload
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.VerticalDivider
@@ -99,6 +84,7 @@ import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.ui.widget.components.card.ReorderableSelectionItem
 import io.legado.app.ui.widget.components.card.SelectionItemCard
 import io.legado.app.ui.widget.components.card.TextCard
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.menu.AppAction
 import io.legado.app.ui.widget.components.menu.AppActionGroup
 import io.legado.app.ui.widget.components.menu.AppActionMenu
@@ -136,7 +122,6 @@ import kotlinx.collections.immutable.toImmutableList
 import org.koin.androidx.compose.koinViewModel
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
-
 
 private data class BookshelfManageListState(
     override val items: List<Book> = emptyList(),
@@ -380,7 +365,7 @@ private fun BookshelfManageScreen(
     }
     val fabItems = listOf(
         FabMenuItem(
-            Icons.Default.SelectAll,
+            AppSymbols.SelectAll,
             stringResource(R.string.select_all)
         ) {
             viewModel.dispatch(
@@ -390,7 +375,7 @@ private fun BookshelfManageScreen(
             )
         },
         FabMenuItem(
-            Icons.Default.Refresh,
+            AppSymbols.Refresh,
             stringResource(R.string.revert_selection)
         ) {
             viewModel.dispatch(
@@ -400,7 +385,7 @@ private fun BookshelfManageScreen(
             )
         },
         FabMenuItem(
-            Icons.Default.Download,
+            AppSymbols.Download,
             "缓存选中"
         ) {
             if (selectedBookUrls.isNotEmpty()) {
@@ -408,7 +393,7 @@ private fun BookshelfManageScreen(
             }
         },
         FabMenuItem(
-            Icons.Default.Refresh,
+            AppSymbols.Refresh,
             "批量换源"
         ) {
             if (selectedBookUrls.isNotEmpty()) {
@@ -416,7 +401,7 @@ private fun BookshelfManageScreen(
             }
         },
         FabMenuItem(
-            Icons.Default.Bookmarks,
+            AppSymbols.Bookmarks,
             stringResource(R.string.move_to_group)
         ) {
             if (selectedBookUrls.isNotEmpty()) {
@@ -426,20 +411,20 @@ private fun BookshelfManageScreen(
             }
         },
         FabMenuItem(
-            Icons.Default.Upload,
+            AppSymbols.Upload,
             "导出选中"
         ) {
             exportSelected()
         },
         FabMenuItem(
-            Icons.Default.Delete,
+            AppSymbols.Delete,
             stringResource(R.string.clear_cache)
         ) {
             viewModel.dispatch(BookshelfManageScreenIntent.ClearCachesForBooks(selectedBookUrls))
             clearSelection()
         },
         FabMenuItem(
-            Icons.Default.Delete,
+            AppSymbols.Delete,
             stringResource(R.string.delete)
         ) {
             if (selectedBookUrls.isNotEmpty()) {
@@ -674,7 +659,7 @@ private fun BookshelfManageScreen(
                                             }
                                         },
                                         modifier = Modifier.weight(1f),
-                                        icon = if (isDownloading) Icons.Default.Stop else Icons.Default.Download,
+                                        icon = if (isDownloading) AppSymbols.Stop else AppSymbols.Download,
                                         text = if (isDownloading) "停止" else "下载",
                                         contentColor = LegadoTheme.colorScheme.onSurfaceVariant.copy(
                                             alpha = 0.8f
@@ -689,7 +674,7 @@ private fun BookshelfManageScreen(
                                     SmallTonalButton(
                                         onClick = { showExportSheetFor(listOf(book)) },
                                         modifier = Modifier.weight(1f),
-                                        icon = Icons.Default.Upload,
+                                        icon = AppSymbols.Upload,
                                         text = "导出",
                                         contentColor = LegadoTheme.colorScheme.onSurfaceVariant.copy(
                                             alpha = 0.8f
@@ -708,7 +693,7 @@ private fun BookshelfManageScreen(
                                             showGroupSelectSheet = true
                                         },
                                         modifier = Modifier.weight(1f),
-                                        icon = Icons.Default.Bookmarks,
+                                        icon = AppSymbols.Bookmarks,
                                         text = "分组",
                                         contentColor = LegadoTheme.colorScheme.onSurfaceVariant.copy(
                                             alpha = 0.8f
@@ -754,7 +739,7 @@ private fun BookshelfManageScreen(
                                         SmallTonalButton(
                                             onClick = null,
                                             modifier = Modifier.fillMaxWidth(),
-                                            icon = Icons.Default.MoreVert,
+                                            icon = AppSymbols.MoreVert,
                                             text = "更多",
                                             contentColor = LegadoTheme.colorScheme.onSurfaceVariant.copy(
                                                 alpha = 0.8f
@@ -1031,7 +1016,7 @@ private fun BookshelfManageScreen(
         title = if (showExportSettings) "导出设置" else stringResource(R.string.export),
         startSheetAction = SheetAction(
             onClick = { showExportSettings = !showExportSettings },
-            icon = if (showExportSettings) Icons.Default.Upload else Icons.Default.Settings,
+            icon = if (showExportSettings) AppSymbols.Upload else AppSymbols.Settings,
             contentDescription = if (showExportSettings) stringResource(R.string.export) else "导出设置",
         ),
     ) {
@@ -1213,7 +1198,7 @@ private fun BookshelfManageScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = 12.dp),
-                        icon = Icons.Default.Upload,
+                        icon = AppSymbols.Upload,
                         text = stringResource(R.string.export),
                     )
                 }
@@ -1449,7 +1434,7 @@ private fun BookSourcePickerSheet(
             onClick = {
                 onConfirm(selectedSources.mapNotNull { it.getBookSource() })
             },
-            icon = Icons.Default.PlayArrow,
+            icon = AppSymbols.PlayArrow,
             contentDescription = stringResource(android.R.string.ok),
         )
     ) {
@@ -1566,12 +1551,12 @@ private fun BatchChangePreviewSheet(
         title = "批量换源预览",
         startSheetAction = SheetAction(
             onClick = onAddAllToShelf,
-            icon = Icons.Default.Add,
+            icon = AppSymbols.Add,
             contentDescription = stringResource(R.string.add),
         ),
         endSheetAction = SheetAction(
             onClick = onMigrateAll,
-            icon = Icons.Default.PlayArrow,
+            icon = AppSymbols.PlayArrow,
             contentDescription = stringResource(R.string.confirm),
         )
     ) { items ->
@@ -1659,28 +1644,28 @@ private fun BatchChangePreviewRow(
             ) {
                 SmallTonalButton(
                     onClick = { onManualSearch(item.oldBook) },
-                    icon = Icons.Default.Search,
+                    icon = AppSymbols.Search,
                     contentDescription = stringResource(R.string.search)
                 )
                 SmallTonalButton(
                     onClick = { onSkip(item.oldBook.bookUrl) },
-                    icon = Icons.Default.Clear,
+                    icon = AppSymbols.Clear,
                     text = "不迁移"
                 )
                 SmallTonalButton(
                     onClick = { onMigrate(item.oldBook.bookUrl) },
-                    icon = Icons.Default.PlayArrow,
+                    icon = AppSymbols.PlayArrow,
                     text = "迁移"
                 )
                 SmallTonalButton(
                     onClick = { onAddToShelf(item.oldBook.bookUrl) },
-                    icon = Icons.Default.Add,
+                    icon = AppSymbols.Add,
                     text = "新增"
                 )
                 if (item.candidates.size > 1) {
                     SmallTonalButton(
                         onClick = { onShowOtherSources(item) },
-                        icon = Icons.Default.Info,
+                        icon = AppSymbols.Info,
                         text = "查看其他源信息"
                     )
                 }
@@ -1770,7 +1755,7 @@ private fun OtherSourceOptionsSheet(
                     trailingAction = {
                         SmallTonalButton(
                             onClick = { onOpenBook(candidate.book) },
-                            icon = Icons.Default.Info,
+                            icon = AppSymbols.Info,
                             contentDescription = stringResource(R.string.details),
                         )
                     },

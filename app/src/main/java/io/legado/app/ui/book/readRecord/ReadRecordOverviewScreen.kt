@@ -24,12 +24,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowLeft
-import androidx.compose.material.icons.automirrored.filled.ArrowRight
-import androidx.compose.material.icons.filled.CalendarMonth
-import androidx.compose.material.icons.filled.GridOn
-import androidx.compose.material.icons.filled.Leaderboard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
@@ -64,6 +58,7 @@ import io.legado.app.ui.widget.components.AppScaffold
 import io.legado.app.ui.widget.components.button.series.MediumPlainButton
 import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.ui.widget.components.heatmap.HeatmapMode
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.image.cover.CoilBookCover
 import io.legado.app.ui.widget.components.privacy.PrivateLockedCover
 import io.legado.app.ui.widget.components.privacy.PrivateRecordKey
@@ -242,7 +237,7 @@ fun DateNavigator(
     ) {
         MediumPlainButton(
             onClick = onPrevClick,
-            icon = Icons.AutoMirrored.Filled.ArrowLeft,
+            icon = AppSymbols.ArrowLeft,
             contentDescription = stringResource(R.string.previous)
         )
         AnimatedContent(
@@ -280,7 +275,7 @@ fun DateNavigator(
         }
         MediumPlainButton(
             onClick = onNextClick,
-            icon = Icons.AutoMirrored.Filled.ArrowRight,
+            icon = AppSymbols.ArrowRight,
             contentDescription = stringResource(R.string.next)
         )
     }
@@ -296,7 +291,7 @@ fun HeatmapCard(state: ReadRecordOverviewUiState) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
-                    imageVector = Icons.Default.GridOn,
+                    imageVector = AppSymbols.GridOn,
                     contentDescription = null,
                     tint = LegadoTheme.colorScheme.primary,
                     modifier = Modifier.size(20.dp)
@@ -333,7 +328,7 @@ fun TopReadingListCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    imageVector = Icons.Default.Leaderboard,
+                    imageVector = AppSymbols.Leaderboard,
                     contentDescription = null,
                     tint = LegadoTheme.colorScheme.primary,
                     modifier = Modifier.size(20.dp)
@@ -446,7 +441,7 @@ fun ReadingCalendarCard(
         Column(modifier = Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
-                    imageVector = Icons.Default.CalendarMonth,
+                    imageVector = AppSymbols.CalendarMonth,
                     contentDescription = null,
                     tint = LegadoTheme.colorScheme.primary,
                     modifier = Modifier.size(20.dp)

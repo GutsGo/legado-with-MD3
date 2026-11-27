@@ -20,9 +20,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Build
-import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -39,6 +36,7 @@ import io.legado.app.R
 import io.legado.app.domain.model.AiMessagePart
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.card.NormalCard
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.text.AppText
 
 /**
@@ -83,9 +81,9 @@ fun AiThinkingStepsCard(
                 ) {
                     Icon(
                         imageVector = if (expanded)
-                            Icons.Default.KeyboardArrowDown
+                            AppSymbols.KeyboardArrowDown
                         else
-                            Icons.Default.KeyboardArrowDown,
+                            AppSymbols.KeyboardArrowDown,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp),
                         tint = LegadoTheme.colorScheme.primary,
@@ -180,7 +178,7 @@ private fun ToolStepRow(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    imageVector = Icons.Default.Build,
+                    imageVector = AppSymbols.Build,
                     contentDescription = null,
                     modifier = Modifier.size(14.dp),
                     tint = LegadoTheme.colorScheme.primary,
@@ -212,7 +210,7 @@ private fun ToolStepRow(
 
             if (hasContent) {
                 Icon(
-                    imageVector = Icons.Default.KeyboardArrowDown,
+                    imageVector = AppSymbols.KeyboardArrowDown,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
                     tint = LegadoTheme.colorScheme.outline

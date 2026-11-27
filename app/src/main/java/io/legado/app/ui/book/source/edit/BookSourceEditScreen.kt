@@ -17,9 +17,6 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.BugReport
-import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -44,6 +41,7 @@ import io.legado.app.ui.widget.components.card.TextCard
 import io.legado.app.ui.widget.components.card.resolveBaseCardShape
 import io.legado.app.ui.widget.components.icon.AppIcon
 import io.legado.app.ui.widget.components.icon.AppIcons
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.log.AppLogSheet
 import io.legado.app.ui.widget.components.menu.AppAction
 import io.legado.app.ui.widget.components.menu.AppActionGroup
@@ -104,7 +102,7 @@ fun BookSourceEditScreen(
                     actions = {
                         TopBarActionButton(
                             onClick = { onIntent(BookSourceEditIntent.SaveAndDebug) },
-                            imageVector = Icons.Default.BugReport,
+                            imageVector = AppSymbols.BugReport,
                             contentDescription = stringResource(R.string.debug_source),
                         )
                         BookSourceEditMenu(state, onIntent)
@@ -125,7 +123,7 @@ fun BookSourceEditScreen(
             AppFloatingActionButton(
                 onClick = { onIntent(BookSourceEditIntent.Save) },
                 tooltipText = stringResource(R.string.action_save),
-                icon = Icons.Default.Save,
+                icon = AppSymbols.Save,
             )
         },
     ) { padding ->

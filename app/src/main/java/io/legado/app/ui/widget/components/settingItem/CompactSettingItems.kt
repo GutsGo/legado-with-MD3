@@ -6,9 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import io.legado.app.ui.widget.components.AppSlider
@@ -36,6 +33,7 @@ import io.legado.app.ui.theme.LocalMiuixBarBackdrop
 import io.legado.app.ui.widget.components.TinySwitch
 import io.legado.app.ui.widget.components.ValueStepper
 import io.legado.app.ui.widget.components.card.TextCard
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.menu.AppChoiceOption
 import io.legado.app.ui.widget.components.sliderAccessibility
 import kotlinx.collections.immutable.toImmutableList
@@ -337,7 +335,7 @@ fun CompactClickableSettingItem(
                 cornerRadius = cornerRadius,
                 trailingContent = trailingContent ?: {
                     Icon(
-                        imageVector = Icons.Default.ChevronRight,
+                        imageVector = AppSymbols.ChevronRight,
                         contentDescription = null,
                         tint = LegadoTheme.colorScheme.onSurfaceVariant
                     )

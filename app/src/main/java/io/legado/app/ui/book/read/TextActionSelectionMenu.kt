@@ -28,24 +28,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.outlined.ArrowForward
-import androidx.compose.material.icons.automirrored.outlined.MenuBook
-import androidx.compose.material.icons.automirrored.outlined.VolumeUp
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.outlined.Bookmark
-import androidx.compose.material.icons.outlined.BorderColor
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.FindReplace
-import androidx.compose.material.icons.outlined.Language
-import androidx.compose.material.icons.outlined.PlaylistAdd
-import androidx.compose.material.icons.outlined.QueueMusic
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.outlined.SmartToy
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
@@ -79,6 +61,7 @@ import io.legado.app.R
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.ProvideAppDensity
 import io.legado.app.ui.widget.components.icon.AppIcon
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.text.AppText
 import kotlin.math.roundToInt
 
@@ -334,7 +317,7 @@ private fun MultiLineMenuView(
             verticalAlignment = Alignment.CenterVertically
         ) {
             AppIcon(
-                imageVector = Icons.Default.Settings,
+                imageVector = AppSymbols.Settings,
                 contentDescription = stringResource(R.string.edit_menu_items),
                 tint = LegadoTheme.colorScheme.onSurface,
                 modifier = Modifier.size(16.dp)
@@ -405,7 +388,7 @@ private fun QuickMenuView(
             contentAlignment = Alignment.Center
         ) {
             AppIcon(
-                imageVector = if (hasMore) Icons.Default.MoreVert else Icons.Default.Settings,
+                imageVector = if (hasMore) AppSymbols.MoreVert else AppSymbols.Settings,
                 contentDescription = stringResource(if (hasMore) R.string.more_menu else R.string.setting),
                 tint = LegadoTheme.colorScheme.onSurface,
                 modifier = Modifier.size(16.dp)
@@ -484,7 +467,7 @@ private fun MoreMenuView(
             contentAlignment = Alignment.CenterStart
         ) {
             AppIcon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                imageVector = AppSymbols.ArrowBack,
                 contentDescription = stringResource(R.string.back),
                 tint = LegadoTheme.colorScheme.onSurface,
                 modifier = Modifier.size(20.dp)
@@ -526,7 +509,7 @@ private fun MoreMenuView(
             verticalAlignment = Alignment.CenterVertically
         ) {
             AppIcon(
-                imageVector = Icons.Default.Settings,
+                imageVector = AppSymbols.Settings,
                 contentDescription = stringResource(R.string.edit_menu_items),
                 tint = LegadoTheme.colorScheme.onSurface,
                 modifier = Modifier
@@ -580,24 +563,23 @@ private fun MoreMenuItem(
 }
 
 private fun ActionMenuItem.builtInIcon(): ImageVector? = when (id) {
-    R.id.menu_copy -> Icons.Outlined.ContentCopy
-    R.id.menu_share_str -> Icons.Outlined.Share
-    R.id.menu_browser -> Icons.Outlined.Language
-    R.id.menu_aloud -> Icons.AutoMirrored.Outlined.VolumeUp
-    R.id.menu_bookmark -> Icons.Outlined.Bookmark
-    R.id.menu_mark -> Icons.Outlined.BorderColor
-    R.id.menu_extend_selection -> Icons.AutoMirrored.Outlined.ArrowForward
-    R.id.menu_dict -> Icons.AutoMirrored.Outlined.MenuBook
-    R.id.menu_replace -> Icons.Outlined.FindReplace
-    R.id.menu_edit -> Icons.Outlined.Edit
-    R.id.menu_ai_clean, R.id.menu_ai_rewrite -> Icons.Outlined.SmartToy
-    R.id.menu_search_content -> Icons.Outlined.Search
+    R.id.menu_copy -> AppSymbols.ContentCopy
+    R.id.menu_share_str -> AppSymbols.Share
+    R.id.menu_browser -> AppSymbols.Language
+    R.id.menu_aloud -> AppSymbols.VolumeUp
+    R.id.menu_bookmark -> AppSymbols.Bookmark
+    R.id.menu_mark -> AppSymbols.BorderColor
+    R.id.menu_extend_selection -> AppSymbols.ArrowForward
+    R.id.menu_dict -> AppSymbols.MenuBook
+    R.id.menu_replace -> AppSymbols.FindReplace
+    R.id.menu_edit -> AppSymbols.Edit
+    R.id.menu_ai_clean, R.id.menu_ai_rewrite -> AppSymbols.SmartToy
+    R.id.menu_search_content -> AppSymbols.Search
     // 手动分配背景音乐场景：两个都是音乐图标，前/后靠文案区分
-    R.id.menu_insert_bgm_before -> Icons.Outlined.QueueMusic
-    R.id.menu_insert_bgm_after -> Icons.Outlined.PlaylistAdd
+    R.id.menu_insert_bgm_before -> AppSymbols.QueueMusic
+    R.id.menu_insert_bgm_after -> AppSymbols.PlaylistAdd
     else -> null
 }
-
 
 private class MoreMenuPositionProvider(
     private val density: Float,

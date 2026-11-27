@@ -10,8 +10,6 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Update
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -21,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import io.legado.app.core.ui.morph.BookCoverMorphAnchors
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.card.TextCard
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.progressIndicator.AppLinearProgressIndicator
 
 @OptIn(ExperimentalSharedTransitionApi::class)
@@ -93,7 +92,7 @@ fun BookshelfCover(
         if (!badgeText.isNullOrEmpty()) {
             TextCard(
                 text = badgeText,
-                icon = if (showBadgeDot) Icons.Default.Update else null,
+                icon = if (showBadgeDot) AppSymbols.Update else null,
                 iconSize = 12.dp,
                 modifier = Modifier
                     .align(Alignment.TopEnd)

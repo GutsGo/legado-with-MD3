@@ -9,10 +9,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.UnfoldMore
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -36,6 +32,7 @@ import io.legado.app.domain.usecase.ExploreKindUiUseCase
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.alert.AppAlertDialog
 import io.legado.app.ui.widget.components.icon.AppIcon
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.menu.AppAction
 import io.legado.app.ui.widget.components.menu.AppActionGroup
 import io.legado.app.ui.widget.components.menu.AppActionMenu
@@ -377,7 +374,7 @@ private fun rememberTrailingIcon(type: String, isSelected: Boolean): @Composable
                 {
                     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                         AppIcon(
-                            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                            imageVector = AppSymbols.KeyboardArrowRight,
                             contentDescription = null,
                             modifier = Modifier.height(14.dp),
                             tint = if (isSelected) LegadoTheme.colorScheme.onPrimaryContainer.copy(
@@ -391,7 +388,7 @@ private fun rememberTrailingIcon(type: String, isSelected: Boolean): @Composable
             ExploreKind.Type.toggle -> {
                 {
                     AppIcon(
-                        imageVector = Icons.Default.Refresh,
+                        imageVector = AppSymbols.Refresh,
                         contentDescription = null,
                         modifier = Modifier.height(14.dp),
                         tint = if (isSelected) LegadoTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f) else LegadoTheme.colorScheme.outlineVariant
@@ -402,7 +399,7 @@ private fun rememberTrailingIcon(type: String, isSelected: Boolean): @Composable
             ExploreKind.Type.select -> {
                 {
                     AppIcon(
-                        imageVector = Icons.Default.UnfoldMore,
+                        imageVector = AppSymbols.UnfoldMore,
                         contentDescription = null,
                         modifier = Modifier.height(14.dp),
                         tint = if (isSelected) LegadoTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f) else LegadoTheme.colorScheme.outlineVariant

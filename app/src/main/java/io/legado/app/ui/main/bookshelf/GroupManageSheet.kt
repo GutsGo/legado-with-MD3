@@ -19,10 +19,6 @@ import androidx.compose.foundation.lazy.grid.LazyGridItemScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -58,6 +54,7 @@ import io.legado.app.ui.widget.components.TinySwitch
 import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.ui.widget.components.icon.AppIcon
 import io.legado.app.ui.widget.components.icon.AppIcons
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetMenuAction
@@ -138,13 +135,13 @@ fun GroupManageSheet(
         },
         endSheetAction = if (!isEditing) {
             SheetAction(
-                icon = Icons.Default.Add,
+                icon = AppSymbols.Add,
                 contentDescription = stringResource(R.string.add),
                 menu = persistentListOf(
                     SheetMenuAction(
                         id = "group_add",
                         label = stringResource(R.string.group_add),
-                        icon = Icons.Default.Add,
+                        icon = AppSymbols.Add,
                         onClick = {
                             editingGroup = null
                             coverPath = null
@@ -154,7 +151,7 @@ fun GroupManageSheet(
                     SheetMenuAction(
                         id = "ai_auto_group",
                         label = stringResource(R.string.ai_auto_group),
-                        icon = Icons.Default.AutoAwesome,
+                        icon = AppSymbols.AutoAwesome,
                         onClick = {
                             aiAutoGroupSessionKey += 1L
                             showAiAutoGroup = true
@@ -163,7 +160,7 @@ fun GroupManageSheet(
                     SheetMenuAction(
                         id = "tag_group_add_rule",
                         label = stringResource(R.string.tag_group_add_rule),
-                        icon = Icons.Default.Add,
+                        icon = AppSymbols.Add,
                         onClick = {
                             editingTagRule = null
                             showTagRuleEdit = true
@@ -172,7 +169,7 @@ fun GroupManageSheet(
                     SheetMenuAction(
                         id = "tag_group_sync",
                         label = stringResource(R.string.tag_group_sync),
-                        icon = Icons.Default.Sync,
+                        icon = AppSymbols.Sync,
                         onClick = {
                             tagGroupRuleViewModel.onIntent(TagGroupRuleIntent.SyncGroups)
                         },

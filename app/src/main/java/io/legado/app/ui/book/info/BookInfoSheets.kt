@@ -20,15 +20,6 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.FilterList
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.outlined.FolderZip
-import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -65,6 +56,7 @@ import io.legado.app.ui.book.changecover.CoverOption
 import io.legado.app.ui.book.group.GroupEditSheet
 import io.legado.app.ui.book.search.ScopeSelectSheet
 import io.legado.app.ui.theme.LegadoTheme
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
 import kotlinx.collections.immutable.persistentListOf
 import io.legado.app.ui.theme.LocalAppUiConfiguration
@@ -108,7 +100,7 @@ fun WebFileSheet(
                             horizontalArrangement = Arrangement.spacedBy(12.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Icon(if (file.name.endsWith("zip") || file.name.endsWith("rar") || file.name.endsWith("7z")) Icons.Outlined.FolderZip else Icons.Outlined.Image, null)
+                            Icon(if (file.name.endsWith("zip") || file.name.endsWith("rar") || file.name.endsWith("7z")) AppSymbols.FolderZip else AppSymbols.Image, null)
                             Text(text = file.name, modifier = Modifier.weight(1f), style = LegadoTheme.typography.bodyMedium)
                         }
                     }
@@ -137,12 +129,12 @@ fun GroupSelectSheet(
         title = stringResource(R.string.group_select),
         startSheetAction = SheetAction(
             onClick = { showAddGroup = true },
-            icon = Icons.Default.Add,
+            icon = AppSymbols.Add,
             contentDescription = stringResource(R.string.group_add),
         ),
         endSheetAction = SheetAction(
             onClick = { onConfirm(selectedGroupId) },
-            icon = Icons.Default.Check,
+            icon = AppSymbols.Check,
             contentDescription = stringResource(R.string.confirm),
         ),
     ) {
@@ -178,7 +170,7 @@ fun GroupSelectSheet(
                         trailingAction = {
                             SmallPlainButton(
                                 onClick = { editingGroup = group },
-                                icon = Icons.Default.Edit,
+                                icon = AppSymbols.Edit,
                                 contentDescription = stringResource(R.string.edit)
                             )
                         },
@@ -243,14 +235,14 @@ fun ChangeCoverSheet(
         endSheetActions = persistentListOf(
             SheetAction(
                 onClick = { viewModel.onIntent(ChangeCoverIntent.ToggleSearch) },
-                icon = if (state.isSearching) Icons.Default.MoreVert else Icons.Default.Refresh,
+                icon = if (state.isSearching) AppSymbols.MoreVert else AppSymbols.Refresh,
                 contentDescription = stringResource(
                     if (state.isSearching) R.string.more_menu else R.string.refresh
                 ),
             ),
             SheetAction(
                 onClick = { showFilterSheet = true },
-                icon = Icons.Default.FilterList,
+                icon = AppSymbols.FilterList,
                 contentDescription = stringResource(R.string.screen),
             ),
         ),

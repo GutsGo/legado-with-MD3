@@ -19,8 +19,6 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -49,10 +47,10 @@ import io.legado.app.ui.widget.components.button.series.MediumOutlinedButton
 import io.legado.app.ui.widget.components.button.series.MediumPlainButton
 import io.legado.app.ui.widget.components.button.series.MediumTonalButton
 import io.legado.app.ui.widget.components.castCardMaxHeight
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.text.AppText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-
 
 /**
  * 多角色分配悬浮窗：阅读页主窗口内的居中卡片（不用 Dialog——独立窗口会让
@@ -161,7 +159,7 @@ fun ReadAloudCastSheet(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         MediumTonalButton(
                             onClick = onDismissRequest,
-                            icon = Icons.AutoMirrored.Filled.ArrowBack,
+                            icon = AppSymbols.ArrowBack,
                             contentDescription = stringResource(R.string.back),
                         )
                         AppText(

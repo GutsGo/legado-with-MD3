@@ -19,8 +19,6 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Book
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -61,6 +59,7 @@ import coil3.request.ImageRequest
 import io.legado.app.core.ui.morph.BookCoverMorphAnchors
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.LocalAppUiConfiguration
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import org.koin.compose.koinInject
 import java.util.concurrent.ConcurrentHashMap
 import io.legado.app.model.BookCover as BookCoverModel
@@ -219,7 +218,7 @@ fun BookCoverImage(
                 builtInFallback()
             } else {
                 Icon(
-                    Icons.Default.Book,
+                    AppSymbols.Book,
                     contentDescription = null,
                     tint = LegadoTheme.colorScheme.secondary,
                     modifier = Modifier
@@ -462,7 +461,6 @@ fun CoilBookCover(
         overlayContent?.invoke(this)
     }
 }
-
 
 /**
  * 转场两端的圆角形状：起点用源页面缓存下来的圆角，终点用本节点的 [radius]，

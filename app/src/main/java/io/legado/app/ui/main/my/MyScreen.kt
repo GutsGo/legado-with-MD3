@@ -22,23 +22,6 @@ import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import io.legado.app.ui.widget.components.coui.appVerticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ExitToApp
-import androidx.compose.material.icons.automirrored.filled.LibraryBooks
-import androidx.compose.material.icons.automirrored.filled.Rule
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.FindReplace
-import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.OpenInBrowser
-import androidx.compose.material.icons.filled.Sell
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Source
-import androidx.compose.material.icons.filled.Web
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.runtime.Composable
@@ -61,6 +44,7 @@ import io.legado.app.ui.widget.components.AppScaffold
 import io.legado.app.ui.widget.components.SplicedColumnGroup
 import io.legado.app.ui.widget.components.button.series.SmallPlainButton
 import io.legado.app.ui.widget.components.icon.AppIcons
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.settingItem.ClickableSettingItem
 import io.legado.app.ui.widget.components.settingItem.SwitchSettingItem
 import io.legado.app.ui.widget.components.topbar.GlassMediumFlexibleTopAppBar
@@ -68,6 +52,8 @@ import io.legado.app.ui.widget.components.topbar.GlassTopAppBarDefaults
 import kotlinx.coroutines.flow.collectLatest
 import org.koin.androidx.compose.koinViewModel
 
+/** 我的页行内图标边长；比通用组件默认的 24.dp 更收，文字列随之左移 4.dp。 */
+private val MyListItemIconSize = 20.dp
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @SuppressLint("InlinedApi") // 仅 API 37+ 缺少权限时才发出该 effect，权限名常量会被内联
@@ -181,8 +167,8 @@ fun MyScreen(
             ) {
                 ClickableSettingItem(
                     title = stringResource(R.string.book_source_manage),
-                    description = stringResource(R.string.book_source_manage_desc),
-                    imageVector = AppIcons.leadingOrNull(Icons.Default.Source),
+                    imageVector = AppIcons.leadingOrNull(AppSymbols.Source),
+                    iconSize = MyListItemIconSize,
                     onClick = {
                         onNavigate(
                             PrefClickEvent.OpenBookSourceManage
@@ -191,7 +177,8 @@ fun MyScreen(
                 )
                 ClickableSettingItem(
                     title = stringResource(R.string.replace_purify),
-                    imageVector = AppIcons.leadingOrNull(Icons.Default.FindReplace),
+                    imageVector = AppIcons.leadingOrNull(AppSymbols.FindReplace),
+                    iconSize = MyListItemIconSize,
                     onClick = {
                         onNavigate(
                             PrefClickEvent.OpenReplaceRules
@@ -200,17 +187,20 @@ fun MyScreen(
                 )
                 ClickableSettingItem(
                     title = stringResource(R.string.txt_toc_rule),
-                    imageVector = AppIcons.leadingOrNull(Icons.AutoMirrored.Filled.Rule),
+                    imageVector = AppIcons.leadingOrNull(AppSymbols.Rule),
+                    iconSize = MyListItemIconSize,
                     onClick = { onNavigate(PrefClickEvent.OpenTxtTocRule) }
                 )
                 ClickableSettingItem(
                     title = stringResource(R.string.dict_rule),
-                    imageVector = AppIcons.leadingOrNull(Icons.AutoMirrored.Filled.LibraryBooks),
+                    imageVector = AppIcons.leadingOrNull(AppSymbols.LibraryBooks),
+                    iconSize = MyListItemIconSize,
                     onClick = { onNavigate(PrefClickEvent.OpenDictRule) }
                 )
                 ClickableSettingItem(
                     title = stringResource(R.string.highlight_tag_config),
-                    imageVector = AppIcons.leadingOrNull(Icons.Default.Sell),
+                    imageVector = AppIcons.leadingOrNull(AppSymbols.Sell),
+                    iconSize = MyListItemIconSize,
                     onClick = { onNavigate(PrefClickEvent.OpenHighlightTagRule) }
                 )
             }
@@ -219,62 +209,61 @@ fun MyScreen(
                 title = stringResource(R.string.other)
             ) {
                 ClickableSettingItem(
-                    title = stringResource(R.string.ai_chat),
-                    imageVector = AppIcons.leadingOrNull(Icons.Default.AutoAwesome),
-                    onClick = onNavigateToChat
-                )
-                ClickableSettingItem(
                     title = stringResource(R.string.setting),
-                    imageVector = AppIcons.leadingOrNull(Icons.Default.Settings),
+                    imageVector = AppIcons.leadingOrNull(AppSymbols.Settings),
+                    iconSize = MyListItemIconSize,
                     onClick = {
                         onOpenSettings()
                     }
                 )
                 ClickableSettingItem(
+                    title = stringResource(R.string.ai_chat),
+                    imageVector = AppIcons.leadingOrNull(AppSymbols.AutoAwesome),
+                    iconSize = MyListItemIconSize,
+                    onClick = onNavigateToChat
+                )
+                ClickableSettingItem(
                     title = stringResource(R.string.bookmark),
-                    imageVector = AppIcons.leadingOrNull(Icons.Default.Bookmark),
+                    imageVector = AppIcons.leadingOrNull(AppSymbols.Bookmark),
+                    iconSize = MyListItemIconSize,
                     onClick = { onNavigate(PrefClickEvent.OpenAllBookmark) }
                 )
                 ClickableSettingItem(
                     title = stringResource(R.string.read_record),
-                    imageVector = AppIcons.leadingOrNull(Icons.Default.History),
+                    imageVector = AppIcons.leadingOrNull(AppSymbols.History),
+                    iconSize = MyListItemIconSize,
                     onClick = {
                         onNavigate(PrefClickEvent.OpenReadRecord)
                     }
                 )
                 ClickableSettingItem(
                     title = stringResource(R.string.cache_management),
-                    imageVector = AppIcons.leadingOrNull(Icons.Default.Download),
+                    imageVector = AppIcons.leadingOrNull(AppSymbols.Download),
+                    iconSize = MyListItemIconSize,
                     onClick = {
                         onNavigate(PrefClickEvent.OpenBookCacheManage)
                     }
                 )
                 ClickableSettingItem(
                     title = stringResource(R.string.file_manage),
-                    imageVector = AppIcons.leadingOrNull(Icons.Default.Folder),
+                    imageVector = AppIcons.leadingOrNull(AppSymbols.Folder),
+                    iconSize = MyListItemIconSize,
                     onClick = {
                         onNavigate(PrefClickEvent.StartActivity(FileManageActivity::class.java))
                     }
                 )
                 ClickableSettingItem(
                     title = stringResource(R.string.about),
-                    imageVector = AppIcons.leadingOrNull(Icons.Default.Info),
+                    imageVector = AppIcons.leadingOrNull(AppSymbols.Info),
+                    iconSize = MyListItemIconSize,
                     onClick = {
                         onNavigate(PrefClickEvent.OpenAbout)
-                    }
-                )
-                ClickableSettingItem(
-                    title = stringResource(R.string.exit),
-                    imageVector = AppIcons.leadingOrNull(Icons.AutoMirrored.Filled.ExitToApp),
-                    onClick = {
-                        onNavigate(PrefClickEvent.ExitApp)
                     }
                 )
             }
         }
     }
 }
-
 
 @Composable
 fun WebServiceSettingBlock(
@@ -290,7 +279,8 @@ fun WebServiceSettingBlock(
             } else {
                 stringResource(R.string.web_service_desc)
             },
-            imageVector = AppIcons.leadingOrNull(Icons.Default.Web),
+            imageVector = AppIcons.leadingOrNull(AppSymbols.Web),
+            iconSize = MyListItemIconSize,
             checked = uiState.isWebServiceRun,
             onCheckedChange = { onToggleWebService() }
         )
@@ -310,7 +300,7 @@ fun WebServiceSettingBlock(
                     onClick = {
                         onNavigate(PrefClickEvent.CopyUrl(uiState.webServiceAddress))
                     },
-                    icon = Icons.Default.ContentCopy,
+                    icon = AppSymbols.ContentCopy,
                     text = stringResource(R.string.copy_url)
                 )
 
@@ -320,7 +310,7 @@ fun WebServiceSettingBlock(
                     onClick = {
                         onNavigate(PrefClickEvent.OpenUrl(uiState.webServiceAddress))
                     },
-                    icon = Icons.Default.OpenInBrowser,
+                    icon = AppSymbols.OpenInBrowser,
                     text = stringResource(R.string.open_in_browser)
                 )
             }

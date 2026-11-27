@@ -16,12 +16,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.OpenInBrowser
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
@@ -45,6 +39,7 @@ import io.legado.app.model.Download
 import io.legado.app.ui.association.OnLineImportActivity
 import io.legado.app.ui.rss.read.VisibleWebViewCompose
 import io.legado.app.ui.widget.components.AppScaffold
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.OptionCard
 import io.legado.app.ui.widget.components.modalBottomSheet.OptionSheet
 import io.legado.app.ui.widget.components.progressIndicator.AppLinearProgressIndicator
@@ -130,7 +125,7 @@ fun WebViewRouteScreen(
                 actions = {
                     TopBarActionButton(
                         onClick = { webView?.reload() },
-                        imageVector = Icons.Default.Refresh,
+                        imageVector = AppSymbols.Refresh,
                         contentDescription = refreshDescription,
                     )
                     TopBarActionButton(
@@ -141,7 +136,7 @@ fun WebViewRouteScreen(
                                 ?: viewModel.baseUrl
                             context.openUrl(externalUrl)
                         },
-                        imageVector = Icons.Default.OpenInBrowser,
+                        imageVector = AppSymbols.OpenInBrowser,
                         contentDescription = openInBrowserDescription,
                     )
                     TopBarActionButton(
@@ -151,12 +146,12 @@ fun WebViewRouteScreen(
                                 ?: viewModel.baseUrl
                             context.sendToClip(currentUrl)
                         },
-                        imageVector = Icons.Default.ContentCopy,
+                        imageVector = AppSymbols.ContentCopy,
                         contentDescription = copyUrlDescription,
                     )
                     TopBarActionButton(
                         onClick = ::finishWithVerification,
-                        imageVector = Icons.Default.Check,
+                        imageVector = AppSymbols.Check,
                         contentDescription = confirmDescription,
                     )
                 },
@@ -315,7 +310,7 @@ fun WebViewRouteScreen(
         title = selectOperationTitle,
     ) {
         OptionCard(
-            icon = Icons.Default.Save,
+            icon = AppSymbols.Save,
             text = saveActionText,
             onClick = {
                 val imageUrl = imageUrlToSave

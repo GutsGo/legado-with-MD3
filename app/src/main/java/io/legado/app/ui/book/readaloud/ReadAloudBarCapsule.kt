@@ -19,10 +19,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -32,6 +28,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.sp
 import io.legado.app.R
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.text.AppText
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
@@ -392,13 +389,13 @@ fun ReadAloudBarCapsule(
             MediumPlainButton(
                 onClick = onTogglePause,
                 enabled = controlsEnabled,
-                icon = if (isPaused) Icons.Default.PlayArrow else Icons.Default.Pause,
+                icon = if (isPaused) AppSymbols.PlayArrow else AppSymbols.Pause,
                 contentDescription = stringResource(if (isPaused) R.string.resume else R.string.pause)
             )
             MediumPlainButton(
                 onClick = onStop,
                 enabled = controlsEnabled,
-                icon = Icons.Default.Close,
+                icon = AppSymbols.Close,
                 contentDescription = stringResource(R.string.exit)
             )
         }

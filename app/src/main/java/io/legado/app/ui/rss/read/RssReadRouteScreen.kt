@@ -31,17 +31,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Login
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.CleaningServices
-import androidx.compose.material.icons.filled.OpenInBrowser
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
@@ -73,6 +62,7 @@ import io.legado.app.ui.widget.components.AppTextField
 import io.legado.app.ui.widget.components.alert.AppAlertDialog
 import io.legado.app.ui.widget.components.button.ConfirmDismissButtonsRow
 import io.legado.app.ui.widget.components.icon.AppIcons
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.log.AppLogSheet
 import io.legado.app.ui.widget.components.menu.AppAction
 import io.legado.app.ui.widget.components.menu.AppActionGroup
@@ -367,7 +357,7 @@ fun RssReadRouteScreen(
                     },
                     actions = {
                         TopBarActionButton(
-                            imageVector = Icons.Default.Refresh,
+                            imageVector = AppSymbols.Refresh,
                             contentDescription = stringResource(R.string.refresh),
                             onClick = {
                                 if (viewModel.rssSource?.singleUrl == true) {
@@ -380,7 +370,7 @@ fun RssReadRouteScreen(
                         )
                         if (!startPage) {
                             TopBarActionButton(
-                                imageVector = Icons.Default.Star,
+                                imageVector = AppSymbols.Star,
                                 contentDescription = stringResource(R.string.favorite),
                                 onClick = {
                                     viewModel.addFavorite()
@@ -484,7 +474,7 @@ fun RssReadRouteScreen(
                                                 AppAction(
                                                     id = RssReadMenuShare,
                                                     label = shareLabel,
-                                                    icon = Icons.Default.Share,
+                                                    icon = AppSymbols.Share,
                                                 )
                                             )
                                             if (canPlayVideo) {
@@ -492,7 +482,7 @@ fun RssReadRouteScreen(
                                                     AppAction(
                                                         id = RssReadMenuPlayVideo,
                                                         label = playVideoLabel,
-                                                        icon = Icons.Default.PlayArrow,
+                                                        icon = AppSymbols.PlayArrow,
                                                     )
                                                 )
                                             }
@@ -501,9 +491,9 @@ fun RssReadRouteScreen(
                                                     id = RssReadMenuReadAloud,
                                                     label = readAloudLabel,
                                                     icon = if (isSpeaking) {
-                                                        Icons.Default.Stop
+                                                        AppSymbols.Stop
                                                     } else {
-                                                        Icons.AutoMirrored.Filled.VolumeUp
+                                                        AppSymbols.VolumeUp
                                                     },
                                                 )
                                             )
@@ -512,7 +502,7 @@ fun RssReadRouteScreen(
                                                     AppAction(
                                                         id = RssReadMenuLogin,
                                                         label = loginLabel,
-                                                        icon = Icons.AutoMirrored.Filled.Login,
+                                                        icon = AppSymbols.Login,
                                                     )
                                                 )
                                             }
@@ -533,7 +523,7 @@ fun RssReadRouteScreen(
                                                 AppAction(
                                                     id = RssReadMenuOpenInBrowser,
                                                     label = openInBrowserLabel,
-                                                    icon = Icons.Default.OpenInBrowser,
+                                                    icon = AppSymbols.OpenInBrowser,
                                                 )
                                             )
                                         }.toImmutableList(),
@@ -708,7 +698,7 @@ private fun FavoriteEditSheet(
         title = stringResource(R.string.favorite),
         endSheetAction = SheetAction(
             onClick = onDelete,
-            icon = Icons.Default.CleaningServices,
+            icon = AppSymbols.CleaningServices,
             contentDescription = stringResource(R.string.delete),
         )
     ) {

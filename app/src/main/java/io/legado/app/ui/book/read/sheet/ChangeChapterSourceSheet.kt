@@ -11,12 +11,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.FilterList
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.PauseCircleOutline
-import androidx.compose.material.icons.filled.PushPin
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -39,6 +33,7 @@ import io.legado.app.ui.widget.components.AppTextField
 import io.legado.app.ui.widget.components.EmptyMessage
 import io.legado.app.ui.widget.components.button.series.MediumPlainButton
 import io.legado.app.ui.widget.components.card.SelectionItemCard
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.menuItem.RoundDropdownMenuItem
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
@@ -66,7 +61,7 @@ fun ChangeChapterSourceSheet(
         onDismissRequest = onAnimationFinish,
         title = if (state.showToc) state.selectedSourceName else stringResource(R.string.chapter_change_source),
         startSheetAction = if (!state.showToc) SheetAction(
-            icon = Icons.Default.MoreVert,
+            icon = AppSymbols.MoreVert,
             contentDescription = stringResource(R.string.more_menu),
             menu = persistentListOf(
                 SheetMenuAction(
@@ -102,15 +97,15 @@ fun ChangeChapterSourceSheet(
         endSheetActions = if (!state.showToc) persistentListOf(
             SheetAction(
                 onClick = { onIntent(ChangeChapterSourceIntent.StartStopSearch) },
-                icon = if (state.isSearching) Icons.Default.PauseCircleOutline
-                else Icons.Default.Refresh,
+                icon = if (state.isSearching) AppSymbols.PauseCircleOutline
+                else AppSymbols.Refresh,
                 contentDescription = stringResource(
                     if (state.isSearching) R.string.pause else R.string.refresh
                 ),
             ),
             SheetAction(
                 onClick = { showFilterSheet = true },
-                icon = Icons.Default.FilterList,
+                icon = AppSymbols.FilterList,
                 contentDescription = stringResource(R.string.screen),
             ),
         ) else persistentListOf()
@@ -247,7 +242,7 @@ private fun SearchContent(
                     leadingContent = {
                         MediumPlainButton(
                             onClick = { onBookScoreClick(item) },
-                            icon = Icons.Default.PushPin,
+                            icon = AppSymbols.PushPin,
                             tint = if (bookScore > 0) LegadoTheme.colorScheme.primary else LegadoTheme.colorScheme.outline,
                             contentDescription = stringResource(R.string.a11y_pin_source)
                         )

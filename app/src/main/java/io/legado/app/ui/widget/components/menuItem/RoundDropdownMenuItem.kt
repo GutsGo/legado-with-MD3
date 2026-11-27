@@ -15,8 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MenuDefaults
@@ -44,6 +42,7 @@ import com.itos.coui.menu.CouiMenuDefaults
 import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.ProvideAppContentColor
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import ui.feice.mochi.effect.elastic.mochiPressDeform
 import ui.feice.mochi.shape.MochiRoundedRectangle
 import io.legado.app.ui.widget.components.icon.AppIcon
@@ -172,7 +171,7 @@ fun RoundDropdownMenuItem(
                     if (leadingIcon != null) { leadingIcon(); Spacer(Modifier.width(12.dp)) }
                     Text(text, Modifier.weight(1f), color = foreground, style = LegadoTheme.typography.labelLarge)
                     if (trailingIcon != null) { Spacer(Modifier.width(8.dp)); trailingIcon() }
-                    else if (isSelected) AppIcon(Icons.Default.Check, null, Modifier.size(18.dp), tint = foreground)
+                    else if (isSelected) AppIcon(AppSymbols.Check, null, Modifier.size(18.dp), tint = foreground)
                 }
             }
         }
@@ -223,7 +222,7 @@ fun RoundDropdownMenuItem(
                         trailingIcon()
                     } else if (isSelected) {
                         Spacer(Modifier.width(8.dp))
-                        AppIcon(Icons.Default.Check, null, Modifier.size(18.dp), tint = foreground)
+                        AppIcon(AppSymbols.Check, null, Modifier.size(18.dp), tint = foreground)
                     }
                 }
             }
@@ -288,7 +287,7 @@ fun RoundDropdownMenuItem(
                     } else {
                         Spacer(Modifier.width(8.dp))
                         AppIcon(
-                            imageVector = Icons.Default.Check,
+                            imageVector = AppSymbols.Check,
                             contentDescription = null,
                             modifier = Modifier.size(18.dp),
                             tint = if (isSelected) contentColor else Color.Transparent

@@ -21,8 +21,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -73,6 +71,7 @@ import io.legado.app.ui.widget.components.coui.LocalAppCouiNativeToolbar
 import io.legado.app.ui.widget.components.coui.rememberCouiCapsuleRenderer
 import io.legado.app.ui.widget.components.icon.AppIcon
 import io.legado.app.ui.widget.components.icon.AppIcons
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.mochi.keyboardClick
 import ui.feice.mochi.basic.MochiBarIconButton
 import ui.feice.mochi.basic.MochiBarButton
@@ -246,7 +245,7 @@ internal fun TopBarActionsRow(
 private fun TopBarButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    imageVector: ImageVector = Icons.AutoMirrored.Filled.ArrowBack,
+    imageVector: ImageVector = AppSymbols.ArrowBack,
     contentDescription: String? = null,
     text: String? = null,
     onLongClick: (() -> Unit)? = null,

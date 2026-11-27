@@ -7,17 +7,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.List
-import androidx.compose.material.icons.filled.Headphones
-import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.SkipNext
-import androidx.compose.material.icons.filled.SkipPrevious
-import androidx.compose.material.icons.filled.Stop
-import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -37,6 +26,7 @@ import io.legado.app.ui.book.read.ReadBookIntent
 import io.legado.app.ui.book.read.ReadBookUiState
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.button.series.MediumTonalButton
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.settingItem.TinyClickableSettingItem
 import io.legado.app.ui.widget.components.settingItem.TinySliderSettingItem
 import io.legado.app.ui.widget.components.settingItem.TinySwitchSettingItem
@@ -82,13 +72,13 @@ fun ReadAloudContent(
         ) {
             MediumTonalButton(
                 onClick = { onIntent(ReadBookIntent.ReadAloudPrevParagraph) },
-                icon = Icons.Default.SkipPrevious,
+                icon = AppSymbols.SkipPrevious,
                 contentDescription = stringResource(R.string.prev_sentence),
             )
             Spacer(Modifier.width(6.dp))
             MediumTonalButton(
                 onClick = { onIntent(ReadBookIntent.ReadAloudTogglePause) },
-                icon = if (state.isReadAloudPaused) Icons.Default.PlayArrow else Icons.Default.Pause,
+                icon = if (state.isReadAloudPaused) AppSymbols.PlayArrow else AppSymbols.Pause,
                 contentDescription = stringResource(
                     if (state.isReadAloudPaused) R.string.audio_play else R.string.pause
                 ),
@@ -99,13 +89,13 @@ fun ReadAloudContent(
                     onIntent(ReadBookIntent.ReadAloudStop)
                     onDismissRequest()
                 },
-                icon = Icons.Default.Stop,
+                icon = AppSymbols.Stop,
                 contentDescription = stringResource(R.string.stop),
             )
             Spacer(Modifier.width(6.dp))
             MediumTonalButton(
                 onClick = { onIntent(ReadBookIntent.ReadAloudNextParagraph) },
-                icon = Icons.Default.SkipNext,
+                icon = AppSymbols.SkipNext,
                 text = stringResource(R.string.next_sentence),
             )
         }
@@ -189,27 +179,27 @@ fun ReadAloudContent(
             horizontalArrangement = Arrangement.SpaceEvenly,
         ) {
             ActionButton(
-                icon = Icons.Default.Menu,
+                icon = AppSymbols.Menu,
                 label = stringResource(R.string.main_menu),
                 onClick = onOpenMainMenu,
             )
             ActionButton(
-                icon = Icons.AutoMirrored.Filled.List,
+                icon = AppSymbols.List,
                 label = stringResource(R.string.chapter_list),
                 onClick = onOpenChapterList,
             )
             ActionButton(
-                icon = Icons.Default.VisibilityOff,
+                icon = AppSymbols.VisibilityOff,
                 label = stringResource(R.string.to_backstage),
                 onClick = onGoToBackground,
             )
             ActionButton(
-                icon = Icons.Default.Settings,
+                icon = AppSymbols.Settings,
                 label = stringResource(R.string.setting),
                 onClick = onShowReadAloudConfig,
             )
             ActionButton(
-                icon = Icons.Default.Headphones,
+                icon = AppSymbols.Headphones,
                 label = stringResource(R.string.switch_to_read_aloud_player),
                 onClick = { onIntent(ReadBookIntent.OpenReadAloudPlayer) },
             )

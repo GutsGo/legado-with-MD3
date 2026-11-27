@@ -17,12 +17,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.RecordVoiceOver
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ListItem
@@ -62,6 +56,7 @@ import io.legado.app.ui.widget.components.CastImeScope
 import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.ui.widget.components.card.TextCard
 import io.legado.app.ui.widget.components.icon.AppIcon
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.reorderAccessibility
 import io.legado.app.ui.widget.components.text.AnimatedTextLine
 import io.legado.app.ui.widget.components.text.AppText
@@ -119,12 +114,12 @@ fun BookVoiceCastingScreen(
                 navigationIcon = { TopBarNavigationButton(onClick = onBack) },
                 actions = {
                     TopBarActionButton(
-                        imageVector = Icons.Default.RecordVoiceOver,
+                        imageVector = AppSymbols.RecordVoiceOver,
                         contentDescription = stringResource(R.string.read_aloud_engines_and_voices),
                         onClick = onManageCloudTts,
                     )
                     TopBarActionButton(
-                        imageVector = Icons.Default.Refresh,
+                        imageVector = AppSymbols.Refresh,
                         contentDescription = stringResource(R.string.refresh),
                         onClick = { onIntent(BookVoiceCastingIntent.Refresh) },
                     )
@@ -502,9 +497,9 @@ private fun VoiceCastingCard(
                     } else {
                         AppIcon(
                             imageVector = when (item.kind) {
-                                CastingSubjectKind.Narrator -> Icons.AutoMirrored.Filled.MenuBook
-                                CastingSubjectKind.Character -> Icons.Default.Person
-                                else -> Icons.Default.RecordVoiceOver
+                                CastingSubjectKind.Narrator -> AppSymbols.MenuBook
+                                CastingSubjectKind.Character -> AppSymbols.Person
+                                else -> AppSymbols.RecordVoiceOver
                             },
                             contentDescription = null,
                         )
@@ -559,7 +554,7 @@ private fun VoiceCastingCard(
                 !isCharacter && item.hasBinding && !item.voiceAvailable -> {
                     {
                         AppIcon(
-                            imageVector = Icons.Default.Warning,
+                            imageVector = AppSymbols.Warning,
                             contentDescription = stringResource(R.string.voice_unavailable),
                             tint = LegadoTheme.colorScheme.error,
                         )

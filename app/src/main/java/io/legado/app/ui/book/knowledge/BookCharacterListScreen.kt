@@ -16,12 +16,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -46,6 +40,7 @@ import io.legado.app.data.entities.BookCharacterProfile
 import io.legado.app.domain.model.AiReasoningLevel
 import io.legado.app.ui.ai.AiReasoningLevelSection
 import io.legado.app.ui.ai.AiTaskResultSheet
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
 import io.legado.app.ui.ai.chat.ReasoningCard
 import io.legado.app.ui.theme.LegadoTheme
@@ -124,7 +119,7 @@ fun BookCharacterListScreen(
                 actions = {
                     TopBarActionButton(
                         onClick = { onIntent(CharacterListIntent.OpenAiIdentify) },
-                        imageVector = Icons.Default.Person,
+                        imageVector = AppSymbols.Person,
                         contentDescription = stringResource(R.string.ai_identify_characters),
                     )
                 },
@@ -143,7 +138,7 @@ fun BookCharacterListScreen(
         floatingActionButton = {
             AppFloatingActionButton(
                 onClick = { onIntent(CharacterListIntent.AddCharacter) },
-                icon = Icons.Default.Add,
+                icon = AppSymbols.Add,
                 tooltipText = stringResource(R.string.add_character),
             )
         },
@@ -183,14 +178,14 @@ private fun CharacterIdentifySheet(
         title = stringResource(R.string.ai_identify_characters),
         startSheetAction = if (sheet != null) SheetAction(
             onClick = { onIntent(CharacterListIntent.RunAiIdentify) },
-            icon = Icons.Default.Refresh,
+            icon = AppSymbols.Refresh,
             contentDescription = stringResource(R.string.retry),
             enabled = !sheet.loading,
         ) else null,
         endSheetAction = if (sheet != null && sheet.candidates.isNotEmpty()) SheetAction(
             onClick = { onIntent(CharacterListIntent.SaveAiCandidates) },
             contentDescription = stringResource(R.string.ai_identify_characters_save),
-            icon = Icons.Default.Save,
+            icon = AppSymbols.Save,
             enabled = !sheet.loading,
         ) else null,
     ) {
@@ -266,7 +261,7 @@ private fun CharacterIdentifyCandidateRow(
                     modifier = Modifier.weight(1f),
                 )
                 AppIcon(
-                    imageVector = Icons.Default.KeyboardArrowDown,
+                    imageVector = AppSymbols.KeyboardArrowDown,
                     contentDescription = null,
                     tint = LegadoTheme.colorScheme.onSurfaceVariant,
                 )
@@ -366,7 +361,7 @@ private fun CharacterListItem(
                     )
                 } else {
                     AppIcon(
-                        imageVector = Icons.Default.Person,
+                        imageVector = AppSymbols.Person,
                         contentDescription = null,
                         modifier = Modifier.size(24.dp),
                         tint = LegadoTheme.colorScheme.onSurfaceVariant,

@@ -13,32 +13,6 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Chat
-import androidx.compose.material.icons.automirrored.filled.Login
-import androidx.compose.material.icons.automirrored.filled.Toc
-import androidx.compose.material.icons.filled.Animation
-import androidx.compose.material.icons.filled.AutoStories
-import androidx.compose.material.icons.filled.Block
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.BugReport
-import androidx.compose.material.icons.filled.CleanHands
-import androidx.compose.material.icons.filled.Comment
-import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.DisplaySettings
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Extension
-import androidx.compose.material.icons.filled.FindReplace
-import androidx.compose.material.icons.filled.Image
-import androidx.compose.material.icons.filled.Payment
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.SwapHoriz
-import androidx.compose.material.icons.filled.SwapVert
-import androidx.compose.material.icons.filled.Sync
-import androidx.compose.material.icons.filled.Translate
-import androidx.compose.material.icons.filled.Tune
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -65,6 +39,7 @@ import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.ConfigListEntry
 import io.legado.app.ui.widget.components.ReorderableConfigList
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.menu.AppAction
 import io.legado.app.ui.widget.components.menu.AppActionGroup
 import io.legado.app.ui.widget.components.menu.AppActionMenu
@@ -124,7 +99,7 @@ fun ReaderMoreActionsSheet(
                 actions = orderedVisibleActions(config, specs) + MoreActionSpec(
                     id = "configure_more_actions",
                     label = stringResource(R.string.more_actions_config),
-                    icon = Icons.Default.Settings,
+                    icon = AppSymbols.Settings,
                     onClick = { editing = true },
                 ),
                 state = state,
@@ -365,112 +340,112 @@ private fun moreActionSpecs(
     // 换源/刷新/下载/目录规则/编码这类的适用条件统一走按钮注册表，
     // 免得同一本书在这里能看见、在底栏却被过滤掉（反之亦然）。
     MoreActionSpec(
-        "source_custom_button", stringResource(R.string.custom_button), Icons.Default.Extension,
+        "source_custom_button", stringResource(R.string.custom_button), AppSymbols.Extension,
         applicable = isReadMenuActionApplicable("source_custom_button", state),
         onClick = { dispatch(ReadBookIntent.SourceCustomButton(false)) },
     ),
     // 书源四项：顶栏那行在开胶囊或「精简顶部按钮」时不可达，这里作为兜底入口
     MoreActionSpec(
-        "source_login", stringResource(R.string.login), Icons.AutoMirrored.Filled.Login,
+        "source_login", stringResource(R.string.login), AppSymbols.Login,
         applicable = isReadMenuActionApplicable("source_login", state),
         onClick = { dispatch(ReadBookIntent.ShowLogin) },
     ),
     MoreActionSpec(
-        "source_pay", stringResource(R.string.chapter_pay), Icons.Default.Payment,
+        "source_pay", stringResource(R.string.chapter_pay), AppSymbols.Payment,
         applicable = isReadMenuActionApplicable("source_pay", state),
         onClick = { dispatch(ReadBookIntent.PayAction) },
     ),
     MoreActionSpec(
-        "edit_source", stringResource(R.string.edit_source), Icons.Default.Edit,
+        "edit_source", stringResource(R.string.edit_source), AppSymbols.Edit,
         applicable = isReadMenuActionApplicable("edit_source", state),
         onClick = { dispatch(ReadBookIntent.OpenSourceEdit) },
     ),
     MoreActionSpec(
-        "disable_source", stringResource(R.string.disable_source), Icons.Default.Block,
+        "disable_source", stringResource(R.string.disable_source), AppSymbols.Block,
         applicable = isReadMenuActionApplicable("disable_source", state),
         onClick = { dispatch(ReadBookIntent.DisableSource) },
     ),
     MoreActionSpec(
-        "change_source", stringResource(R.string.change_origin), Icons.Default.SwapHoriz,
+        "change_source", stringResource(R.string.change_origin), AppSymbols.SwapHoriz,
         applicable = isReadMenuActionApplicable("change_source", state),
         onClick = { dispatch(ReadBookIntent.MenuChangeSource) }),
     MoreActionSpec(
-        "refresh", stringResource(R.string.menu_refresh), Icons.Default.Refresh,
+        "refresh", stringResource(R.string.menu_refresh), AppSymbols.Refresh,
         applicable = isReadMenuActionApplicable("refresh", state),
         onClick = { dispatch(ReadBookIntent.MenuRefreshDur) }),
     MoreActionSpec(
-        "download", stringResource(R.string.offline_cache), Icons.Default.CloudDownload,
+        "download", stringResource(R.string.offline_cache), AppSymbols.CloudDownload,
         applicable = isReadMenuActionApplicable("download", state),
         onClick = { onIntent(ReadBookIntent.ShowSheet(ReadBookSheet.Download)) }),
     MoreActionSpec(
         "audio_download",
-        stringResource(R.string.read_aloud_audio_download_entry), Icons.Default.Download,
+        stringResource(R.string.read_aloud_audio_download_entry), AppSymbols.Download,
         onClick = { onIntent(ReadBookIntent.ShowSheet(ReadBookSheet.AudioDownload)) }),
     MoreActionSpec(
-        "toc_rule", stringResource(R.string.txt_toc_rule), Icons.AutoMirrored.Filled.Toc,
+        "toc_rule", stringResource(R.string.txt_toc_rule), AppSymbols.Toc,
         applicable = isReadMenuActionApplicable("toc_rule", state),
         onClick = { dispatch(ReadBookIntent.MenuTocRegex) }),
     MoreActionSpec(
-        "charset", stringResource(R.string.set_charset), Icons.Default.Translate,
+        "charset", stringResource(R.string.set_charset), AppSymbols.Translate,
         applicable = isReadMenuActionApplicable("charset", state),
         onClick = { onIntent(ReadBookIntent.ShowSheet(ReadBookSheet.Charset)) }),
     MoreActionSpec(
-        "ai_chat", stringResource(R.string.ai_chat), Icons.AutoMirrored.Filled.Chat,
+        "ai_chat", stringResource(R.string.ai_chat), AppSymbols.Chat,
         onClick = { dispatch(ReadBookIntent.OpenAiChat) }),
     MoreActionSpec(
-        "edit_content", stringResource(R.string.edit_content), Icons.Default.Edit,
+        "edit_content", stringResource(R.string.edit_content), AppSymbols.Edit,
         onClick = { dispatch(ReadBookIntent.OpenContentEdit) }),
     MoreActionSpec(
-        "add_bookmark", stringResource(R.string.bookmark_add), Icons.Default.Bookmark,
+        "add_bookmark", stringResource(R.string.bookmark_add), AppSymbols.Bookmark,
         onClick = { dispatch(ReadBookIntent.AddBookmark) }),
     MoreActionSpec(
-        "text_processing", stringResource(R.string.text_processing), Icons.Default.FindReplace,
+        "text_processing", stringResource(R.string.text_processing), AppSymbols.FindReplace,
         onClick = { onIntent(ReadBookIntent.ShowSheet(ReadBookSheet.TextProcessing)) }),
     MoreActionSpec(
-        "highlight_rule", stringResource(R.string.highlight_rule_config), Icons.Default.Tune,
+        "highlight_rule", stringResource(R.string.highlight_rule_config), AppSymbols.Tune,
         onClick = { onIntent(ReadBookIntent.ShowSheet(ReadBookSheet.HighlightRuleConfig)) }),
     MoreActionSpec(
-        "read_style", stringResource(R.string.read_config), Icons.Default.DisplaySettings,
+        "read_style", stringResource(R.string.read_config), AppSymbols.DisplaySettings,
         onClick = { dispatch(ReadBookIntent.OpenReadMenuRoute(ReadBookMenuRoute.ReadStyle)) }),
     MoreActionSpec(
-        "reverse_content", stringResource(R.string.reverse_content), Icons.Default.SwapVert,
+        "reverse_content", stringResource(R.string.reverse_content), AppSymbols.SwapVert,
         onClick = { dispatch(ReadBookIntent.MenuReverseContent) }),
     MoreActionSpec(
-        "re_segment", stringResource(R.string.re_segment), Icons.AutoMirrored.Filled.Toc,
+        "re_segment", stringResource(R.string.re_segment), AppSymbols.Toc,
         selected = state.reSegment, onClick = { onIntent(ReadBookIntent.MenuReSegment) }),
     MoreActionSpec(
-        "del_ruby", stringResource(R.string.del_ruby_tag), Icons.Default.CleanHands,
+        "del_ruby", stringResource(R.string.del_ruby_tag), AppSymbols.CleanHands,
         applicable = state.isEpub, selected = state.delRubyTag,
         onClick = { onIntent(ReadBookIntent.MenuDelRubyTag) }),
     MoreActionSpec(
-        "del_h", stringResource(R.string.del_h_tag), Icons.Default.CleanHands,
+        "del_h", stringResource(R.string.del_h_tag), AppSymbols.CleanHands,
         applicable = state.isEpub, selected = state.delHTag,
         onClick = { onIntent(ReadBookIntent.MenuDelHTag) }),
     MoreActionSpec(
-        "image_style", stringResource(R.string.image_style), Icons.Default.Image,
+        "image_style", stringResource(R.string.image_style), AppSymbols.Image,
         onClick = {}),
     MoreActionSpec(
-        "page_anim", stringResource(R.string.book_page_anim), Icons.Default.Animation,
+        "page_anim", stringResource(R.string.book_page_anim), AppSymbols.Animation,
         onClick = {}),
     MoreActionSpec(
-        "simulated_reading", stringResource(R.string.simulated_reading), Icons.Default.AutoStories,
+        "simulated_reading", stringResource(R.string.simulated_reading), AppSymbols.AutoStories,
         onClick = { onIntent(ReadBookIntent.ShowSheet(ReadBookSheet.SimulatedReading)) }),
     MoreActionSpec(
-        "get_progress", stringResource(R.string.get_book_progress), Icons.Default.Sync,
+        "get_progress", stringResource(R.string.get_book_progress), AppSymbols.Sync,
         applicable = state.inBookshelf && state.isReadingProgressSyncConfigured,
         onClick = { dispatch(ReadBookIntent.MenuGetProgress) }),
     MoreActionSpec(
-        "cover_progress", stringResource(R.string.cover_book_progress), Icons.Default.Sync,
+        "cover_progress", stringResource(R.string.cover_book_progress), AppSymbols.Sync,
         applicable = state.inBookshelf && state.isReadingProgressSyncConfigured,
         onClick = { dispatch(ReadBookIntent.MenuCoverProgress) }),
     MoreActionSpec(
-        "bubble_style", stringResource(R.string.bubble_config), Icons.Default.Comment,
+        "bubble_style", stringResource(R.string.bubble_config), AppSymbols.Comment,
         onClick = { onIntent(ReadBookIntent.ShowSheet(ReadBookSheet.BubbleStyle)) }),
     MoreActionSpec(
-        "bottom_button_config", stringResource(R.string.config_btn), Icons.Default.Settings,
+        "bottom_button_config", stringResource(R.string.config_btn), AppSymbols.Settings,
         onClick = { onIntent(ReadBookIntent.ShowSheet(ReadBookSheet.ToolButtonConfig)) }),
     MoreActionSpec(
-        "log", stringResource(R.string.log), Icons.Default.BugReport,
+        "log", stringResource(R.string.log), AppSymbols.BugReport,
         onClick = { onIntent(ReadBookIntent.ShowSheet(ReadBookSheet.AppLog)) }),
 )
 

@@ -1,8 +1,6 @@
 package io.legado.app.ui.book.read.sheet
 
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -16,6 +14,7 @@ import io.legado.app.model.ReadBook
 import io.legado.app.ui.widget.components.AppTextField
 import io.legado.app.ui.widget.components.alert.AppAlertDialog
 import io.legado.app.ui.widget.components.icon.AppIcon
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.menu.AppChoiceDropdown
 import io.legado.app.ui.widget.components.menu.AppChoiceOption
 import kotlinx.collections.immutable.toImmutableList
@@ -53,7 +52,7 @@ fun CharsetConfigSheet(
                         compact = true,
                     ) {
                         AppIcon(
-                            imageVector = Icons.Default.KeyboardArrowDown,
+                            imageVector = AppSymbols.KeyboardArrowDown,
                             contentDescription = title,
                             modifier = this.modifier,
                         )

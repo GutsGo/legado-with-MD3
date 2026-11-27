@@ -25,30 +25,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Login
-import androidx.compose.material.icons.automirrored.filled.PlaylistPlay
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.Book
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.Crop
-import androidx.compose.material.icons.filled.CropFree
-import androidx.compose.material.icons.filled.CropSquare
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.FastForward
-import androidx.compose.material.icons.filled.Headphones
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.RadioButtonUnchecked
-import androidx.compose.material.icons.filled.Repeat
-import androidx.compose.material.icons.filled.RepeatOne
-import androidx.compose.material.icons.filled.Shuffle
-import androidx.compose.material.icons.filled.SkipNext
-import androidx.compose.material.icons.filled.SkipPrevious
-import androidx.compose.material.icons.filled.Speed
-import androidx.compose.material.icons.filled.SwapHoriz
-import androidx.compose.material.icons.filled.Timer
-import androidx.compose.material.icons.filled.WbTwilight
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -89,6 +65,7 @@ import io.legado.app.ui.widget.components.AppScaffold
 import io.legado.app.ui.widget.components.button.series.MediumPlainButton
 import io.legado.app.ui.widget.components.button.series.SmallAnimatedButton
 import io.legado.app.ui.widget.components.icon.AppIcons
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.log.AppLogSheet
 import io.legado.app.ui.widget.components.menu.AppAction
 import io.legado.app.ui.widget.components.menu.AppActionGroup
@@ -187,7 +164,7 @@ fun AudioPlayScreenContent(
                                         AppAction(
                                             id = "change_source",
                                             label = stringResource(R.string.change_origin),
-                                            icon = Icons.Default.SwapHoriz,
+                                            icon = AppSymbols.SwapHoriz,
                                         )
                                     )
                                     if (state.canLogin) {
@@ -195,7 +172,7 @@ fun AudioPlayScreenContent(
                                             AppAction(
                                                 id = "login",
                                                 label = stringResource(R.string.login),
-                                                icon = Icons.AutoMirrored.Filled.Login,
+                                                icon = AppSymbols.Login,
                                             )
                                         )
                                     }
@@ -203,35 +180,35 @@ fun AudioPlayScreenContent(
                                         AppAction(
                                             id = "copy_play_url",
                                             label = stringResource(R.string.copy_play_url),
-                                            icon = Icons.Default.ContentCopy,
+                                            icon = AppSymbols.ContentCopy,
                                         )
                                     )
                                     add(
                                         AppAction(
                                             id = "edit_source",
                                             label = stringResource(R.string.edit_book_source),
-                                            icon = Icons.Default.Edit,
+                                            icon = AppSymbols.Edit,
                                         )
                                     )
                                     add(
                                         AppAction(
                                             id = "skip_credits",
                                             label = stringResource(R.string.audio_play_skip_credits),
-                                            icon = Icons.Default.FastForward,
+                                            icon = AppSymbols.FastForward,
                                         )
                                     )
                                     add(
                                         AppAction(
                                             id = "gain",
                                             label = stringResource(R.string.audio_play_gain),
-                                            icon = Icons.AutoMirrored.Filled.VolumeUp,
+                                            icon = AppSymbols.VolumeUp,
                                         )
                                     )
                                     add(
                                         AppAction(
                                             id = "cover_ratio",
                                             label = stringResource(R.string.audio_play_cover_ratio),
-                                            icon = Icons.Default.Crop,
+                                            icon = AppSymbols.Crop,
                                         )
                                     )
                                     // 勾选态表达开关，而不是「当前选中项」
@@ -239,7 +216,7 @@ fun AudioPlayScreenContent(
                                         AppAction(
                                             id = "wake_lock",
                                             label = stringResource(R.string.audio_play_wake_lock),
-                                            icon = Icons.Default.Lock,
+                                            icon = AppSymbols.Lock,
                                             checked = state.wakeLockEnabled,
                                         )
                                     )
@@ -249,7 +226,7 @@ fun AudioPlayScreenContent(
                                             label = stringResource(
                                                 R.string.system_media_control_compatibility_change
                                             ),
-                                            icon = Icons.Default.Headphones,
+                                            icon = AppSymbols.Headphones,
                                             checked = state.mediaControlEnabled,
                                         )
                                     )
@@ -257,7 +234,7 @@ fun AudioPlayScreenContent(
                                         AppAction(
                                             id = "log",
                                             label = stringResource(R.string.log),
-                                            icon = Icons.Default.Info,
+                                            icon = AppSymbols.Info,
                                         )
                                     )
                                 }.toImmutableList(),
@@ -355,7 +332,7 @@ fun AudioPlayScreenContent(
                     MediumPlainButton(
                         onClick = { onIntent(AudioPlayIntent.PreviousChapter) },
                         enabled = state.canPrevious,
-                        icon = Icons.Default.SkipPrevious,
+                        icon = AppSymbols.SkipPrevious,
                         contentDescription = stringResource(R.string.previous_chapter),
                     )
                     AnimatedPlayPauseButton(
@@ -370,7 +347,7 @@ fun AudioPlayScreenContent(
                     MediumPlainButton(
                         onClick = { onIntent(AudioPlayIntent.NextChapter) },
                         enabled = state.canNext,
-                        icon = Icons.Default.SkipNext,
+                        icon = AppSymbols.SkipNext,
                         contentDescription = stringResource(R.string.next_chapter),
                     )
                 }
@@ -383,7 +360,7 @@ fun AudioPlayScreenContent(
                     SmallAnimatedButton(
                         containerColor = Color.Transparent,
                         checked = false,
-                        icon = Icons.Default.WbTwilight,
+                        icon = AppSymbols.WbTwilight,
                         text = playerBgModeLabel(state.bgMode),
                         contentDescription = playerBgModeLabel(state.bgMode),
                         onCheckedChange = { onIntent(AudioPlayIntent.CycleBgMode) },
@@ -399,7 +376,7 @@ fun AudioPlayScreenContent(
                     SmallAnimatedButton(
                         containerColor = Color.Transparent,
                         checked = false,
-                        icon = Icons.Default.Speed,
+                        icon = AppSymbols.Speed,
                         text = stringResource(R.string.audio_play_speed),
                         contentDescription = stringResource(R.string.audio_play_speed),
                         onCheckedChange = {
@@ -409,7 +386,7 @@ fun AudioPlayScreenContent(
                     SmallAnimatedButton(
                         containerColor = Color.Transparent,
                         checked = false,
-                        icon = Icons.Default.Timer,
+                        icon = AppSymbols.Timer,
                         text = stringResource(R.string.set_timer),
                         contentDescription = stringResource(R.string.set_timer),
                         onCheckedChange = {
@@ -662,7 +639,7 @@ private fun AudioCoverRatioSheet(
         title = stringResource(R.string.audio_play_cover_ratio),
     ) {
         OptionCard(
-            icon = Icons.Default.CropSquare,
+            icon = AppSymbols.CropSquare,
             text = stringResource(R.string.cover_ratio_square),
             onClick = {
                 onDismissRequest()
@@ -670,7 +647,7 @@ private fun AudioCoverRatioSheet(
             },
         )
         OptionCard(
-            icon = Icons.Default.RadioButtonUnchecked,
+            icon = AppSymbols.RadioButtonUnchecked,
             text = stringResource(R.string.cover_ratio_circle),
             onClick = {
                 onDismissRequest()
@@ -678,7 +655,7 @@ private fun AudioCoverRatioSheet(
             },
         )
         OptionCard(
-            icon = Icons.Default.Book,
+            icon = AppSymbols.Book,
             text = stringResource(R.string.cover_ratio_book),
             onClick = {
                 onDismissRequest()
@@ -686,7 +663,7 @@ private fun AudioCoverRatioSheet(
             },
         )
         OptionCard(
-            icon = Icons.Default.CropFree,
+            icon = AppSymbols.CropFree,
             text = stringResource(R.string.cover_ratio_unrestricted),
             onClick = {
                 onDismissRequest()
@@ -839,7 +816,6 @@ private fun AudioCoverPage(
     }
 }
 
-
 private fun formatAudioTime(valueMs: Int): String {
     val totalSeconds = (valueMs / 1000).coerceAtLeast(0)
     val hours = totalSeconds / 3600
@@ -861,8 +837,8 @@ private fun playModeContentDescription(mode: AudioPlay.PlayMode): String = when 
 }
 
 private fun playModeIcon(mode: AudioPlay.PlayMode): ImageVector = when (mode) {
-    AudioPlay.PlayMode.LIST_END_STOP -> Icons.AutoMirrored.Filled.PlaylistPlay
-    AudioPlay.PlayMode.SINGLE_LOOP -> Icons.Default.RepeatOne
-    AudioPlay.PlayMode.RANDOM -> Icons.Default.Shuffle
-    AudioPlay.PlayMode.LIST_LOOP -> Icons.Default.Repeat
+    AudioPlay.PlayMode.LIST_END_STOP -> AppSymbols.PlaylistPlay
+    AudioPlay.PlayMode.SINGLE_LOOP -> AppSymbols.RepeatOne
+    AudioPlay.PlayMode.RANDOM -> AppSymbols.Shuffle
+    AudioPlay.PlayMode.LIST_LOOP -> AppSymbols.Repeat
 }

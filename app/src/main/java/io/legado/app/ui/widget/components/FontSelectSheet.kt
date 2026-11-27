@@ -2,10 +2,6 @@ package io.legado.app.ui.widget.components
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.FileOpen
-import androidx.compose.material.icons.filled.FolderOpen
-import androidx.compose.material.icons.filled.TextFields
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -21,6 +17,7 @@ import androidx.core.net.toUri
 import androidx.documentfile.provider.DocumentFile
 import io.legado.app.R
 import io.legado.app.help.importFontFiles
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetMenuAction
@@ -54,7 +51,7 @@ fun FontSelectSheet(
     onSelectFont: (FileDoc) -> Unit,
     onOpenFolderPicker: () -> Unit,
     startSheetAction: SheetAction? = null,
-    folderIcon: ImageVector = Icons.Default.FolderOpen,
+    folderIcon: ImageVector = AppSymbols.FolderOpen,
     folderContentDescription: String? = null,
     onSelectSystemTypeface: ((Int) -> Unit)? = null,
     systemTypefaces: Array<String>? = null,
@@ -103,7 +100,7 @@ fun FontSelectSheet(
             if (typefaces != null && selectTypeface != null) {
                 add(
                     SheetAction(
-                        icon = Icons.Default.TextFields,
+                        icon = AppSymbols.TextFields,
                         contentDescription = stringResource(R.string.select_font),
                         menu = typefaces.mapIndexed { index, name ->
                             SheetMenuAction(
@@ -124,7 +121,7 @@ fun FontSelectSheet(
         endSheetActions = persistentListOf(
             SheetAction(
                 onClick = { importFontLauncher.launch(fontPickMimeTypes) },
-                icon = Icons.Default.FileOpen,
+                icon = AppSymbols.FileOpen,
                 contentDescription = stringResource(R.string.font_import),
             ),
             SheetAction(

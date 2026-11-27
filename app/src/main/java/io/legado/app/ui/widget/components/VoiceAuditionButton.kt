@@ -8,10 +8,6 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Immutable
@@ -41,6 +37,7 @@ import io.legado.app.help.readaloud.effect.VoiceEffectAudio
 import io.legado.app.help.readaloud.effect.VoiceEffectStore
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.button.series.SmallPlainButton
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.text.AppText
 import io.legado.app.utils.toastOnUi
 import kotlinx.coroutines.Dispatchers
@@ -272,9 +269,9 @@ private fun AuditionIcon(
 
 /** 试听三态的图标：合成中自转的刷新图标 / 播放中停止 / 待命播放。 */
 private fun auditionIconOf(audition: VoiceAuditionController): ImageVector = when {
-    audition.busy -> Icons.Default.Refresh
-    audition.playing -> Icons.Default.Pause
-    else -> Icons.Default.PlayArrow
+    audition.busy -> AppSymbols.Refresh
+    audition.playing -> AppSymbols.Pause
+    else -> AppSymbols.PlayArrow
 }
 
 /**

@@ -13,12 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.ImportExport
-import androidx.compose.material.icons.filled.Restore
-import androidx.compose.material.icons.filled.SaveAlt
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -49,6 +43,7 @@ import io.legado.app.ui.widget.components.alert.AppAlertDialog
 import io.legado.app.ui.widget.components.button.series.SmallPlainButton
 import io.legado.app.ui.widget.components.castCardMaxHeight
 import io.legado.app.ui.widget.components.icon.AppIcons
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.modalBottomSheet.OptionCard
 import io.legado.app.ui.widget.components.modalBottomSheet.OptionSheet
@@ -138,12 +133,12 @@ fun VoiceEffectScreen(
                 actions = {
                     TopBarActionButton(
                         onClick = { onIntent(VoiceEffectIntent.ShowIoSheet) },
-                        imageVector = Icons.Default.ImportExport,
+                        imageVector = AppSymbols.ImportExport,
                         contentDescription = stringResource(R.string.cast_pool_io),
                     )
                     TopBarActionButton(
                         onClick = { onIntent(VoiceEffectIntent.ShowCreate) },
-                        imageVector = Icons.Default.Add,
+                        imageVector = AppSymbols.Add,
                         contentDescription = stringResource(R.string.voice_effect_create),
                     )
                 },
@@ -212,7 +207,7 @@ fun VoiceEffectScreen(
         title = stringResource(R.string.cast_pool_io),
     ) {
         OptionCard(
-            icon = Icons.Default.CloudDownload,
+            icon = AppSymbols.CloudDownload,
             text = stringResource(R.string.voice_effect_import),
             onClick = {
                 onIntent(VoiceEffectIntent.DismissIoSheet)
@@ -220,7 +215,7 @@ fun VoiceEffectScreen(
             },
         )
         OptionCard(
-            icon = Icons.Default.SaveAlt,
+            icon = AppSymbols.SaveAlt,
             text = stringResource(R.string.voice_effect_export),
             onClick = {
                 onIntent(VoiceEffectIntent.DismissIoSheet)
@@ -228,7 +223,7 @@ fun VoiceEffectScreen(
             },
         )
         OptionCard(
-            icon = Icons.Default.Restore,
+            icon = AppSymbols.Restore,
             text = stringResource(R.string.voice_effect_restore),
             onClick = {
                 onIntent(VoiceEffectIntent.DismissIoSheet)

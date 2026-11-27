@@ -99,7 +99,7 @@ class ExposedDropdownMenuBaselineContractTest {
     fun manageButtonRemainsBesideTheField() {
         val source = codeOf(REPLACE_EDIT)
         assertTrue("分组管理回调丢失", source.contains("onClick = onManageClick"))
-        assertTrue("分组管理图标丢失", source.contains("icon = Icons.Default.Settings"))
+        assertTrue("分组管理图标丢失", source.contains("icon = AppSymbols.Settings"))
         assertTrue(
             "分组管理无障碍名称丢失",
             source.contains("contentDescription = stringResource(R.string.group_management)"),

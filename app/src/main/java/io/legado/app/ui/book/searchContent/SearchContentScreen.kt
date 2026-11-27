@@ -19,16 +19,6 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Book
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Code
-import androidx.compose.material.icons.filled.CollectionsBookmark
-import androidx.compose.material.icons.filled.FindReplace
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.MyLocation
-import androidx.compose.material.icons.filled.Stop
-import androidx.compose.material.icons.outlined.DeleteSweep
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -70,6 +60,7 @@ import io.legado.app.ui.widget.components.button.series.ToggleStyle
 import io.legado.app.ui.widget.components.card.TextCard
 import io.legado.app.ui.widget.components.icon.AppIcon
 import io.legado.app.ui.widget.components.icon.AppIcons
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.lazylist.FastScrollLazyColumn
 import io.legado.app.ui.widget.components.progressIndicator.AppLinearProgressIndicator
 import io.legado.app.ui.widget.components.text.AppText
@@ -211,8 +202,8 @@ fun SearchContentScreen(
                         TopBarAnimatedActionButton(
                             checked = replaceEnabled,
                             onCheckedChange = { onIntent(SearchContentIntent.ToggleReplace(it)) },
-                            iconChecked = Icons.Default.FindReplace,
-                            iconUnchecked = Icons.Default.FindReplace,
+                            iconChecked = AppSymbols.FindReplace,
+                            iconUnchecked = AppSymbols.FindReplace,
                             activeText = "替换开启",
                             inactiveText = "替换关闭"
                         )
@@ -220,8 +211,8 @@ fun SearchContentScreen(
                         TopBarAnimatedActionButton(
                             checked = regexReplace,
                             onCheckedChange = { onIntent(SearchContentIntent.ToggleRegex(it)) },
-                            iconChecked = Icons.Default.Code,
-                            iconUnchecked = Icons.Default.Code,
+                            iconChecked = AppSymbols.Code,
+                            iconUnchecked = AppSymbols.Code,
                             activeText = "正则开启",
                             inactiveText = "正则关闭"
                         )
@@ -267,10 +258,10 @@ fun SearchContentScreen(
                     label = "FabIconTransition"
                 ) { searching ->
                     if (searching) {
-                        AppIcon(Icons.Default.Stop, contentDescription = stringResource(R.string.stop))
+                        AppIcon(AppSymbols.Stop, contentDescription = stringResource(R.string.stop))
                     } else {
                         AppIcon(
-                            Icons.Default.MyLocation,
+                            AppSymbols.MyLocation,
                             contentDescription = stringResource(R.string.a11y_locate_current_chapter)
                         )
                     }
@@ -383,8 +374,8 @@ fun SearchHistoryList(
                 checked = onlyThisBook,
                 onCheckedChange = { onToggleScope() },
                 style = ToggleStyle.Tonal,
-                iconChecked = Icons.Default.Book,
-                icon = Icons.Default.CollectionsBookmark,
+                iconChecked = AppSymbols.Book,
+                icon = AppSymbols.CollectionsBookmark,
                 text = "仅本书"
             )
         }
@@ -404,12 +395,12 @@ fun SearchHistoryList(
                             .clickable { onHistoryClick(item) }
                             .animateItem(),
                         leadingContent = {
-                            Icon(Icons.Default.History, contentDescription = null)
+                            Icon(AppSymbols.History, contentDescription = null)
                         },
                         trailingContent = {
                             SmallPlainButton(
                                 onClick = { onDeleteHistory(item) },
-                                icon = Icons.Default.Close,
+                                icon = AppSymbols.Close,
                                 contentDescription = stringResource(R.string.delete)
                             )
                         },
@@ -436,7 +427,7 @@ fun SearchHistoryList(
                         MediumOutlinedButton(
                             onClick = onClearHistory,
                             modifier = Modifier.fillMaxWidth(0.6f),
-                            icon = Icons.Outlined.DeleteSweep,
+                            icon = AppSymbols.DeleteSweep,
                             text = "清除搜索历史"
                         )
                     }

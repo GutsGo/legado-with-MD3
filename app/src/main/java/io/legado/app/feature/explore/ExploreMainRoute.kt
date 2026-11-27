@@ -13,11 +13,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.FormatListBulleted
-import androidx.compose.material.icons.automirrored.outlined.Label
-import androidx.compose.material.icons.filled.Group
-import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -55,6 +50,7 @@ import io.legado.app.ui.widget.components.SearchBar
 import io.legado.app.ui.widget.components.explore.ExploreKindSelectSheet
 import io.legado.app.ui.widget.components.icon.AppIcon
 import io.legado.app.ui.widget.components.icon.AppIcons
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.menu.AppAction
 import io.legado.app.ui.widget.components.menu.AppActionGroup
 import io.legado.app.ui.widget.components.menu.AppActionMenu
@@ -138,7 +134,7 @@ fun ExploreMainRoute(
                         trailingAction = {
                             AppTabRowIconButton(
                                 onClick = { kindSheetVisible = true },
-                                icon = Icons.AutoMirrored.Outlined.FormatListBulleted,
+                                icon = AppSymbols.FormatListBulleted,
                                 contentDescription = stringResource(R.string.select_or_search_category),
                             )
                         },
@@ -202,7 +198,7 @@ fun ExploreMainRoute(
                                         )
                                     )
                                 },
-                                imageVector = Icons.Filled.SwapHoriz,
+                                imageVector = AppSymbols.SwapHoriz,
                                 contentDescription = stringResource(R.string.explore_source_list),
                             )
                             TopBarActionButton(
@@ -239,7 +235,7 @@ fun ExploreMainRoute(
                                         AppAction(
                                             "group:",
                                             allGroupLabel,
-                                            icon = Icons.Default.Group,
+                                            icon = AppSymbols.Group,
                                         )
                                     )
                                     sourceState.groups.forEach { group ->
@@ -247,7 +243,7 @@ fun ExploreMainRoute(
                                             AppAction(
                                                 "group:$group",
                                                 group,
-                                                icon = Icons.AutoMirrored.Outlined.Label,
+                                                icon = AppSymbols.Label,
                                             )
                                         )
                                     }
@@ -273,7 +269,7 @@ fun ExploreMainRoute(
                                                 ExploreMainIntent.ShowContent(true)
                                             )
                                         },
-                                        imageVector = Icons.Filled.SwapHoriz,
+                                        imageVector = AppSymbols.SwapHoriz,
                                         contentDescription = stringResource(R.string.explore_main_content),
                                     )
                                     TopBarActionButton(
@@ -343,7 +339,7 @@ fun ExploreMainRoute(
                                                 )
                                             )
                                         },
-                                        imageVector = Icons.Filled.SwapHoriz,
+                                        imageVector = AppSymbols.SwapHoriz,
                                         contentDescription = stringResource(R.string.explore_main_content),
                                     )
                                 },

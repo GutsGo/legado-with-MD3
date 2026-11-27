@@ -8,11 +8,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -36,6 +31,7 @@ import io.legado.app.ui.widget.components.TinySwitch
 import io.legado.app.ui.widget.components.alert.AppAlertDialog
 import io.legado.app.ui.widget.components.button.series.SmallTonalButton
 import io.legado.app.ui.widget.components.filePicker.FilePickerSheet
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.importComponents.BatchImportDialog
 import io.legado.app.ui.widget.components.importComponents.SourceInputDialog
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
@@ -129,11 +125,11 @@ fun HighlightRuleConfigSheet(
         title = stringResource(R.string.highlight_rule_config),
         startSheetAction = SheetAction(
             onClick = { onIntent(ReadBookIntent.AddHighlightRule) },
-            icon = Icons.Default.Add,
+            icon = AppSymbols.Add,
             contentDescription = stringResource(R.string.add),
         ),
         endSheetAction = SheetAction(
-            icon = Icons.Default.MoreVert,
+            icon = AppSymbols.MoreVert,
             contentDescription = stringResource(R.string.more_menu),
             menu = persistentListOf(
                 SheetMenuAction(
@@ -260,12 +256,12 @@ private fun HighlightRuleItem(
                 )
                 SmallTonalButton(
                     onClick = onEditClick,
-                    icon = Icons.Default.Edit,
+                    icon = AppSymbols.Edit,
                     contentDescription = stringResource(R.string.edit)
                 )
                 SmallTonalButton(
                     onClick = onDeleteClick,
-                    icon = Icons.Default.Delete,
+                    icon = AppSymbols.Delete,
                     contentDescription = stringResource(R.string.delete)
                 )
             }

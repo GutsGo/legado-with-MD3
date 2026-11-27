@@ -14,13 +14,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -49,6 +42,7 @@ import io.legado.app.ui.widget.components.button.series.MediumTonalButton
 import io.legado.app.ui.widget.components.button.series.SmallPlainButton
 import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.ui.widget.components.card.SelectionItemCard
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.menuItem.RoundDropdownMenuItem
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
@@ -100,14 +94,14 @@ fun AiAutoGroupSheet(
         endSheetAction = when (state.phase) {
             AiAutoGroupPhase.Reviewing -> SheetAction(
                 onClick = { viewModel.onIntent(AiAutoGroupIntent.RequestApply) },
-                icon = Icons.Default.Check,
+                icon = AppSymbols.Check,
                 contentDescription = stringResource(R.string.ai_auto_group_confirm_execute),
                 enabled = state.assignedBookCount > 0,
             )
 
             AiAutoGroupPhase.Result -> SheetAction(
                 onClick = closeSheet,
-                icon = Icons.Default.Close,
+                icon = AppSymbols.Close,
                 contentDescription = stringResource(R.string.close),
             )
 
@@ -351,7 +345,7 @@ private fun AutoGroupProgressContent(
             Spacer(modifier = Modifier.height(16.dp))
             MediumPlainButton(
                 onClick = onCancel,
-                icon = Icons.Default.Close,
+                icon = AppSymbols.Close,
                 text = stringResource(R.string.cancel),
             )
         }
@@ -384,13 +378,13 @@ private fun AutoGroupReviewContent(
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     MediumTonalButton(
                         onClick = { onIntent(AiAutoGroupIntent.Revise) },
-                        icon = Icons.Default.Refresh,
+                        icon = AppSymbols.Refresh,
                         text = stringResource(R.string.ai_auto_group_readjust),
                         enabled = state.revisionInstruction.isNotBlank(),
                     )
                     MediumPlainButton(
                         onClick = { onIntent(AiAutoGroupIntent.RequestApply) },
-                        icon = Icons.Default.PlayArrow,
+                        icon = AppSymbols.PlayArrow,
                         text = stringResource(R.string.ai_auto_group_confirm_execute),
                         enabled = state.assignedBookCount > 0,
                     )
@@ -416,7 +410,7 @@ private fun AutoGroupReviewContent(
                     onIntent(AiAutoGroupIntent.AddGroup(newGroupName))
                     newGroupName = ""
                 },
-                icon = Icons.Default.Add,
+                icon = AppSymbols.Add,
                 contentDescription = stringResource(R.string.ai_auto_group_add_group),
             )
         }
@@ -517,7 +511,7 @@ private fun AutoGroupCard(
                 )
                 MediumPlainButton(
                     onClick = { onIntent(AiAutoGroupIntent.RemoveGroup(group.key)) },
-                    icon = Icons.Default.Delete,
+                    icon = AppSymbols.Delete,
                     contentDescription = stringResource(R.string.ai_auto_group_delete_group),
                 )
             }
@@ -578,7 +572,7 @@ private fun AutoGroupBookItem(
         trailingAction = {
             SmallPlainButton(
                 onClick = { onIntent(AiAutoGroupIntent.IgnoreBook(book.bookUrl)) },
-                icon = Icons.Default.Close,
+                icon = AppSymbols.Close,
                 contentDescription = stringResource(R.string.ai_auto_group_ignore),
             )
         },
@@ -660,7 +654,7 @@ private fun AutoGroupResultContent(
                     .padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(Icons.Default.Check, contentDescription = null)
+                Icon(AppSymbols.Check, contentDescription = null)
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
                     text = resultText,

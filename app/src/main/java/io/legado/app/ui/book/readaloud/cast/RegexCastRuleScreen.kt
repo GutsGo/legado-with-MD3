@@ -11,11 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.CreateNewFolder
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Upload
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -39,6 +34,7 @@ import io.legado.app.ui.widget.components.CastOption
 import io.legado.app.ui.widget.components.VoiceAuditionButton
 import io.legado.app.ui.widget.components.castCardMaxHeight
 import io.legado.app.ui.widget.components.icon.AppIcons
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
 import io.legado.app.ui.widget.components.settingItem.TinySwitchSettingItem
@@ -156,22 +152,22 @@ fun RegexCastRuleScreen(
                                 )
                             )
                         },
-                        imageVector = Icons.Default.Download,
+                        imageVector = AppSymbols.Download,
                         contentDescription = stringResource(R.string.regex_cast_import),
                     )
                     TopBarActionButton(
                         onClick = { exporter.launch("regex_cast_rules.json") },
-                        imageVector = Icons.Default.Upload,
+                        imageVector = AppSymbols.Upload,
                         contentDescription = stringResource(R.string.regex_cast_export),
                     )
                     TopBarActionButton(
                         onClick = { onIntent(RegexCastRuleIntent.CreateGroup("")) },
-                        imageVector = Icons.Default.CreateNewFolder,
+                        imageVector = AppSymbols.CreateNewFolder,
                         contentDescription = stringResource(R.string.regex_cast_new_group),
                     )
                     TopBarActionButton(
                         onClick = { onIntent(RegexCastRuleIntent.ShowCreate) },
-                        imageVector = Icons.Default.Add,
+                        imageVector = AppSymbols.Add,
                         contentDescription = stringResource(R.string.regex_cast_create),
                     )
                 },

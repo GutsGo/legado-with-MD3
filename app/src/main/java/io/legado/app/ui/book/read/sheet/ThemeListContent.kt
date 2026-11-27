@@ -36,19 +36,6 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.FormatListBulleted
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.Upload
-import androidx.compose.material.icons.filled.VerticalAlignBottom
-import androidx.compose.material.icons.filled.VerticalAlignTop
-import androidx.compose.material.icons.outlined.DarkMode
-import androidx.compose.material.icons.outlined.GridView
-import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -92,6 +79,7 @@ import io.legado.app.ui.widget.components.alert.AppAlertDialog
 import io.legado.app.ui.widget.components.button.series.SmallTonalButton
 import io.legado.app.ui.widget.components.card.NormalCard
 import io.legado.app.ui.widget.components.icon.AppIcons
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.menu.AppAnchoredPanel
 import io.legado.app.ui.widget.components.menuItem.RoundDropdownMenuItem
 import io.legado.app.ui.widget.components.reader.ScrollFabButtons
@@ -285,16 +273,16 @@ fun ThemeListContent(
                     SmallTonalButton(
                         onClick = onToggleDayNight,
                         // 用 Outlined：笔画与项目自绘的线条保持一致（Filled 版偏重）
-                        icon = if (isNightTheme) Icons.Outlined.DarkMode else Icons.Outlined.LightMode,
+                        icon = if (isNightTheme) AppSymbols.DarkMode else AppSymbols.LightMode,
                         contentDescription = stringResource(R.string.theme_mode),
                     )
                     SmallTonalButton(
                         onClick = { flowMode = !flowMode },
                         // 显示"将要切到"的那种布局
                         icon = if (flowMode) {
-                            Icons.Outlined.GridView
+                            AppSymbols.GridView
                         } else {
-                            Icons.AutoMirrored.Outlined.FormatListBulleted
+                            AppSymbols.FormatListBulleted
                         },
                         contentDescription = stringResource(
                             if (flowMode) R.string.theme_list_layout_grid
@@ -572,7 +560,7 @@ fun ThemeListContent(
                                 )
                                 if (manageMode && isPreset) {
                                     Icon(
-                                        imageVector = Icons.Default.Lock,
+                                        imageVector = AppSymbols.Lock,
                                         contentDescription = null,
                                         tint = LegadoTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier
@@ -595,7 +583,7 @@ fun ThemeListContent(
                                         contentAlignment = Alignment.Center,
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Default.Check,
+                                            imageVector = AppSymbols.Check,
                                             contentDescription = null,
                                             tint = LegadoTheme.colorScheme.onPrimary,
                                             modifier = Modifier.size(10.dp),
@@ -623,7 +611,7 @@ fun ThemeListContent(
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Icon(
-                                        Icons.Default.Add,
+                                        AppSymbols.Add,
                                         contentDescription = stringResource(R.string.add),
                                         modifier = Modifier.size(20.dp),
                                     )
@@ -708,7 +696,7 @@ fun ThemeListContent(
                 // 分享：打包选中的主题 → 直接调系统分享面板（不改数据，所以不清空选中）
                 leadingAction = ActionItem(
                     text = stringResource(R.string.share),
-                    icon = Icons.Default.Share,
+                    icon = AppSymbols.Share,
                 ) {
                     onIntent(ReadBookIntent.ShareReadStyleConfigs(selectedIndices.toList()))
                 },
@@ -723,7 +711,7 @@ fun ThemeListContent(
                 },
                 primaryAction = ActionItem(
                     text = stringResource(R.string.delete),
-                    icon = Icons.Default.Delete,
+                    icon = AppSymbols.Delete,
                 ) {
                     // 二次确认：先挂起，点"确认"才真删（也不在这里清空选中）
                     pendingDeleteIndices = selectedIndices.toList()
@@ -731,15 +719,15 @@ fun ThemeListContent(
                 secondaryActions = listOf(
                     ActionItem(
                         text = stringResource(R.string.move_to_top),
-                        icon = Icons.Default.VerticalAlignTop,
+                        icon = AppSymbols.VerticalAlignTop,
                     ) { moveSelectionToEdge(toTop = true) },
                     ActionItem(
                         text = stringResource(R.string.move_to_bottom),
-                        icon = Icons.Default.VerticalAlignBottom,
+                        icon = AppSymbols.VerticalAlignBottom,
                     ) { moveSelectionToEdge(toTop = false) },
                     ActionItem(
                         text = stringResource(R.string.export_str),
-                        icon = Icons.Default.Upload,
+                        icon = AppSymbols.Upload,
                     ) {
                         // 导出不改数据，不清空选中，方便继续操作
                         onIntent(ReadBookIntent.ExportReadStyleConfigs(selectedIndices.toList()))
@@ -817,7 +805,7 @@ private fun ThemeFlowChip(
         ) {
             if (config == null) {
                 Icon(
-                    imageVector = Icons.Default.Add,
+                    imageVector = AppSymbols.Add,
                     contentDescription = stringResource(R.string.add),
                     modifier = Modifier.size(16.dp),
                 )
@@ -847,7 +835,7 @@ private fun ThemeFlowChip(
                             contentAlignment = Alignment.Center,
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Check,
+                                imageVector = AppSymbols.Check,
                                 contentDescription = null,
                                 tint = badgeContentColor,
                                 modifier = Modifier.size(10.dp),

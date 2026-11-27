@@ -24,22 +24,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.Storage
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material.icons.outlined.AddCircleOutline
-import androidx.compose.material.icons.outlined.Book
-import androidx.compose.material.icons.outlined.CloudSync
-import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -81,6 +65,7 @@ import io.legado.app.ui.widget.components.button.series.SmallTonalButton
 import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.ui.widget.components.card.SelectionItemCard
 import io.legado.app.ui.widget.components.card.TextCard
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.list.ListScaffold
 import io.legado.app.ui.widget.components.menu.AppAction
 import io.legado.app.ui.widget.components.menu.AppActionGroup
@@ -171,7 +156,7 @@ fun RemoteBookRouteScreen(
         endSheetAction = if (showSheet is RemoteBookSheet.Servers) {
             SheetAction(
                 onClick = { showSheet = RemoteBookSheet.ServerConfig(null) },
-                icon = Icons.Default.Add,
+                icon = AppSymbols.Add,
                 contentDescription = stringResource(R.string.add),
             )
         } else {
@@ -282,7 +267,7 @@ fun RemoteBookScreen(
         topBarActions = {
             TopBarActionButton(
                 onClick = onOpenServers,
-                imageVector = Icons.Default.Storage,
+                imageVector = AppSymbols.Storage,
                 contentDescription = stringResource(R.string.a11y_server_list)
             )
         },
@@ -323,7 +308,7 @@ fun RemoteBookScreen(
             onSelectInvert = { onIntent(RemoteBookIntent.SelectInvert) },
             primaryAction = ActionItem(
                 text = "添加至书架",
-                icon = Icons.Default.CloudDownload,
+                icon = AppSymbols.CloudDownload,
                 onClick = {
                     val selectedBooks = state.items
                         .filter { it.id in state.selectedIds }
@@ -453,14 +438,14 @@ private fun ServerItem(
                     onEdit?.let {
                         SmallPlainButton(
                             onClick = it,
-                            icon = Icons.Default.Edit,
+                            icon = AppSymbols.Edit,
                             contentDescription = stringResource(R.string.edit)
                         )
                     }
                     onDelete?.let {
                         SmallPlainButton(
                             onClick = it,
-                            icon = Icons.Default.Delete,
+                            icon = AppSymbols.Delete,
                             contentDescription = stringResource(R.string.delete)
                         )
                     }
@@ -534,7 +519,7 @@ private fun ServerConfigSheetContent(
             trailingIcon = {
                 IconButton(onClick = { passwordVisible = !passwordVisible }) {
                     Icon(
-                        if (passwordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
+                        if (passwordVisible) AppSymbols.Visibility else AppSymbols.VisibilityOff,
                         contentDescription = stringResource(
                             if (passwordVisible) R.string.hide_password else R.string.show_password
                         )
@@ -614,7 +599,7 @@ private fun PathNavigationBar(
 
                     if (!isLast) {
                         Icon(
-                            imageVector = Icons.Default.ChevronRight,
+                            imageVector = AppSymbols.ChevronRight,
                             contentDescription = null,
                             modifier = Modifier.size(12.dp),
                             tint = LegadoTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
@@ -627,7 +612,7 @@ private fun PathNavigationBar(
         if (canGoBack) {
             SmallTonalButton(
                 onClick = onNavigateBack,
-                icon = Icons.AutoMirrored.Filled.ArrowBack,
+                icon = AppSymbols.ArrowBack,
                 contentDescription = stringResource(R.string.a11y_parent_folder)
             )
         }
@@ -666,9 +651,9 @@ private fun RemoteBookItem(
 
             Icon(
                 imageVector = when {
-                    book.isDir -> Icons.Default.Folder
-                    book.isOnBookShelf -> Icons.Outlined.Book
-                    else -> Icons.Outlined.Description
+                    book.isDir -> AppSymbols.Folder
+                    book.isOnBookShelf -> AppSymbols.Book
+                    else -> AppSymbols.Description
                 },
                 contentDescription = null,
                 modifier = Modifier.size(20.dp),
@@ -735,9 +720,9 @@ private fun RemoteBookItem(
                         }
                     },
                     icon = if (book.isOnBookShelf)
-                        Icons.Outlined.CloudSync
+                        AppSymbols.CloudSync
                     else
-                        Icons.Outlined.AddCircleOutline,
+                        AppSymbols.AddCircleOutline,
                     contentDescription = if (book.isOnBookShelf) "更新" else "加入",
                 )
             }

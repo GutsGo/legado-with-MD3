@@ -68,7 +68,7 @@ class RssSortMenuContractTest {
         )
         assertTrue("分组选中态未用 selected", source.contains("selected = selectedTabIndex == index"))
         assertTrue("分组切换未按序号回解", source.contains("removePrefix(GROUP_SWITCHER_PREFIX)"))
-        assertFalse("仍手画 Check 选中图标", source.contains("Icons.Default.Check"))
+        assertFalse("仍手画 Check 选中图标", source.contains("AppSymbols.Check"))
     }
 
     private fun sourceOf(path: String): String {

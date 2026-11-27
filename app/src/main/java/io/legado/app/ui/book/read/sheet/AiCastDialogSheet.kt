@@ -17,10 +17,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Restore
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -67,6 +63,7 @@ import io.legado.app.ui.widget.components.card.NormalCard
 import io.legado.app.ui.widget.components.card.TextCard
 import io.legado.app.ui.widget.components.icon.AppIcon
 import io.legado.app.ui.widget.components.icon.AppIcons
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
 import io.legado.app.ui.widget.components.progressIndicator.AppLinearProgressIndicator
@@ -327,7 +324,7 @@ fun AiCastDialogSheet(
             onClick = {
                 if (running) onIntent(ReadBookIntent.CancelAiCast) else startCast(emptyList())
             },
-            icon = if (running) AppIcons.Close else Icons.Default.PlayArrow,
+            icon = if (running) AppIcons.Close else AppSymbols.PlayArrow,
             contentDescription = stringResource(
                 if (running) R.string.cancel else R.string.ai_cast_start
             ),
@@ -455,7 +452,7 @@ fun AiCastDialogSheet(
                                             (storedRun.endChapter.coerceAtLeast(resumeChapter) + 1)
                                                 .toString()
                                     },
-                                    icon = Icons.Default.Restore,
+                                    icon = AppSymbols.Restore,
                                     text = stringResource(
                                         R.string.ai_cast_resume_from,
                                         resumeChapter + 1
@@ -1043,7 +1040,7 @@ private fun AiCastPresetManagePage(
                     editInstruction = ""
                     editError = null
                 },
-                icon = Icons.Default.Add,
+                icon = AppSymbols.Add,
                 text = stringResource(R.string.add),
             )
         }
@@ -1102,7 +1099,7 @@ private fun AiCastPresetManagePage(
                                     ?: AiCastPresetStore.DEFAULT_REQUIREMENT
                                 context.toastOnUi(R.string.ai_cast_preset_default_done)
                             },
-                            icon = Icons.Default.Restore,
+                            icon = AppSymbols.Restore,
                             text = stringResource(R.string.ai_cast_preset_default),
                         )
                     }

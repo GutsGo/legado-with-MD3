@@ -10,10 +10,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.outlined.Collections
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -26,6 +22,7 @@ import io.legado.app.R
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.card.NormalCard
 import io.legado.app.ui.widget.components.icon.AppIcon
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
 import io.legado.app.ui.widget.components.text.AppText
@@ -45,7 +42,7 @@ fun CoverAlbumSelectSheet(
         title = stringResource(R.string.select_cover_album),
         endSheetAction = SheetAction(
             onClick = onManage,
-            icon = Icons.Default.Settings,
+            icon = AppSymbols.Settings,
             contentDescription = stringResource(R.string.manage_cover_albums),
         ),
     ) {
@@ -126,7 +123,7 @@ private fun CoverAlbumSelectionItem(
                     )
                 } else {
                     AppIcon(
-                        imageVector = Icons.Outlined.Collections,
+                        imageVector = AppSymbols.Collections,
                         contentDescription = null,
                         tint = LegadoTheme.colorScheme.onSurfaceVariant,
                     )
@@ -152,7 +149,7 @@ private fun CoverAlbumSelectionItem(
             }
             if (selected) {
                 AppIcon(
-                    imageVector = Icons.Default.Check,
+                    imageVector = AppSymbols.Check,
                     contentDescription = null,
                     tint = LegadoTheme.colorScheme.primary,
                 )

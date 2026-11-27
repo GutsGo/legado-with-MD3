@@ -7,9 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Image
-import androidx.compose.material.icons.filled.Link
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -26,6 +23,7 @@ import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.AppTextFieldSurface
 import io.legado.app.ui.widget.components.icon.AppIcon
 import io.legado.app.ui.widget.components.icon.AppIcons
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
 import io.legado.app.ui.widget.components.text.AppText
@@ -74,12 +72,12 @@ fun CharacterAvatarSourceSheet(
         } else {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 AvatarSourceRow(
-                    icon = Icons.Default.Image,
+                    icon = AppSymbols.Image,
                     text = stringResource(R.string.select_image),
                     onClick = onPickLocal,
                 )
                 AvatarSourceRow(
-                    icon = Icons.Default.Link,
+                    icon = AppSymbols.Link,
                     text = stringResource(R.string.character_avatar_url),
                     onClick = { editUrl = true },
                 )

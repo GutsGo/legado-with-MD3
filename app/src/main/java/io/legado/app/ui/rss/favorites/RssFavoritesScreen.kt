@@ -7,12 +7,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
-import androidx.compose.material.icons.automirrored.outlined.Label
-import androidx.compose.material.icons.filled.DeleteForever
-import androidx.compose.material.icons.filled.DeleteSweep
-import androidx.compose.material.icons.filled.Group
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
@@ -34,6 +28,7 @@ import io.legado.app.ui.widget.components.EmptyMessage
 import io.legado.app.ui.widget.components.button.series.SmallPlainButton
 import io.legado.app.ui.widget.components.card.SelectionItemCard
 import io.legado.app.ui.widget.components.dialog.TextListInputDialog
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.menu.AppAction
 import io.legado.app.ui.widget.components.menu.AppActionGroup
 import io.legado.app.ui.widget.components.image.sourceIcon.SourceIcon
@@ -139,13 +134,13 @@ fun RssFavoritesScreen(
             AppActionGroup(
                 id = "favorite_groups",
                 actions = buildList {
-                    add(AppAction("group:", stringResource(R.string.all), icon = Icons.Default.Group))
+                    add(AppAction("group:", stringResource(R.string.all), icon = AppSymbols.Group))
                     groups.forEach { group ->
                         add(
                             AppAction(
                                 "group:$group",
                                 group,
-                                icon = Icons.AutoMirrored.Outlined.Label,
+                                icon = AppSymbols.Label,
                             )
                         )
                     }
@@ -157,12 +152,12 @@ fun RssFavoritesScreen(
                     AppAction(
                         "delete_select_group",
                         stringResource(R.string.delete_select_group),
-                        icon = Icons.Default.DeleteSweep,
+                        icon = AppSymbols.DeleteSweep,
                     ),
                     AppAction(
                         "delete_all",
                         stringResource(R.string.all),
-                        icon = Icons.Default.DeleteForever,
+                        icon = AppSymbols.DeleteForever,
                     ),
                 ),
             ),
@@ -231,7 +226,7 @@ fun RssFavoritesScreen(
                             }
                             SmallPlainButton(
                                 onClick = openAction,
-                                icon = Icons.AutoMirrored.Filled.OpenInNew,
+                                icon = AppSymbols.OpenInNew,
                                 contentDescription = stringResource(R.string.open)
                             )
                         },

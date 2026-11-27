@@ -16,20 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Cloud
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.PlaylistAdd
-import androidx.compose.material.icons.filled.RecordVoiceOver
-import androidx.compose.material.icons.filled.Save
-import androidx.compose.material.icons.filled.SelectAll
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -66,6 +52,7 @@ import io.legado.app.ui.widget.components.button.series.MediumTonalButton
 import io.legado.app.ui.widget.components.filePicker.FilePickerSheet
 import io.legado.app.ui.widget.components.icon.AppIcon
 import io.legado.app.ui.widget.components.icon.AppIcons
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.importComponents.BatchImportDialog
 import io.legado.app.ui.widget.components.importComponents.SourceInputDialog
 import io.legado.app.ui.widget.components.menu.AppAction
@@ -174,9 +161,9 @@ fun CloudTtsScreen(
                         TopBarActionButton(
                             onClick = { onIntent(CloudTtsIntent.ToggleVoiceBatchMode) },
                             imageVector = if (state.voiceBatchMode) {
-                                Icons.Default.Check
+                                AppSymbols.Check
                             } else {
-                                Icons.Default.SelectAll
+                                AppSymbols.SelectAll
                             },
                             contentDescription = stringResource(
                                 if (state.voiceBatchMode) {
@@ -259,26 +246,26 @@ fun CloudTtsScreen(
                     onExpandedChange = { voiceBatchMenuExpanded = it },
                     items = listOf(
                         FabMenuItem(
-                            icon = Icons.Default.SelectAll,
+                            icon = AppSymbols.SelectAll,
                             label = stringResource(R.string.select_all),
                             action = { onIntent(CloudTtsIntent.ToggleSelectAllVoices) },
                         ),
                         FabMenuItem(
-                            icon = Icons.Default.PlaylistAdd,
+                            icon = AppSymbols.PlaylistAdd,
                             label = stringResource(
                                 R.string.cloud_tts_add_selected_to_pool, selectedCount,
                             ),
                             action = { onIntent(CloudTtsIntent.RequestAddToPool(emptyList())) },
                         ),
                         FabMenuItem(
-                            icon = Icons.Default.Delete,
+                            icon = AppSymbols.Delete,
                             label = stringResource(
                                 R.string.cloud_tts_delete_selected_count, selectedCount,
                             ),
                             action = { onIntent(CloudTtsIntent.RequestDeleteSelectedVoices) },
                         ),
                         FabMenuItem(
-                            icon = Icons.Default.Close,
+                            icon = AppSymbols.Close,
                             label = stringResource(R.string.cancel),
                             action = { onIntent(CloudTtsIntent.ToggleVoiceBatchMode) },
                         ),
@@ -290,8 +277,8 @@ fun CloudTtsScreen(
                         if (state.selectedTab == CloudTtsTab.Engines) showAddEngineSheet = true
                         else onIntent(CloudTtsIntent.AddVoice)
                     },
-                    icon = if (state.selectedTab == CloudTtsTab.Engines) Icons.Default.Add
-                        else Icons.Default.RecordVoiceOver,
+                    icon = if (state.selectedTab == CloudTtsTab.Engines) AppSymbols.Add
+                        else AppSymbols.RecordVoiceOver,
                     tooltipText = stringResource(
                         if (state.selectedTab == CloudTtsTab.Engines) R.string.cloud_tts_add_engine
                         else R.string.cloud_tts_add_voice
@@ -328,7 +315,7 @@ fun CloudTtsScreen(
                                                 onIntent(CloudTtsIntent.ToggleVoiceSelection(voice.id))
                                             },
                                             selected = voice.id in state.selectedVoiceIds,
-                                            icon = Icons.Default.Check,
+                                            icon = AppSymbols.Check,
                                             contentDescription =
                                                 stringResource(R.string.cloud_tts_batch_mode),
                                         )
@@ -337,7 +324,7 @@ fun CloudTtsScreen(
                                     MediumTonalButton(
                                         onClick = { onIntent(CloudTtsIntent.PreviewVoice(voice.id)) },
                                         onLongClick = { previewTextVoice = voice },
-                                        icon = Icons.Default.PlayArrow,
+                                        icon = AppSymbols.PlayArrow,
                                         contentDescription =
                                             stringResource(R.string.cloud_tts_preview_a11y),
                                     )
@@ -346,7 +333,7 @@ fun CloudTtsScreen(
                                             onClick = {
                                                 onIntent(CloudTtsIntent.RequestAddToPool(listOf(voice.id)))
                                             },
-                                            icon = Icons.Default.PlaylistAdd,
+                                            icon = AppSymbols.PlaylistAdd,
                                             contentDescription =
                                                 stringResource(R.string.cloud_tts_add_to_pool),
                                         )
@@ -354,7 +341,7 @@ fun CloudTtsScreen(
                                             onClick = {
                                                 onIntent(CloudTtsIntent.RequestDeleteVoice(voice.id))
                                             },
-                                            icon = Icons.Default.Delete,
+                                            icon = AppSymbols.Delete,
                                             contentDescription = stringResource(R.string.delete),
                                         )
                                     }
@@ -396,12 +383,12 @@ fun CloudTtsScreen(
                             Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                                 MediumTonalButton(
                                     onClick = { onIntent(CloudTtsIntent.EditEngine(engine.id)) },
-                                    icon = Icons.Default.Edit,
+                                    icon = AppSymbols.Edit,
                                     contentDescription = stringResource(R.string.edit),
                                 )
                                 MediumTonalButton(
                                     onClick = { onIntent(CloudTtsIntent.DeleteEngine(engine.id)) },
-                                    icon = Icons.Default.Delete,
+                                    icon = AppSymbols.Delete,
                                     contentDescription = stringResource(R.string.delete),
                                 )
                             }
@@ -439,12 +426,12 @@ fun CloudTtsScreen(
                                 Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                                     MediumTonalButton(
                                         onClick = { onIntent(CloudTtsIntent.EditHttpTts(engine.engineId)) },
-                                        icon = Icons.Default.Edit,
+                                        icon = AppSymbols.Edit,
                                         contentDescription = stringResource(R.string.edit),
                                     )
                                     MediumTonalButton(
                                         onClick = { onIntent(CloudTtsIntent.DeleteHttpTts(engine.engineId)) },
-                                        icon = Icons.Default.Delete,
+                                        icon = AppSymbols.Delete,
                                         contentDescription = stringResource(R.string.delete),
                                     )
                                 }
@@ -479,7 +466,7 @@ fun CloudTtsScreen(
         title = stringResource(R.string.speak_engine),
     ) {
         OptionCard(
-            icon = Icons.Default.Cloud,
+            icon = AppSymbols.Cloud,
             text = stringResource(R.string.cloud_tts_add_engine),
             onClick = {
                 showAddEngineSheet = false
@@ -487,7 +474,7 @@ fun CloudTtsScreen(
             },
         )
         OptionCard(
-            icon = Icons.Default.RecordVoiceOver,
+            icon = AppSymbols.RecordVoiceOver,
             text = stringResource(R.string.cloud_tts_add_http_engine),
             onClick = {
                 showAddEngineSheet = false
@@ -633,12 +620,12 @@ fun CloudTtsScreen(
         title = stringResource(R.string.cloud_tts_error),
         startSheetAction = SheetAction(
             onClick = { onIntent(CloudTtsIntent.DismissError) },
-            icon = Icons.Default.Close,
+            icon = AppSymbols.Close,
             contentDescription = stringResource(R.string.close),
         ),
         endSheetAction = SheetAction(
             onClick = { onIntent(CloudTtsIntent.CopyError) },
-            icon = Icons.Default.ContentCopy,
+            icon = AppSymbols.ContentCopy,
             contentDescription = stringResource(R.string.cloud_tts_copy_error),
         ),
     ) { error ->
@@ -698,7 +685,7 @@ private fun HttpTtsEditorSheet(
         onDismissRequest = { onIntent(CloudTtsIntent.DismissHttpTtsEditor) },
         title = stringResource(R.string.speak_engine),
         startSheetAction = SheetAction(
-            icon = Icons.Default.MoreVert,
+            icon = AppSymbols.MoreVert,
             contentDescription = stringResource(R.string.more_menu),
             menu = persistentListOf(
                 SheetMenuAction(
@@ -743,7 +730,7 @@ private fun HttpTtsEditorSheet(
         ),
         endSheetAction = SheetAction(
             onClick = { onIntent(CloudTtsIntent.SaveHttpTts(current())) },
-            icon = Icons.Default.Save,
+            icon = AppSymbols.Save,
             contentDescription = stringResource(R.string.save),
         ),
     ) {
@@ -864,12 +851,12 @@ private fun CloudTtsEngineEditorSheet(
         ),
         startSheetAction = SheetAction(
             onClick = { onIntent(CloudTtsIntent.DismissEngineEditor) },
-            icon = Icons.Default.Close,
+            icon = AppSymbols.Close,
             contentDescription = stringResource(R.string.cancel),
         ),
         endSheetAction = SheetAction(
             onClick = { onIntent(CloudTtsIntent.Save) },
-            icon = Icons.Default.Check,
+            icon = AppSymbols.Check,
             contentDescription = stringResource(R.string.save),
         ),
     ) { currentEditor ->
@@ -1076,12 +1063,12 @@ private fun TtsVoicePresetEditorSheet(
         ),
         startSheetAction = SheetAction(
             onClick = { onIntent(CloudTtsIntent.DismissVoiceEditor) },
-            icon = Icons.Default.Close,
+            icon = AppSymbols.Close,
             contentDescription = stringResource(R.string.cancel),
         ),
         endSheetAction = SheetAction(
             onClick = { onIntent(CloudTtsIntent.Save) },
-            icon = Icons.Default.Check,
+            icon = AppSymbols.Check,
             enabled = editor?.voiceId?.isNotBlank() == true,
             contentDescription = stringResource(R.string.save),
         ),
@@ -1336,7 +1323,7 @@ private fun VoiceEnginePickerSheet(
         title = stringResource(R.string.cloud_tts_select_engine),
         startSheetAction = SheetAction(
             onClick = { onIntent(CloudTtsIntent.DismissVoiceEnginePicker) },
-            icon = Icons.Default.Close,
+            icon = AppSymbols.Close,
             contentDescription = stringResource(R.string.cancel),
         ),
     ) {
@@ -1395,7 +1382,7 @@ private fun VoicePreviewTextDialog(
                 MediumTonalButton(
                     onClick = { onPreview(current, text) },
                     text = stringResource(R.string.cloud_tts_preview),
-                    icon = Icons.Default.PlayArrow,
+                    icon = AppSymbols.PlayArrow,
                 )
             }
         },

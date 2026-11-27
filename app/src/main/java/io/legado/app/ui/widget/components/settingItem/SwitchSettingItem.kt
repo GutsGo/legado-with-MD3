@@ -7,6 +7,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import com.itos.coui.input.CouiHapticFeedback
 import com.itos.coui.input.performCouiHapticFeedback
 import com.itos.coui.switch.Switch as CouiSwitch
@@ -23,6 +25,7 @@ fun SwitchSettingItem(
     description: String? = null,
     checked: Boolean,
     imageVector: ImageVector? = null,
+    iconSize: Dp = 24.dp,
     color: Color? = null,
     enabled: Boolean = true,
     modifier: Modifier = Modifier,
@@ -49,6 +52,7 @@ fun SwitchSettingItem(
                 title = title,
                 description = description,
                 imageVector = imageVector,
+                iconSize = iconSize,
                 color = color,
                 enabled = enabled,
                 semanticRole = Role.Switch,

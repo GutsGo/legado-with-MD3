@@ -14,9 +14,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -41,6 +40,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.itos.coui.effect.couiButtonFeedback
 import com.itos.coui.layout.CouiPageDefaults
@@ -52,6 +52,7 @@ import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.widget.components.LocalMochiSettingsGroup
 import io.legado.app.ui.widget.components.LocalCouiSettingsGroup
 import io.legado.app.ui.widget.components.card.SettingCard
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.menu.AppChoiceDropdown
 import io.legado.app.ui.widget.components.menu.AppChoiceOption
 import io.legado.app.ui.widget.components.text.AppText
@@ -65,6 +66,11 @@ fun SettingItem(
     painter: Painter? = null,
     imageVector: ImageVector? = null,
     color: Color? = null,
+    /**
+     * leading 图标与展开箭头的边长。列表密度更高的页面可以传更小的值，
+     * 分隔线起点、Coui 图标槽会跟随该值一起收窄。
+     */
+    iconSize: Dp = 24.dp,
     cornerRadius: androidx.compose.ui.unit.Dp = 4.dp,
     title: String,
     description: String? = null,
@@ -177,9 +183,19 @@ fun SettingItem(
                 if (enabled) couiColors.summary else couiColors.disabled
             } else LegadoTheme.colorScheme.onSurfaceVariant
             if (painter != null) {
-                Icon(painter = painter, contentDescription = null, tint = tint)
+                Icon(
+                    painter = painter,
+                    contentDescription = null,
+                    tint = tint,
+                    modifier = Modifier.size(iconSize),
+                )
             } else if (imageVector != null) {
-                Icon(imageVector = imageVector, contentDescription = null, tint = tint)
+                Icon(
+                    imageVector = imageVector,
+                    contentDescription = null,
+                    tint = tint,
+                    modifier = Modifier.size(iconSize),
+                )
             }
         }
     } else null
@@ -215,9 +231,9 @@ fun SettingItem(
             if (isExpandable && trailingContent == null) {
                 val rotation by animateFloatAsState(if (expanded) 180f else 0f, label = "arrow")
                 Icon(
-                    imageVector = Icons.Default.KeyboardArrowDown,
+                    imageVector = AppSymbols.KeyboardArrowDown,
                     contentDescription = null,
-                    modifier = Modifier.rotate(rotation),
+                    modifier = Modifier.size(iconSize).rotate(rotation),
                 )
             } else if (trailingOption != null && couiColors != null) {
                 AppText(
@@ -251,7 +267,9 @@ fun SettingItem(
         modifier = modifier
             .fillMaxWidth()
             .then(
-                if (mochiGrouped) Modifier.mochiListDivider(if (painter != null || imageVector != null) 56.dp else 16.dp)
+                if (mochiGrouped) Modifier.mochiListDivider(
+                    if (painter != null || imageVector != null) 16.dp + iconSize + 16.dp else 16.dp
+                )
                 else Modifier
             ),
         cornerRadius = cornerRadius,
@@ -264,6 +282,7 @@ fun SettingItem(
                 CouiItem(
                     modifier = rowModifier,
                     icon = leading,
+                    iconSize = iconSize,
                     summary = supporting,
                     trailing = trailing,
                     enabled = enabled,

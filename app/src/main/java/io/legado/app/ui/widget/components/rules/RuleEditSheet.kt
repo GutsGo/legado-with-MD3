@@ -9,14 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.NoteAdd
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.ContentPaste
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.RunningWithErrors
-import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
@@ -35,6 +27,7 @@ import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.AppFloatingActionButton
 import io.legado.app.ui.widget.components.AppTextField
 import io.legado.app.ui.widget.components.icon.AppIcons
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetMenuAction
 import kotlinx.collections.immutable.persistentListOf
@@ -88,7 +81,6 @@ fun <T> RuleEditSheet(
     var rule1 by remember(show, rule) { mutableStateOf(initialFields.rule1) }
     var rule2 by remember(show, rule) { mutableStateOf(initialFields.rule2) }
     var rule3 by remember(show, rule) { mutableStateOf(initialFields.rule3) }
-
 
     // Test results state
     var testResults by remember(show, rule) { mutableStateOf<List<TestLineResult>?>(null) }
@@ -146,7 +138,7 @@ fun <T> RuleEditSheet(
         title = title,
         startSheetAction = SheetAction(
             onClick = onDismissRequest,
-            icon = Icons.Default.Close,
+            icon = AppSymbols.Close,
             contentDescription = stringResource(R.string.close),
         ),
         endSheetAction = SheetAction(
@@ -156,13 +148,13 @@ fun <T> RuleEditSheet(
                 SheetMenuAction(
                     id = "copy_rule",
                     label = stringResource(R.string.copy_rule),
-                    icon = Icons.AutoMirrored.Filled.NoteAdd,
+                    icon = AppSymbols.NoteAdd,
                     onClick = { onCopy(getCurrentEntity()) },
                 ),
                 SheetMenuAction(
                     id = "paste_rule",
                     label = stringResource(R.string.paste_rule),
-                    icon = Icons.Default.ContentPaste,
+                    icon = AppSymbols.ContentPaste,
                     onClick = {
                         scope.launch {
                             onPaste()?.let { pasted ->
@@ -250,7 +242,7 @@ fun <T> RuleEditSheet(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
                                 Icon(
-                                    imageVector = if (result.matched) Icons.Default.Check else Icons.Default.Close,
+                                    imageVector = if (result.matched) AppSymbols.Check else AppSymbols.Close,
                                     contentDescription = null,
                                     tint = if (result.matched) {
                                         LegadoTheme.colorScheme.primary
@@ -287,14 +279,14 @@ fun <T> RuleEditSheet(
                     AppFloatingActionButton(
                         onClick = { runTest() },
                         tooltipText = stringResource(R.string.test),
-                        icon = Icons.Default.RunningWithErrors,
+                        icon = AppSymbols.RunningWithErrors,
                         containerColor = LegadoTheme.colorScheme.onSurfaceVariant,
                     )
                 }
                 AppFloatingActionButton(
                     onClick = { onSave(getCurrentEntity()) },
                     tooltipText = stringResource(R.string.action_save),
-                    icon = Icons.Default.Save
+                    icon = AppSymbols.Save
                 )
             }
         }

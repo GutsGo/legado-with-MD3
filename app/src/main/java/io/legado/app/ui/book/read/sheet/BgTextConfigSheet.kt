@@ -16,12 +16,6 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Upload
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -47,6 +41,7 @@ import io.legado.app.ui.widget.components.alert.AppAlertDialog
 import io.legado.app.ui.widget.components.card.NormalCard
 import io.legado.app.ui.widget.components.dialog.ColorPickerSheet
 import io.legado.app.ui.widget.components.dialog.TextListInputDialog
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.settingItem.TinyBgImageModeSettingItem
 import io.legado.app.ui.widget.components.settingItem.TinyColorModeSettingItem
@@ -106,32 +101,32 @@ fun BgTextConfigSheet(
             ) {
                 ActionCard(
                     title = stringResource(R.string.edit),
-                    imageVector = Icons.Default.Edit,
+                    imageVector = AppSymbols.Edit,
                     modifier = Modifier.weight(1f),
                     onClick = { showEditNameDialog = true },
                 )
                 ActionCard(
                     title = stringResource(R.string.delete),
-                    imageVector = Icons.Default.Delete,
+                    imageVector = AppSymbols.Delete,
                     modifier = Modifier.weight(1f),
                     enabled = styleConfig.styleSelect >= 5,
                     onClick = { onIntent(ReadBookIntent.DeleteCurrentReadStyleConfig) },
                 )
                 ActionCard(
                     title = stringResource(R.string.restore),
-                    imageVector = Icons.Default.Refresh,
+                    imageVector = AppSymbols.Refresh,
                     modifier = Modifier.weight(1f),
                     onClick = { showPresetDialog = true },
                 )
                 ActionCard(
                     title = stringResource(R.string.import_str),
-                    imageVector = Icons.Default.Download,
+                    imageVector = AppSymbols.Download,
                     modifier = Modifier.weight(1f),
                     onClick = onImportConfig,
                 )
                 ActionCard(
                     title = stringResource(R.string.export_str),
-                    imageVector = Icons.Default.Upload,
+                    imageVector = AppSymbols.Upload,
                     modifier = Modifier.weight(1f),
                     onClick = onExportConfig,
                 )
@@ -207,7 +202,6 @@ fun BgTextConfigSheet(
             },
         )
     }
-
 
     TextListInputDialog(
         show = showEditNameDialog,

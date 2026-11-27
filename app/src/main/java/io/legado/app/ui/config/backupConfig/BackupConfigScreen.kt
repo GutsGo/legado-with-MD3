@@ -16,10 +16,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Save
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -54,6 +50,7 @@ import io.legado.app.ui.widget.components.alert.AppAlertDialog
 import io.legado.app.ui.widget.components.card.SelectionItemCard
 import io.legado.app.ui.widget.components.checkBox.CheckboxItem
 import io.legado.app.ui.widget.components.filePicker.FilePickerSheet
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
 import io.legado.app.ui.widget.components.settingItem.ClickableSettingItem
@@ -432,7 +429,7 @@ private fun IgnoreItemsSheet(
         title = title,
         endSheetAction = SheetAction(
             onClick = onConfirm,
-            icon = Icons.Default.Save,
+            icon = AppSymbols.Save,
             contentDescription = stringResource(R.string.save),
         ),
     ) {
@@ -517,9 +514,9 @@ private fun BackupConfigDialogs(
                             }) {
                                 Icon(
                                     imageVector = if (it.passwordVisible) {
-                                        Icons.Filled.Visibility
+                                        AppSymbols.Visibility
                                     } else {
-                                        Icons.Filled.VisibilityOff
+                                        AppSymbols.VisibilityOff
                                     },
                                     contentDescription = stringResource(
                                         if (it.passwordVisible) R.string.hide_password

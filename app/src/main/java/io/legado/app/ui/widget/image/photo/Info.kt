@@ -1,7 +1,6 @@
 package io.legado.app.ui.widget.image.photo
 
 import android.graphics.PointF
-
 import android.graphics.RectF
 import android.widget.ImageView
 

@@ -36,21 +36,6 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.FormatListBulleted
-import androidx.compose.material.icons.filled.BookmarkAdd
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.DownloadForOffline
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.Groups
-import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.VerticalAlignBottom
-import androidx.compose.material.icons.filled.VerticalAlignTop
-import androidx.compose.material.icons.outlined.DownloadForOffline
-import androidx.compose.material.icons.rounded.LocationOn
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FloatingToolbarDefaults.ScreenOffset
@@ -107,6 +92,7 @@ import io.legado.app.ui.widget.components.button.series.SmallToggleButton
 import io.legado.app.ui.widget.components.button.series.ToggleStyle
 import io.legado.app.ui.widget.components.card.NormalCard
 import io.legado.app.ui.widget.components.card.TextCard
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.menu.AppAction
 import io.legado.app.ui.widget.components.menu.AppActionGroup
 import io.legado.app.ui.widget.components.menu.AppActionMenu
@@ -348,7 +334,7 @@ fun TocScreen(
         downloadAllText
     ) {
         listOf(
-            FabMenuItem(Icons.Default.LocationOn, locateCurrentReadingText) {
+            FabMenuItem(AppSymbols.LocationOn, locateCurrentReadingText) {
                 scope.launch {
                     val target = state.items.indexOfFirst { it.isDur }
                     if (target != -1) {
@@ -359,13 +345,13 @@ fun TocScreen(
                     }
                 }
             },
-            FabMenuItem(Icons.Default.VerticalAlignTop, moveToTopText) {
+            FabMenuItem(AppSymbols.VerticalAlignTop, moveToTopText) {
                 scope.launch { listState.animateScrollToItem(0) }
             },
-            FabMenuItem(Icons.Default.VerticalAlignBottom, moveToBottomText) {
+            FabMenuItem(AppSymbols.VerticalAlignBottom, moveToBottomText) {
                 scope.launch { listState.animateScrollToItem(state.items.size) }
             },
-            FabMenuItem(Icons.Default.DownloadForOffline, downloadAllText) {
+            FabMenuItem(AppSymbols.DownloadForOffline, downloadAllText) {
                 onIntent(TocIntent.DownloadAll)
             }
         )
@@ -382,27 +368,27 @@ fun TocScreen(
         listOf(
             ActionItem(
                 text = invertSelectionText,
-                icon = Icons.Default.Refresh,
+                icon = AppSymbols.Refresh,
                 onClick = { onIntent(TocIntent.InvertSelection) }
             ),
             ActionItem(
                 text = selectFollowingText,
-                icon = Icons.Default.ExpandMore,
+                icon = AppSymbols.ExpandMore,
                 onClick = { onIntent(TocIntent.SelectFromLast) }
             ),
             ActionItem(
                 text = addBookmarkText,
-                icon = Icons.Default.BookmarkAdd,
+                icon = AppSymbols.BookmarkAdd,
                 onClick = { onIntent(TocIntent.AddBookmarksForSelected) }
             ),
             ActionItem(
                 text = deleteAssignmentText,
-                icon = Icons.Default.Groups,
+                icon = AppSymbols.Groups,
                 onClick = { onIntent(TocIntent.DeleteAssignmentsForSelected) }
             ),
             ActionItem(
                 text = deleteAudioText,
-                icon = Icons.Default.Download,
+                icon = AppSymbols.Download,
                 onClick = { onIntent(TocIntent.DeleteAudioDownloadsForSelected) }
             )
         )
@@ -612,7 +598,7 @@ fun TocScreen(
                                     checked = showVolumeMenu,
                                     onCheckedChange = { showVolumeMenu = it },
                                     style = ToggleStyle.Outlined,
-                                    icon = Icons.AutoMirrored.Filled.FormatListBulleted,
+                                    icon = AppSymbols.FormatListBulleted,
                                     contentDescription = stringResource(R.string.volume_management)
                                 )
                                 // 卷列表取代原「快速跳转」标题：标题文字按口径不再渲染，
@@ -682,7 +668,7 @@ fun TocScreen(
                             R.string.download_selected_count,
                             state.selectedIds.size
                         ),
-                        icon = Icons.Default.Download,
+                        icon = AppSymbols.Download,
                         onClick = { onIntent(TocIntent.DownloadSelected) }
                     ),
                     secondaryActions = selectionSecondaryActions
@@ -967,7 +953,7 @@ fun ChapterItem(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (item.isVip && !item.isPay) {
                         AppIcon(
-                            imageVector = Icons.Default.Lock,
+                            imageVector = AppSymbols.Lock,
                             contentDescription = null,
                             tint = LegadoTheme.colorScheme.error,
                             modifier = Modifier
@@ -1244,7 +1230,7 @@ private fun StatusIcon(
 
             "DUR" -> {
                 AppIcon(
-                    imageVector = Icons.Rounded.LocationOn,
+                    imageVector = AppSymbols.LocationOn,
                     contentDescription = null,
                     modifier = Modifier.size(24.dp),
                     tint = LegadoTheme.colorScheme.secondary
@@ -1276,7 +1262,7 @@ private fun StatusIcon(
 
             "SUCCESS_ICON" -> {
                 AppIcon(
-                    imageVector = Icons.Default.CheckCircle,
+                    imageVector = AppSymbols.CheckCircle,
                     contentDescription = null,
                     modifier = Modifier.size(24.dp),
                     tint = LegadoTheme.colorScheme.secondary
@@ -1285,7 +1271,7 @@ private fun StatusIcon(
 
             "ERROR" -> {
                 AppIcon(
-                    imageVector = Icons.Default.Refresh,
+                    imageVector = AppSymbols.Refresh,
                     contentDescription = null,
                     modifier = Modifier.size(24.dp),
                     tint = LegadoTheme.colorScheme.error
@@ -1294,7 +1280,7 @@ private fun StatusIcon(
 
             else -> {
                 AppIcon(
-                    imageVector = Icons.Outlined.DownloadForOffline,
+                    imageVector = AppSymbols.DownloadForOffline,
                     contentDescription = null,
                     modifier = Modifier.size(24.dp),
                     tint = LegadoTheme.colorScheme.outline.copy(alpha = 0.5f)

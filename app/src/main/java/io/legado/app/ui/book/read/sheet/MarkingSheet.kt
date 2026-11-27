@@ -21,11 +21,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Palette
-import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -51,6 +46,7 @@ import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.AppTextField
 import io.legado.app.ui.widget.components.EmptyMessage
 import io.legado.app.ui.widget.components.dialog.ColorPickerSheet
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
 import io.legado.app.ui.widget.components.progressIndicator.AppCircularProgressIndicator
@@ -127,7 +123,7 @@ fun MarkingSheet(
         title = selection?.bookText?.takeIf { it.isNotBlank() } ?: editingAnchorText,
         startSheetAction = if (editing != null) SheetAction(
             onClick = onDelete,
-            icon = Icons.Default.Delete,
+            icon = AppSymbols.Delete,
             contentDescription = stringResource(R.string.delete),
         ) else null,
         endSheetAction = SheetAction(
@@ -143,7 +139,7 @@ fun MarkingSheet(
                 )
                 onSave(style, noteState.text.toString())
             },
-            icon = Icons.Default.Save,
+            icon = AppSymbols.Save,
             contentDescription = stringResource(android.R.string.ok),
         )
     ) {
@@ -201,7 +197,7 @@ fun MarkingSheet(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Check,
+                                imageVector = AppSymbols.Check,
                                 contentDescription = null,
                                 tint = if (selected) {
                                     LegadoTheme.colorScheme.primary
@@ -336,7 +332,7 @@ private fun MarkingColorSwatch(
     ) {
         if (custom && color == null) {
             Icon(
-                imageVector = Icons.Default.Palette,
+                imageVector = AppSymbols.Palette,
                 contentDescription = stringResource(R.string.bookmark_mark_custom_color),
                 tint = LegadoTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(16.dp),

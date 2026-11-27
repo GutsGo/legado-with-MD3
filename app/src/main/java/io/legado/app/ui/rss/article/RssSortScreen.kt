@@ -12,15 +12,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.FormatListBulleted
-import androidx.compose.material.icons.automirrored.filled.Login
-import androidx.compose.material.icons.filled.CleaningServices
-import androidx.compose.material.icons.filled.Dataset
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Style
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -49,6 +40,7 @@ import io.legado.app.ui.widget.components.button.series.SmallToggleButton
 import io.legado.app.ui.widget.components.button.series.ToggleStyle
 import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.ui.widget.components.icon.AppIcons
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
 import io.legado.app.ui.widget.components.tabRow.AppTabRow
@@ -172,7 +164,7 @@ fun RssSortScreen(
                                             AppAction(
                                                 id = "login",
                                                 label = stringResource(R.string.login),
-                                                icon = Icons.AutoMirrored.Filled.Login,
+                                                icon = AppSymbols.Login,
                                             )
                                         )
                                     }
@@ -180,42 +172,42 @@ fun RssSortScreen(
                                         AppAction(
                                             id = "refresh_sort",
                                             label = stringResource(R.string.refresh_sort),
-                                            icon = Icons.Default.Refresh,
+                                            icon = AppSymbols.Refresh,
                                         )
                                     )
                                     add(
                                         AppAction(
                                             id = "set_source_variable",
                                             label = stringResource(R.string.set_source_variable),
-                                            icon = Icons.Default.Dataset,
+                                            icon = AppSymbols.Dataset,
                                         )
                                     )
                                     add(
                                         AppAction(
                                             id = "edit_source",
                                             label = stringResource(R.string.edit_source),
-                                            icon = Icons.Default.Edit,
+                                            icon = AppSymbols.Edit,
                                         )
                                     )
                                     add(
                                         AppAction(
                                             id = "switch_layout",
                                             label = stringResource(R.string.switchLayout),
-                                            icon = Icons.Default.Style,
+                                            icon = AppSymbols.Style,
                                         )
                                     )
                                     add(
                                         AppAction(
                                             id = "read_record",
                                             label = stringResource(R.string.read_record),
-                                            icon = Icons.Default.History,
+                                            icon = AppSymbols.History,
                                         )
                                     )
                                     add(
                                         AppAction(
                                             id = "clear_articles",
                                             label = stringResource(R.string.clear),
-                                            icon = Icons.Default.CleaningServices,
+                                            icon = AppSymbols.CleaningServices,
                                         )
                                     )
                                     add(
@@ -282,7 +274,7 @@ fun RssSortScreen(
                                         checked = showGroupMenu,
                                         onCheckedChange = { showGroupMenu = it },
                                         style = ToggleStyle.Outlined,
-                                        icon = Icons.AutoMirrored.Filled.FormatListBulleted,
+                                        icon = AppSymbols.FormatListBulleted,
                                         contentDescription = stringResource(R.string.group_manage)
                                     )
                                     AppActionMenu(
@@ -406,7 +398,7 @@ private fun RssReadRecordSheet(
         title = stringResource(R.string.read_record),
         endSheetAction = SheetAction(
             onClick = onClear,
-            icon = Icons.Default.CleaningServices,
+            icon = AppSymbols.CleaningServices,
             contentDescription = stringResource(R.string.clear),
         )
     ) {

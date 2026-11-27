@@ -186,6 +186,16 @@ KMP 任务名在模块实际创建后才存在；不要假装运行尚未定义�
 - 当前 minSdk 26、target/compile SDK 37；Release 启用 R8 与资源压缩，`noR8` 变体用于排障。
 - Rhino 书源/RSS/TTS 规则、Android 服务、Web 服务和阅读器渲染属于高行为风险平台能力，迁移前必须建立兼容测试或
   capability 边界。
+- UI 图标统一走 `AppSymbols`（`ui/widget/components/icon/symbols`，Lucide 生成物）：
+  统一 2px 描边风格，**Lucide 没有实心变体，不要为强调引入 fill**；选中态由 tint 与导航栏指示背景区分。
+  不要再新增 `androidx.compose.material.icons` 调用。图标集由 `scripts/gen-lucide-icons.py` 生成：
+  `SYMBOL_MAP` 把语义名绑定到 Lucide 图标名，新增图标 = 代码里写 `AppSymbols.Xxx` + 在映射表加一行
+  + `sync`/`gen --final`，**调用点无需改动**（属性名沿用旧 Material 名）。
+  SVG 与 sha256 清单在 `vendor/lucide-icons`，许可证为 ISC（与 GPL-3.0 兼容），
+  `LICENSE`/`NOTICE` 必须随版本保留。
+  `AppIcons` 里 Miuix / COUI / Oxygen 分支各用自家图标集，换图标时不得连带改写它们。
+  `material-icons-extended` 仅为 COUI 缺图回落与测试夹具保留，不再作为新代码来源。
+  `scripts/gen-material-symbols.py` 与 `vendor/material-symbols` 保留为回退路径，不再是主图标源。
 - `modules/web` 必须连接应用内 Ktor WebService；开发环境通过 `VITE_API` 指向设备服务地址。
 - 发布形态为 **`core` + `comic` 双包**（2026-10-31 定案，2026-11-05 产品标记由 `full` 改为 `comic`）：
   `core` 是基础包，`comic` 是带本地漫画引擎的漫画增强版；两者同一 Release、同签名、同 versionCode。

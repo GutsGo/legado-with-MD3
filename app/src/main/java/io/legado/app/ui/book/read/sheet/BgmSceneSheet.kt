@@ -20,10 +20,6 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Stop
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -55,6 +51,7 @@ import io.legado.app.ui.widget.components.CastOption
 import io.legado.app.ui.widget.components.button.series.MediumPlainButton
 import io.legado.app.ui.widget.components.button.series.MediumTonalButton
 import io.legado.app.ui.widget.components.castCardMaxHeight
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.text.AppText
 import io.legado.app.utils.toastOnUi
 import kotlinx.coroutines.Dispatchers
@@ -147,7 +144,7 @@ fun BgmSceneSheet(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         MediumTonalButton(
                             onClick = onDismissRequest,
-                            icon = Icons.AutoMirrored.Filled.ArrowBack,
+                            icon = AppSymbols.ArrowBack,
                             contentDescription = stringResource(R.string.back),
                         )
                         AppText(
@@ -279,7 +276,7 @@ fun BgmSceneSheet(
                                     }
                                 }
                             },
-                            icon = if (playing) Icons.Default.Stop else Icons.Default.PlayArrow,
+                            icon = if (playing) AppSymbols.Stop else AppSymbols.PlayArrow,
                             contentDescription = stringResource(
                                 if (playing) R.string.cast_bgm_stop else R.string.cast_bgm_play,
                             ),

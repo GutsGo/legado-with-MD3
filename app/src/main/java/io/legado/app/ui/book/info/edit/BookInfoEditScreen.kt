@@ -18,16 +18,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.FormatListBulleted
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Book
-import androidx.compose.material.icons.filled.FolderOpen
-import androidx.compose.material.icons.filled.Group
-import androidx.compose.material.icons.filled.ImageSearch
-import androidx.compose.material.icons.filled.Replay
-import androidx.compose.material.icons.filled.Save
-import androidx.compose.material.icons.filled.Timeline
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.runtime.Composable
@@ -58,6 +48,7 @@ import io.legado.app.ui.widget.components.button.series.MediumOutlinedButton
 import io.legado.app.ui.widget.components.card.NormalCard
 import io.legado.app.ui.widget.components.icon.AppIcon
 import io.legado.app.ui.widget.components.icon.AppIcons
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.image.cover.CoilBookCover
 import io.legado.app.ui.widget.components.menu.AppChoiceOption
 import io.legado.app.ui.widget.components.reorderAccessibility
@@ -102,7 +93,7 @@ fun BookInfoEditScreen(
                 actions = {
                     TopBarActionButton(
                         onClick = { viewModel.save(onSave) },
-                        imageVector = Icons.Default.Save,
+                        imageVector = AppSymbols.Save,
                         contentDescription = stringResource(R.string.save)
                     )
                 },
@@ -189,17 +180,17 @@ fun BookInfoEditContent(
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     MediumOutlinedButton(
                         onClick = { showChangeCoverSheet = true },
-                        icon = Icons.Default.ImageSearch,
+                        icon = AppSymbols.ImageSearch,
                         contentDescription = stringResource(R.string.refresh_cover)
                     )
                     MediumOutlinedButton(
                         onClick = { selectCover.launch() },
-                        icon = Icons.Default.FolderOpen,
+                        icon = AppSymbols.FolderOpen,
                         contentDescription = stringResource(R.string.select_folder)
                     )
                     MediumOutlinedButton(
                         onClick = { viewModel.resetCover() },
-                        icon = Icons.Default.Replay,
+                        icon = AppSymbols.Replay,
                         contentDescription = stringResource(R.string.cover_reset)
                     )
                 }
@@ -312,7 +303,7 @@ private fun BookKnowledgeEditCard(
                     MediumOutlinedButton(
                         onClick = { onOpenCharacterList(bookUrl) },
                         enabled = bookUrl.isNotEmpty(),
-                        icon = Icons.AutoMirrored.Outlined.FormatListBulleted,
+                        icon = AppSymbols.FormatListBulleted,
                         text = stringResource(R.string.book_characters),
                     )
                 }
@@ -320,7 +311,7 @@ private fun BookKnowledgeEditCard(
                     MediumOutlinedButton(
                         onClick = { onOpenCharacterNetwork(bookUrl) },
                         enabled = bookUrl.isNotEmpty(),
-                        icon = Icons.Default.Group,
+                        icon = AppSymbols.Group,
                         text = stringResource(R.string.character_network),
                     )
                 }
@@ -328,7 +319,7 @@ private fun BookKnowledgeEditCard(
                     MediumOutlinedButton(
                         onClick = { onOpenKnowledgeList(bookUrl) },
                         enabled = bookUrl.isNotEmpty(),
-                        icon = Icons.Default.Book,
+                        icon = AppSymbols.Book,
                         text = stringResource(R.string.book_knowledge),
                     )
                 }
@@ -336,7 +327,7 @@ private fun BookKnowledgeEditCard(
                     MediumOutlinedButton(
                         onClick = { onOpenEventList(bookUrl) },
                         enabled = bookUrl.isNotEmpty(),
-                        icon = Icons.Default.Timeline,
+                        icon = AppSymbols.Timeline,
                         text = stringResource(R.string.plot_events),
                     )
                 }
@@ -464,7 +455,7 @@ fun KindEditor(
                 onClick = {
                     onReset()
                 },
-                icon = Icons.Default.Replay,
+                icon = AppSymbols.Replay,
                 contentDescription = stringResource(R.string.reset)
             )
             Spacer(modifier = Modifier.width(8.dp))
@@ -473,12 +464,11 @@ fun KindEditor(
                     editingIndex = -1
                     editText = ""
                 },
-                icon = Icons.Default.Add,
+                icon = AppSymbols.Add,
                 contentDescription = stringResource(R.string.add)
             )
         }
     }
-
 
     if (editingIndex != null) {
         val isAdding = editingIndex == -1

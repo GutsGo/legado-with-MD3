@@ -21,12 +21,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -44,6 +38,7 @@ import io.legado.app.R
 import io.legado.app.domain.model.AiMessagePart
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.button.series.SmallPlainButton
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.image.cover.CoilBookCover
 import io.legado.app.ui.widget.components.text.AppText
 import io.legado.app.ui.widget.components.text.MarkdownBlock
@@ -196,7 +191,7 @@ fun AiGeneratedMessageContent(
                 if (onSwitchBranch != null && message.totalBranches > 1) {
                     SmallPlainButton(
                         onClick = { onSwitchBranch(-1) },
-                        icon = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                        icon = AppSymbols.KeyboardArrowLeft,
                         contentDescription = stringResource(R.string.previous),
                         modifier = Modifier.size(28.dp)
                     )
@@ -207,7 +202,7 @@ fun AiGeneratedMessageContent(
                     )
                     SmallPlainButton(
                         onClick = { onSwitchBranch(1) },
-                        icon = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        icon = AppSymbols.KeyboardArrowRight,
                         contentDescription = stringResource(R.string.next),
                         modifier = Modifier.size(28.dp)
                     )
@@ -216,7 +211,7 @@ fun AiGeneratedMessageContent(
                 if (onRegenerate != null) {
                     SmallPlainButton(
                         onClick = onRegenerate,
-                        icon = Icons.Default.Refresh,
+                        icon = AppSymbols.Refresh,
                         contentDescription = stringResource(R.string.ai_regenerate),
                         modifier = Modifier.size(32.dp)
                     )
@@ -224,7 +219,7 @@ fun AiGeneratedMessageContent(
                 if (onCopy != null) {
                     SmallPlainButton(
                         onClick = onCopy,
-                        icon = Icons.Default.ContentCopy,
+                        icon = AppSymbols.ContentCopy,
                         contentDescription = stringResource(R.string.copy_text),
                         modifier = Modifier.size(32.dp)
                     )
@@ -388,7 +383,7 @@ private fun TracePanel(
             )
             Spacer(modifier = Modifier.weight(1f))
             Icon(
-                imageVector = Icons.Default.KeyboardArrowDown,
+                imageVector = AppSymbols.KeyboardArrowDown,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
                 tint = LegadoTheme.colorScheme.outline

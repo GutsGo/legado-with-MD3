@@ -17,9 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -37,6 +34,7 @@ import io.legado.app.ui.book.readaloud.player.ReadAloudVoiceItemUi
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.icon.AppIcon
 import io.legado.app.ui.widget.components.icon.AppIcons
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
 import io.legado.app.ui.widget.components.settingItem.TinyClickableSettingItem
@@ -182,7 +180,7 @@ private fun EngineList(
 
                     else -> selectedVoice.name
                 },
-                imageVector = Icons.Default.RecordVoiceOver,
+                imageVector = AppSymbols.RecordVoiceOver,
                 color = if (selectedVoice != null) {
                     LegadoTheme.colorScheme.primaryContainer.copy(alpha = 0.4f)
                 } else {
@@ -213,7 +211,7 @@ private fun VoiceList(
                 } else {
                     null
                 },
-                imageVector = Icons.Default.RecordVoiceOver,
+                imageVector = AppSymbols.RecordVoiceOver,
                 color = if (voice.isSelected) {
                     LegadoTheme.colorScheme.primaryContainer.copy(alpha = 0.4f)
                 } else {
@@ -222,7 +220,7 @@ private fun VoiceList(
                 trailingContent = {
                     if (voice.isSelected) {
                         AppIcon(
-                            imageVector = Icons.Default.Check,
+                            imageVector = AppSymbols.Check,
                             contentDescription = stringResource(R.string.cloud_tts_selected),
                             tint = LegadoTheme.colorScheme.primary,
                             modifier = Modifier.size(20.dp),

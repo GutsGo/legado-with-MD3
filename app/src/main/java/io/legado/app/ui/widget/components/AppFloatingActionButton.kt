@@ -14,9 +14,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.MenuOpen
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FloatingActionButton
@@ -51,6 +48,7 @@ import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.ProvideAppDensity
 import io.legado.app.ui.theme.ThemeResolver
 import io.legado.app.ui.widget.components.coui.AppCouiFloatingActionButton
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.text.AppText
 import top.yukonga.miuix.kmp.basic.Button
 import top.yukonga.miuix.kmp.theme.MiuixTheme
@@ -293,8 +291,8 @@ fun AppFloatingActionButtonMenu(
                             modifier = Modifier.padding(horizontal = 16.dp)
                         ) {
                             MiuixIcon(
-                                imageVector = if (expanded) Icons.Filled.Close
-                                else Icons.AutoMirrored.Filled.MenuOpen,
+                                imageVector = if (expanded) AppSymbols.Close
+                                else AppSymbols.MenuOpen,
                                 contentDescription = stringResource(R.string.menu),
                                 tint = Color.White
                             )
@@ -322,8 +320,8 @@ fun AppFloatingActionButtonMenu(
                     ) {
                         val imageVector by remember {
                             derivedStateOf {
-                                if (checkedProgress > 0.5f) Icons.Filled.Close
-                                else Icons.AutoMirrored.Filled.MenuOpen
+                                if (checkedProgress > 0.5f) AppSymbols.Close
+                                else AppSymbols.MenuOpen
                             }
                         }
                         Icon(

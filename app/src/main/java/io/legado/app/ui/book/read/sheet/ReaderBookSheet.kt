@@ -31,24 +31,6 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.BookmarkAdd
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.DownloadForOffline
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.FindReplace
-import androidx.compose.material.icons.filled.Groups
-import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Numbers
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.SelectAll
-import androidx.compose.material.icons.filled.SwapVert
-import androidx.compose.material.icons.outlined.DownloadForOffline
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -100,6 +82,7 @@ import io.legado.app.ui.widget.components.bookmark.BookmarkEditSheet
 import io.legado.app.ui.widget.components.card.NormalCard
 import io.legado.app.ui.widget.components.card.TextCard
 import io.legado.app.ui.widget.components.icon.AppIcon
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.image.cover.CoilBookCover
 import io.legado.app.ui.widget.components.lazylist.FastScrollLazyColumn
 import io.legado.app.ui.widget.components.menu.AppAction
@@ -619,7 +602,7 @@ private fun CompactSearchField(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 AppIcon(
-                    imageVector = Icons.Default.Search,
+                    imageVector = AppSymbols.Search,
                     contentDescription = null,
                     tint = LegadoTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(14.dp),
@@ -717,25 +700,25 @@ private fun ReaderBookTocPage(
         cancelText,
     ) {
         listOf(
-            FabMenuItem(Icons.Default.SelectAll, selectAllText) {
+            FabMenuItem(AppSymbols.SelectAll, selectAllText) {
                 onIntent(TocIntent.SelectAll)
             },
-            FabMenuItem(Icons.Default.SwapVert, invertText) {
+            FabMenuItem(AppSymbols.SwapVert, invertText) {
                 onIntent(TocIntent.InvertSelection)
             },
-            FabMenuItem(Icons.Default.BookmarkAdd, bookmarkText) {
+            FabMenuItem(AppSymbols.BookmarkAdd, bookmarkText) {
                 onIntent(TocIntent.AddBookmarksForSelected)
             },
-            FabMenuItem(Icons.Default.Download, downloadSelectedText) {
+            FabMenuItem(AppSymbols.Download, downloadSelectedText) {
                 onIntent(TocIntent.DownloadSelected)
             },
-            FabMenuItem(Icons.Default.Groups, deleteAssignmentText) {
+            FabMenuItem(AppSymbols.Groups, deleteAssignmentText) {
                 onIntent(TocIntent.DeleteAssignmentsForSelected)
             },
-            FabMenuItem(Icons.Default.DownloadForOffline, deleteAudioText) {
+            FabMenuItem(AppSymbols.DownloadForOffline, deleteAudioText) {
                 onIntent(TocIntent.DeleteAudioDownloadsForSelected)
             },
-            FabMenuItem(Icons.Default.Clear, cancelText) {
+            FabMenuItem(AppSymbols.Clear, cancelText) {
                 onIntent(TocIntent.ClearSelection)
             },
         )
@@ -771,26 +754,26 @@ private fun ReaderBookTocPage(
             )
             CompactToolIconBox(
                 selected = action.useReplace,
-                icon = Icons.Default.FindReplace,
+                icon = AppSymbols.FindReplace,
                 contentDescription = stringResource(R.string.use_replace_rule),
                 onClick = { onIntent(TocIntent.ToggleUseReplace) },
             )
             CompactToolIconBox(
                 selected = action.showWordCount,
-                icon = Icons.Default.Numbers,
+                icon = AppSymbols.Numbers,
                 contentDescription = stringResource(R.string.show_word_count),
                 onClick = { onIntent(TocIntent.ToggleShowWordCount) },
             )
             CompactToolIconBox(
                 selected = state.isReverse,
-                icon = Icons.Default.SwapVert,
+                icon = AppSymbols.SwapVert,
                 contentDescription = stringResource(R.string.reverse_toc),
                 onClick = { onIntent(TocIntent.ReverseToc) },
             )
             Box {
                 CompactToolIconBox(
                     selected = menuExpanded,
-                    icon = Icons.Default.MoreVert,
+                    icon = AppSymbols.MoreVert,
                     contentDescription = stringResource(R.string.more_menu),
                     onClick = { menuExpanded = !menuExpanded },
                 )
@@ -910,7 +893,7 @@ private fun ReaderSheetVolumeItem(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             AppIcon(
-                imageVector = Icons.Default.ExpandMore,
+                imageVector = AppSymbols.ExpandMore,
                 contentDescription = null,
                 modifier = Modifier
                     .size(18.dp)
@@ -966,7 +949,7 @@ private fun ReaderSheetChapterItem(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (item.isVip && !item.isPay) {
                     AppIcon(
-                        imageVector = Icons.Default.Lock,
+                        imageVector = AppSymbols.Lock,
                         contentDescription = stringResource(R.string.a11y_vip_locked),
                         tint = LegadoTheme.colorScheme.error,
                         modifier = Modifier
@@ -1040,24 +1023,24 @@ private fun ReaderSheetChapterStatus(
                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
             )
         }
-        item.isDur -> ReaderSheetStatusIcon(Icons.Default.LocationOn)
+        item.isDur -> ReaderSheetStatusIcon(AppSymbols.LocationOn)
         item.downloadState == DownloadState.DOWNLOADING -> AppContainedLoadingIndicator(
             modifier = Modifier
                 .padding(horizontal = 8.dp)
                 .size(16.dp),
         )
         item.downloadState == DownloadState.SUCCESS -> ReaderSheetStatusIcon(
-            imageVector = Icons.Default.CheckCircle,
+            imageVector = AppSymbols.CheckCircle,
         )
         item.downloadState == DownloadState.ERROR -> ReaderSheetStatusIconButton(
-            imageVector = Icons.Default.Refresh,
+            imageVector = AppSymbols.Refresh,
             enabled = enabled,
             contentDescription = stringResource(R.string.a11y_retry_chapter, item.title),
             onClick = onDownloadClick,
         )
 
         item.downloadState == DownloadState.NONE -> ReaderSheetStatusIconButton(
-            imageVector = Icons.Outlined.DownloadForOffline,
+            imageVector = AppSymbols.DownloadForOffline,
             enabled = enabled,
             contentDescription = stringResource(R.string.download_chapter, item.title),
             onClick = onDownloadClick,
@@ -1222,7 +1205,7 @@ private fun ReaderBookBookmarksPage(
             Box {
                 CompactToolIconBox(
                     selected = menuExpanded,
-                    icon = Icons.Default.MoreVert,
+                    icon = AppSymbols.MoreVert,
                     contentDescription = stringResource(R.string.more_menu),
                     onClick = { menuExpanded = !menuExpanded },
                 )
@@ -1341,7 +1324,7 @@ private fun ReaderSheetBookmarkItem(
                 )
                 if (item.isDur) {
                     AppIcon(
-                        imageVector = Icons.Default.LocationOn,
+                        imageVector = AppSymbols.LocationOn,
                         contentDescription = null,
                         tint = contentColor,
                         modifier = Modifier.size(16.dp),
@@ -1478,7 +1461,7 @@ private fun ReaderSheetMarkingItem(
                 }
                 if (item.isDur) {
                     AppIcon(
-                        imageVector = Icons.Default.LocationOn,
+                        imageVector = AppSymbols.LocationOn,
                         contentDescription = null,
                         tint = contentColor,
                         modifier = Modifier.size(12.dp),

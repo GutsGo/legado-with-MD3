@@ -5,9 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Chat
-import androidx.compose.material.icons.filled.Image
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,6 +30,7 @@ import io.legado.app.ui.widget.components.button.PrimaryButton
 import io.legado.app.ui.widget.components.button.SecondaryButton
 import io.legado.app.ui.widget.components.button.series.SmallPlainButton
 import io.legado.app.ui.widget.components.icon.AppIcons
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.menu.AppAction
 import io.legado.app.ui.widget.components.menu.AppActionGroup
 import io.legado.app.ui.widget.components.menu.AppActionMenu
@@ -73,14 +71,14 @@ fun CastRoleRowActions(
             AppAction(
                 id = "set_avatar",
                 label = stringResource(R.string.character_avatar_source),
-                icon = Icons.Default.Image,
+                icon = AppSymbols.Image,
             )
         )
         add(
             AppAction(
                 id = "set_bubble",
                 label = stringResource(R.string.cast_bubble_menu),
-                icon = Icons.AutoMirrored.Filled.Chat,
+                icon = AppSymbols.Chat,
             )
         )
         // 弹层里已经没有「启用」那一栏了，撤掉气泡只能在菜单里做一次

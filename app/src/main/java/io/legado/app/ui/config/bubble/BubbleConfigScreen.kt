@@ -23,10 +23,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import io.legado.app.ui.widget.components.coui.appVerticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -55,6 +51,7 @@ import io.legado.app.ui.widget.components.button.series.SmallPlainButton
 import io.legado.app.ui.widget.components.dialog.ColorPickerSheet
 import io.legado.app.ui.widget.components.filePicker.FilePickerSheet
 import io.legado.app.ui.widget.components.icon.AppIcons
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.importComponents.SourceInputDialog
 import io.legado.app.ui.widget.components.menu.AppAction
 import io.legado.app.ui.widget.components.menu.AppActionGroup
@@ -103,7 +100,7 @@ fun BubbleConfigScreen(
                 actions = {
                     TopBarActionButton(
                         onClick = { showImportSheet = true },
-                        imageVector = Icons.Filled.Add,
+                        imageVector = AppSymbols.Add,
                         contentDescription = stringResource(R.string.bubble_add),
                     )
                 },
@@ -413,12 +410,12 @@ private fun BubbleEditSheet(
         },
         startSheetAction = SheetAction(
             onClick = onDismiss,
-            icon = Icons.Default.Close,
+            icon = AppSymbols.Close,
             contentDescription = stringResource(R.string.close),
         ),
         endSheetAction = SheetAction(
             onClick = onConfirm,
-            icon = Icons.Default.Check,
+            icon = AppSymbols.Check,
             enabled = !state.saving && config.name.isNotBlank(),
             contentDescription = stringResource(R.string.action_save),
         ),

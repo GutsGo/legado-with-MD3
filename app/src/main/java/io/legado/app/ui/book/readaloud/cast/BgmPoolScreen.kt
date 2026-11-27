@@ -13,18 +13,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.CreateNewFolder
-import androidx.compose.material.icons.filled.FolderOpen
-import androidx.compose.material.icons.filled.ImportExport
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.SaveAlt
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
@@ -58,6 +46,7 @@ import io.legado.app.ui.widget.components.TinySwitch
 import io.legado.app.ui.widget.components.alert.AppAlertDialog
 import io.legado.app.ui.widget.components.button.series.SmallPlainButton
 import io.legado.app.ui.widget.components.icon.AppIcons
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.OptionCard
 import io.legado.app.ui.widget.components.modalBottomSheet.OptionSheet
 import io.legado.app.ui.widget.components.settingItem.TinySettingItem
@@ -207,12 +196,12 @@ fun BgmPoolScreen(
                 actions = {
                     TopBarActionButton(
                         onClick = { showIoSheet = true },
-                        imageVector = Icons.Default.ImportExport,
+                        imageVector = AppSymbols.ImportExport,
                         contentDescription = stringResource(R.string.cast_bgm_io),
                     )
                     TopBarActionButton(
                         onClick = { showFadeDialog = true },
-                        imageVector = Icons.Default.Settings,
+                        imageVector = AppSymbols.Settings,
                         contentDescription = stringResource(R.string.cast_bgm_fade),
                     )
                     // 搜索与新建分组只服务音乐池那一页：配乐库没有分组，也不按池筛选
@@ -220,13 +209,13 @@ fun BgmPoolScreen(
                         if (!alwaysShowSearch) {
                             TopBarActionButton(
                                 onClick = { onIntent(BgmPoolIntent.SetSearch(!state.searchActive)) },
-                                imageVector = Icons.Default.Search,
+                                imageVector = AppSymbols.Search,
                                 contentDescription = stringResource(R.string.search),
                             )
                         }
                         TopBarActionButton(
                             onClick = { onIntent(BgmPoolIntent.ShowCreateGroup("")) },
-                            imageVector = Icons.Default.CreateNewFolder,
+                            imageVector = AppSymbols.CreateNewFolder,
                             contentDescription = stringResource(R.string.cast_group_create),
                         )
                     }
@@ -252,13 +241,13 @@ fun BgmPoolScreen(
             when (state.selectedTab) {
                 BgmPoolTab.Pools -> AppFloatingActionButton(
                     onClick = { onIntent(BgmPoolIntent.ShowCreateDialog) },
-                    icon = Icons.Default.Add,
+                    icon = AppSymbols.Add,
                     tooltipText = stringResource(R.string.cast_create_bgm_pool),
                 )
 
                 BgmPoolTab.Library -> AppFloatingActionButton(
                     onClick = { onIntent(BgmPoolIntent.AskImport) },
-                    icon = Icons.Default.CloudDownload,
+                    icon = AppSymbols.CloudDownload,
                     tooltipText = stringResource(R.string.cast_bgm_import),
                 )
             }
@@ -288,7 +277,7 @@ fun BgmPoolScreen(
                                 onClick = { onIntent(BgmPoolIntent.PlayToggle(member.voiceId)) },
                                 enabled = track != null && !track.missing,
                                 selected = playing,
-                                icon = if (playing) Icons.Default.Pause else Icons.Default.PlayArrow,
+                                icon = if (playing) AppSymbols.Pause else AppSymbols.PlayArrow,
                                 contentDescription = stringResource(
                                     if (playing) R.string.cast_bgm_stop else R.string.cast_bgm_play
                                 ),
@@ -418,12 +407,12 @@ private fun BgmPoolIoSheet(
         title = stringResource(R.string.cast_bgm_io),
     ) {
         OptionCard(
-            icon = Icons.Default.FolderOpen,
+            icon = AppSymbols.FolderOpen,
             text = stringResource(R.string.cast_bgm_import_package),
             onClick = { send(BgmPoolIntent.AskImportPackage) },
         )
         OptionCard(
-            icon = Icons.Default.SaveAlt,
+            icon = AppSymbols.SaveAlt,
             text = stringResource(R.string.cast_bgm_export_package),
             onClick = { send(BgmPoolIntent.AskExportPackage) },
         )
@@ -467,7 +456,7 @@ private fun BgmTrackLibrary(
             EmptyMessage(
                 messageResId = R.string.cast_bgm_empty,
                 buttonText = stringResource(R.string.cast_bgm_import),
-                buttonImageVector = Icons.Default.CloudDownload,
+                buttonImageVector = AppSymbols.CloudDownload,
                 onButtonClick = { onIntent(BgmPoolIntent.AskImport) },
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -624,7 +613,7 @@ private fun BgmTrackRow(
                 onClick = { onIntent(BgmPoolIntent.PlayToggle(track.id)) },
                 enabled = !track.missing,
                 selected = playing,
-                icon = if (playing) Icons.Default.Pause else Icons.Default.PlayArrow,
+                icon = if (playing) AppSymbols.Pause else AppSymbols.PlayArrow,
                 contentDescription = stringResource(
                     if (playing) R.string.cast_bgm_stop else R.string.cast_bgm_play
                 ),
@@ -634,7 +623,7 @@ private fun BgmTrackRow(
                 enabled = !track.missing,
                 // 音量被压过时点亮：行内就看得出来，不用点进弹窗才发现
                 selected = track.volume < 0.999f,
-                icon = Icons.Default.Tune,
+                icon = AppSymbols.Tune,
                 contentDescription = stringResource(R.string.cast_bgm_track_volume),
             )
             SmallPlainButton(

@@ -48,19 +48,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.automirrored.outlined.FormatListBulleted
-import androidx.compose.material.icons.filled.Book
-import androidx.compose.material.icons.filled.BookmarkAdd
-import androidx.compose.material.icons.filled.Code
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Group
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.Shuffle
-import androidx.compose.material.icons.filled.Timeline
-import androidx.compose.material.icons.outlined.Book
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ExtendedFloatingActionButton
@@ -144,6 +131,7 @@ import io.legado.app.ui.widget.components.changeSource.ChangeSourceSheet
 import io.legado.app.ui.widget.components.conflict.BookshelfConflictSheet
 import io.legado.app.ui.widget.components.icon.AppIcon
 import io.legado.app.ui.widget.components.icon.AppIcons
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.image.cover.BookCoverImage
 import io.legado.app.ui.widget.components.image.cover.CoilBookCover
 import io.legado.app.ui.widget.components.image.cover.buildCoverImageRequest
@@ -358,7 +346,7 @@ private fun BookInfoScreenContent(
                     },
                     containerColor = LegadoTheme.colorScheme.primaryContainer,
                     contentColor = LegadoTheme.colorScheme.onPrimaryContainer,
-                    icon = { AppIcon(Icons.Default.Book, null) },
+                    icon = { AppIcon(AppSymbols.Book, null) },
                     text = { AppText(stringResource(R.string.reading)) },
                 )
             }
@@ -919,13 +907,13 @@ private fun BookInfoTopBarActions(
     if (state.inBookshelf) {
         TopBarActionButton(
             onClick = { onMenuAction(BookInfoMenuAction.Edit) },
-            imageVector = Icons.Default.Edit,
+            imageVector = AppSymbols.Edit,
             contentDescription = stringResource(R.string.edit)
         )
     }
     TopBarActionButton(
         onClick = { onMenuAction(BookInfoMenuAction.Share) },
-        imageVector = Icons.Default.Share,
+        imageVector = AppSymbols.Share,
         contentDescription = stringResource(R.string.share)
     )
     BookInfoOverflowAction(
@@ -1552,9 +1540,9 @@ private fun BookInfoActions(
         BookInfoActionCard(
             modifier = Modifier.weight(1f),
             icon = when {
-                conflictHighlight -> Icons.Default.Shuffle
-                inBookshelf -> Icons.Outlined.Book
-                else -> Icons.Default.BookmarkAdd
+                conflictHighlight -> AppSymbols.Shuffle
+                inBookshelf -> AppSymbols.Book
+                else -> AppSymbols.BookmarkAdd
             },
             label = shelfLabel,
             contentDescription = shelfDescription,
@@ -1582,19 +1570,19 @@ private fun BookInfoActions(
         )
         BookInfoActionCard(
             modifier = Modifier.weight(1f),
-            icon = Icons.AutoMirrored.Outlined.FormatListBulleted,
+            icon = AppSymbols.FormatListBulleted,
             label = stringResource(R.string.view_toc),
             onClick = onTocClick
         )
         BookInfoActionCard(
             modifier = Modifier.weight(1f),
-            icon = Icons.Default.Code,
+            icon = AppSymbols.Code,
             label = stringResource(R.string.change_origin),
             onClick = onSourceClick
         )
         BookInfoActionCard(
             modifier = Modifier.weight(1f),
-            icon = Icons.Default.Timeline,
+            icon = AppSymbols.Timeline,
             label = stringResource(R.string.read_record),
             onClick = onReadRecordClick
         )
@@ -2275,7 +2263,7 @@ private fun RelatedBooksBanner(
                 if (showMore) {
                     SmallTonalButton(
                         onClick = onMoreClick,
-                        icon = Icons.AutoMirrored.Filled.ArrowForward,
+                        icon = AppSymbols.ArrowForward,
                         contentDescription = stringResource(R.string.a11y_related_books_more, title),
                     )
                 }
@@ -2322,25 +2310,25 @@ private fun BookInfoCharacters(
             )
             SmallTonalButton(
                 onClick = onViewAllClick,
-                icon = Icons.AutoMirrored.Outlined.FormatListBulleted,
+                icon = AppSymbols.FormatListBulleted,
                 contentDescription = stringResource(R.string.book_characters),
             )
             Spacer(modifier = Modifier.width(4.dp))
             SmallTonalButton(
                 onClick = onNetworkClick,
-                icon = Icons.Default.Group,
+                icon = AppSymbols.Group,
                 contentDescription = stringResource(R.string.character_network),
             )
             Spacer(modifier = Modifier.width(4.dp))
             SmallTonalButton(
                 onClick = onKnowledgeClick,
-                icon = Icons.Default.Book,
+                icon = AppSymbols.Book,
                 contentDescription = stringResource(R.string.book_knowledge),
             )
             Spacer(modifier = Modifier.width(4.dp))
             SmallTonalButton(
                 onClick = onEventsClick,
-                icon = Icons.Default.Timeline,
+                icon = AppSymbols.Timeline,
                 contentDescription = stringResource(R.string.plot_events),
             )
         }
@@ -2408,7 +2396,7 @@ private fun CharacterEntryCard(
                         )
                     } else {
                         AppIcon(
-                            imageVector = Icons.Default.Person,
+                            imageVector = AppSymbols.Person,
                             contentDescription = null,
                             modifier = Modifier.size(18.dp),
                             tint = LegadoTheme.colorScheme.onSurfaceVariant,
@@ -2473,7 +2461,7 @@ private fun BookInfoKnowledge(
             )
             SmallTonalButton(
                 onClick = onViewAllClick,
-                icon = Icons.AutoMirrored.Filled.ArrowForward,
+                icon = AppSymbols.ArrowForward,
                 contentDescription = stringResource(R.string.view_all),
             )
         }
@@ -2550,7 +2538,7 @@ private fun BookInfoEvents(
             )
             SmallTonalButton(
                 onClick = onViewAllClick,
-                icon = Icons.AutoMirrored.Filled.ArrowForward,
+                icon = AppSymbols.ArrowForward,
                 contentDescription = stringResource(R.string.view_all),
             )
         }

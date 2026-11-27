@@ -18,13 +18,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.FileDownload
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.SelectAll
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -49,6 +42,7 @@ import io.legado.app.ui.widget.components.button.ActionChip
 import io.legado.app.ui.widget.components.button.series.SmallPlainButton
 import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.ui.widget.components.card.SelectionItemCard
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
 import io.legado.app.ui.widget.components.progressIndicator.AppCircularProgressIndicator
@@ -199,13 +193,13 @@ fun <T> BatchImportDialog(
         startSheetAction = if (isEditing) {
             SheetAction(
                 onClick = { editingIndex = null },
-                icon = Icons.AutoMirrored.Filled.ArrowBack,
+                icon = AppSymbols.ArrowBack,
                 contentDescription = stringResource(R.string.back),
             )
         } else if (showConfigPage) {
             SheetAction(
                 onClick = { showConfig = false },
-                icon = Icons.AutoMirrored.Filled.ArrowBack,
+                icon = AppSymbols.ArrowBack,
                 contentDescription = stringResource(R.string.back),
             )
         } else {
@@ -218,13 +212,13 @@ fun <T> BatchImportDialog(
                 config?.let {
                     SheetAction(
                         onClick = { showConfig = true },
-                        icon = Icons.Default.Settings,
+                        icon = AppSymbols.Settings,
                         contentDescription = stringResource(R.string.setting),
                     )
                 },
                 SheetAction(
                     onClick = { onToggleAll(!allSelected) },
-                    icon = Icons.Default.SelectAll,
+                    icon = AppSymbols.SelectAll,
                     contentDescription = stringResource(
                         if (allSelected) R.string.deselect_all else R.string.select_all
                     ),
@@ -237,7 +231,7 @@ fun <T> BatchImportDialog(
                     val selectedData = currentState.items.filter { it.isSelected }.map { it.data }
                     onConfirm(selectedData)
                 },
-                icon = Icons.Default.FileDownload,
+                icon = AppSymbols.FileDownload,
                 text = stringResource(R.string.import_action),
             )
         } else {
@@ -413,7 +407,7 @@ fun ImportItemRow(
 
             SmallPlainButton(
                 onClick = onInfoClick,
-                icon = if (editAction) Icons.Default.Edit else Icons.Default.Info,
+                icon = if (editAction) AppSymbols.Edit else AppSymbols.Info,
                 contentDescription = stringResource(if (editAction) R.string.edit else R.string.details)
             )
         }

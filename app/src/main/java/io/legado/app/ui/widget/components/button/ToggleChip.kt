@@ -5,8 +5,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
@@ -24,6 +22,7 @@ import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.LegadoTheme.composeEngine
 import io.legado.app.ui.widget.components.card.NormalCard
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.basic.Icon as MiuixIcon
 import top.yukonga.miuix.kmp.basic.Text as MiuixText
@@ -91,7 +90,7 @@ fun ToggleChip(
                         visible = selected
                     ) {
                         MiuixIcon(
-                            imageVector = Icons.Default.Check,
+                            imageVector = AppSymbols.Check,
                             contentDescription = checkedContentDescription,
                             modifier = Modifier
                                 .padding(end = 8.dp)
@@ -124,7 +123,7 @@ fun ToggleChip(
                 leadingIcon = if (selected) {
                     {
                         Icon(
-                            Icons.Default.Check,
+                            AppSymbols.Check,
                             contentDescription = checkedContentDescription,
                             Modifier.size(FilterChipDefaults.IconSize)
                         )
