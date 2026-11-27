@@ -28,7 +28,10 @@ class DictViewModel(
     val effects = _effects.asSharedFlow()
 
     private var dictRules: List<DictRule> = emptyList()
-    private var dictJob: Job? = null
+
+    // 每个字典页各用一个任务：切 tab 不应取消另一个 tab 正在进行的请求，
+    // 这样先加载完的页面留在状态里，来回切换不再重复请求。
+    private val pageJobs = mutableMapOf<Int, Job>()
 
     fun onIntent(intent: DictIntent) {
         when (intent) {
@@ -39,8 +42,15 @@ class DictViewModel(
     }
 
     private fun load(word: String) {
-        dictJob?.cancel()
         val query = word.trim()
+        // 同一个词再次打开面板：页面已全部加载完成就复用，避免重复请求
+        val current = _uiState.value
+        if (query.isNotBlank() && query == current.word && dictRules.isNotEmpty() &&
+            current.pages.isNotEmpty() && current.pages.all { it.isLoaded() }
+        ) {
+            return
+        }
+        cancelPageJobs()
         _uiState.value = DictUiState(
             word = query,
             emptyReason = if (query.isBlank()) DictEmptyReason.BlankWord else null,
@@ -72,7 +82,7 @@ class DictViewModel(
             _uiState.update { it.copy(selectedIndex = index) }
             return
         }
-        if (page.htmlContent.isNotBlank() || page.emptyReason == DictEmptyReason.NoResult) {
+        if (page.isLoaded()) {
             _uiState.update { it.copy(selectedIndex = index) }
             return
         }
@@ -80,7 +90,7 @@ class DictViewModel(
     }
 
     private fun searchRule(index: Int, word: String) {
-        dictJob?.cancel()
+        pageJobs.remove(index)?.cancel()
         val rule = dictRules.getOrNull(index) ?: return
         _uiState.update {
             it.copy(
@@ -90,14 +100,18 @@ class DictViewModel(
                 page.copy(
                     isLoading = true,
                     htmlContent = "",
+                    article = null,
                     emptyReason = null,
                 )
             }
         }
-        dictJob = viewModelScope.launch {
+        pageJobs[index] = viewModelScope.launch {
             val result = try {
                 withContext(Dispatchers.IO) {
-                    rule.search(word)
+                    val body = rule.search(word)
+                    // 解析器自己的异常不能变成页面正文，失败就回退 HTML 渲染
+                    val article = runCatching { DictArticleParser.parse(body) }.getOrNull()
+                    DictSearchResult(body = body, article = article)
                 }
             } catch (error: CancellationException) {
                 _uiState.update { state ->
@@ -115,13 +129,13 @@ class DictViewModel(
                 }
                 throw error
             } catch (error: Throwable) {
-                error.localizedMessage ?: "ERROR"
+                DictSearchResult(body = error.localizedMessage ?: "ERROR")
             }
             _uiState.update {
                 if (it.word != word || dictRules.getOrNull(index) !== rule) {
                     return@update it
                 }
-                if (result.isBlank()) {
+                if (result.body.isBlank()) {
                     it.updatePage(index) { page ->
                         page.copy(
                             isLoading = false,
@@ -133,7 +147,8 @@ class DictViewModel(
                     it.updatePage(index) { page ->
                         page.copy(
                             isLoading = false,
-                            htmlContent = result,
+                            article = result.article,
+                            htmlContent = if (result.article == null) result.body else "",
                             emptyReason = null,
                         )
                     }
@@ -165,10 +180,23 @@ class DictViewModel(
     }
 
     override fun onCleared() {
-        dictJob?.cancel()
+        cancelPageJobs()
         super.onCleared()
     }
+
+    private fun cancelPageJobs() {
+        pageJobs.values.forEach { it.cancel() }
+        pageJobs.clear()
+    }
 }
+
+private fun DictPageUiState.isLoaded(): Boolean =
+    article != null || htmlContent.isNotBlank() || emptyReason == DictEmptyReason.NoResult
+
+private data class DictSearchResult(
+    val body: String,
+    val article: DictArticle? = null,
+)
 
 private fun DictUiState.updatePage(
     index: Int,

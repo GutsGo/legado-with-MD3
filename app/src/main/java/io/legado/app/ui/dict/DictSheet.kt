@@ -22,8 +22,6 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.OpenInBrowser
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -46,6 +44,7 @@ import io.legado.app.R
 import io.legado.app.help.http.handleRenderProcessGone
 import io.legado.app.ui.rss.read.VisibleWebViewCompose
 import io.legado.app.ui.widget.components.EmptyMessage
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
 import io.legado.app.ui.widget.components.pager.pagerHeight
@@ -91,7 +90,7 @@ fun DictSheet(
         title = word,
         endSheetAction = SheetAction(
             onClick = { viewModel.onIntent(DictIntent.OpenSelectedRuleInWebView) },
-            icon = Icons.Default.OpenInBrowser,
+            icon = AppSymbols.OpenInBrowser,
             contentDescription = stringResource(R.string.source_tab_web_view),
         ),
         contentPaddingEnabled = false,
@@ -335,6 +334,7 @@ private fun DictPageContent(
     emptyMessage: String?,
     modifier: Modifier = Modifier,
 ) {
+    val article = state.article
     Column(
         modifier = modifier.verticalScroll(rememberScrollState()),
     ) {
@@ -361,12 +361,22 @@ private fun DictPageContent(
                 }
             }
 
+            article != null -> {
+                DictArticleContent(
+                    article = article,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp),
+                )
+            }
+
             state.htmlContent.isNotBlank() -> {
                 HtmlContent(
                     html = state.htmlContent,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 32.dp, vertical = 16.dp),
+                        .padding(start = 24.dp, end = 24.dp, top = 8.dp, bottom = 24.dp),
+                    paragraphSpacing = 6.dp,
                 )
             }
         }

@@ -17,6 +17,8 @@ data class DictUiState(
 data class DictPageUiState(
     val isLoading: Boolean = false,
     val htmlContent: String = "",
+    /** 规则返回结构化 JSON 时非空，此时优先于 [htmlContent]。 */
+    val article: DictArticle? = null,
     val emptyReason: DictEmptyReason? = null,
 )
 
