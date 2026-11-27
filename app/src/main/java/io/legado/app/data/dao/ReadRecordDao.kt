@@ -8,6 +8,7 @@ import androidx.room.Query
 import androidx.room.Update
 import io.legado.app.data.entities.readRecord.HomeRecentBookRow
 import io.legado.app.data.entities.readRecord.ReadRecord
+import io.legado.app.data.entities.readRecord.ReadRecordDailyTime
 import io.legado.app.data.entities.readRecord.ReadRecordDetail
 import io.legado.app.data.entities.readRecord.ReadRecordSession
 import kotlinx.coroutines.flow.Flow
@@ -40,6 +41,20 @@ interface ReadRecordDao {
 
     @Query("SELECT SUM(readTime) FROM readRecordDetail WHERE date = :date")
     fun observeReadTimeByDate(date: String): Flow<Long?>
+
+    /** 日期区间（含端点，ISO yyyy-MM-dd）内按天聚合的阅读时长，仅返回有记录的日期。 */
+    @Query(
+        """
+        SELECT date, SUM(readTime) AS readTime
+        FROM readRecordDetail
+        WHERE date BETWEEN :startDate AND :endDate
+        GROUP BY date
+        """
+    )
+    fun observeReadTimeByDateRange(
+        startDate: String,
+        endDate: String,
+    ): Flow<List<ReadRecordDailyTime>>
 
     @Query(
         """
