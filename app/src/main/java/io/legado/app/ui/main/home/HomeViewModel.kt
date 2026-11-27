@@ -80,6 +80,7 @@ class HomeViewModel(
             } else {
                 persistentListOf()
             },
+            weeklyReadTime = dashboard.weeklyReadTime.toImmutableList(),
             selectedSourceSetUrl = selectedSourceUrl,
             visibleSections = visibleSections.toImmutableSet(),
             latestBackup = backup.latest?.toUi(),

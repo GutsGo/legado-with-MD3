@@ -38,6 +38,8 @@ class MainPagerPageChrome(
     val subtitle: String?,
     val actions: @Composable RowScope.() -> Unit,
     val bottomContent: @Composable ColumnScope.() -> Unit,
+    /** 非空时覆盖默认页签标题（如首页用今日日期替代页名）；其余页面保持 null。 */
+    val titleOverride: String? = null,
 )
 
 /** 主页面 → 顶栏槽位的注册表，键是主壳 pager 的页下标。 */
@@ -105,8 +107,9 @@ fun MainPagerPageChromeEffect(
     subtitle: String?,
     actions: @Composable RowScope.() -> Unit,
     bottomContent: @Composable ColumnScope.() -> Unit = {},
+    titleOverride: String? = null,
 ) {
-    val chrome = MainPagerPageChrome(subtitle, actions, bottomContent)
+    val chrome = MainPagerPageChrome(subtitle, actions, bottomContent, titleOverride)
     SideEffect { host.update(pageIndex, chrome) }
     DisposableEffect(host, pageIndex) {
         onDispose { host.remove(pageIndex) }
@@ -146,7 +149,8 @@ fun MainPagerTopBar(
                     // 随 collapsedFraction 插值），AppText 在 Oxygen 引擎下读的是 M3 的
                     // LocalTextStyle，必须显式取 Oxygen 的样式与内容色，否则会退化成正文字号。
                     AppText(
-                        text = titles.getOrElse(page) { "" },
+                        text = host.pages[page]?.titleOverride
+                            ?: titles.getOrElse(page) { "" },
                         style = OxygenTheme.textStyle,
                         color = OxygenTheme.contentColor,
                         maxLines = 1,

@@ -2,8 +2,10 @@ package io.legado.app.domain.usecase
 
 import io.legado.app.domain.gateway.HomeDashboardGateway
 import io.legado.app.domain.model.DEFAULT_DAILY_READING_GOAL_MINUTES
+import io.legado.app.domain.model.HomeDailyReadTime
 import io.legado.app.domain.model.HomeDashboard
 import io.legado.app.domain.model.HomeDashboardSection
+import io.legado.app.domain.model.HomeReadingBook
 import io.legado.app.domain.model.MAX_DAILY_READING_GOAL_MINUTES
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
@@ -35,16 +37,19 @@ class HomeDashboardUseCase(
             todayReadTime,
             gateway.observeRecentBooks(RECENT_BOOK_LIMIT),
             gateway.observeDailyGoal(DEFAULT_DAILY_READING_GOAL_MINUTES),
-        ) { totalBooks, totalTime, todayTime, recentBooks, dailyGoal ->
+            gateway.observeWeeklyReadTime(WEEKLY_CHART_DAYS),
+        ) { values ->
+            @Suppress("UNCHECKED_CAST")
             HomeDashboard(
-                totalReadBooks = totalBooks,
-                totalReadTimeMillis = totalTime,
-                todayReadTimeMillis = todayTime,
-                dailyGoalMinutes = dailyGoal.coerceIn(
+                totalReadBooks = values[0] as Int,
+                totalReadTimeMillis = values[1] as Long,
+                todayReadTimeMillis = values[2] as Long,
+                recentBooks = values[3] as List<HomeReadingBook>,
+                dailyGoalMinutes = (values[4] as Int).coerceIn(
                     1,
                     MAX_DAILY_READING_GOAL_MINUTES,
                 ),
-                recentBooks = recentBooks,
+                weeklyReadTime = values[5] as List<HomeDailyReadTime>,
             )
         }
     }
@@ -86,6 +91,7 @@ class HomeDashboardUseCase(
 
     private companion object {
         const val RECENT_BOOK_LIMIT = 7
+        const val WEEKLY_CHART_DAYS = 7
         const val MIN_DATE_REFRESH_DELAY_MILLIS = 1_000L
     }
 }

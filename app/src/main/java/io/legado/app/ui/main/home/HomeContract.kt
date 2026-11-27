@@ -5,10 +5,12 @@ import androidx.compose.runtime.Stable
 import io.legado.app.data.entities.Book
 import io.legado.app.domain.model.DEFAULT_DAILY_READING_GOAL_MINUTES
 import io.legado.app.domain.model.DEFAULT_HOME_DASHBOARD_SECTIONS
+import io.legado.app.domain.model.HomeDailyReadTime
 import io.legado.app.domain.model.HomeDashboardSection
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toImmutableSet
 
 @Stable
@@ -20,6 +22,8 @@ data class HomeUiState(
     val recentBook: HomeRecentBookUi? = null,
     val recentBooks: ImmutableList<HomeRecentBookUi> = persistentListOf(),
     val dimensionalShelfBooks: ImmutableList<HomeRecentBookUi> = persistentListOf(),
+    /** 最近 7 天逐日阅读时长（时间正序，含今天），供统计卡内的迷你柱状图。 */
+    val weeklyReadTime: ImmutableList<HomeDailyReadTime> = persistentListOf(),
     val selectedSourceSetUrl: String? = null,
     val visibleSections: ImmutableSet<HomeDashboardSection> =
         DEFAULT_HOME_DASHBOARD_SECTIONS.toImmutableSet(),

@@ -4,10 +4,12 @@ import io.legado.app.data.dao.ReadRecordDao
 import io.legado.app.data.local.preferences.LocalPreferencesKeys
 import io.legado.app.domain.gateway.HomeDashboardGateway
 import io.legado.app.domain.model.DEFAULT_HOME_DASHBOARD_SECTIONS
+import io.legado.app.domain.model.HomeDailyReadTime
 import io.legado.app.domain.model.HomeDashboardSection
 import io.legado.app.domain.model.HomeReadingBook
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import java.time.LocalDate
 
 class HomeDashboardRepository(
     private val readRecordDao: ReadRecordDao,
@@ -22,6 +24,26 @@ class HomeDashboardRepository(
 
     override fun observeReadTime(date: String): Flow<Long> =
         readRecordDao.observeReadTimeByDate(date).map { it ?: 0L }
+
+    override fun observeWeeklyReadTime(days: Int): Flow<List<HomeDailyReadTime>> {
+        val today = LocalDate.now()
+        val start = today.minusDays((days - 1).coerceAtLeast(0).toLong())
+        return readRecordDao.observeReadTimeByDateRange(
+            startDate = start.toString(),
+            endDate = today.toString(),
+        ).map { rows ->
+            val timeByEpochDay = rows.associate {
+                (LocalDate.parse(it.date).toEpochDay()) to it.readTime
+            }
+            (0 until days).map { offset ->
+                val epochDay = start.plusDays(offset.toLong()).toEpochDay()
+                HomeDailyReadTime(
+                    epochDay = epochDay,
+                    readTimeMillis = timeByEpochDay[epochDay] ?: 0L,
+                )
+            }
+        }
+    }
 
     override fun observeRecentBooks(limit: Int): Flow<List<HomeReadingBook>> =
         readRecordDao.observeRecentHomeBooks(limit).map { rows ->
@@ -88,9 +110,7 @@ class HomeDashboardRepository(
     override suspend fun updateVisibleSections(sections: Set<HomeDashboardSection>) {
         localPreferencesRepository.updatePreference(
             LocalPreferencesKeys.HOME_DASHBOARD_SECTIONS,
-            HomeDashboardSection.entries
-                .filter(sections::contains)
-                .joinToString(",") { it.storageValue },
+            HomeDashboardSection.toStorage(sections),
         )
     }
 }
