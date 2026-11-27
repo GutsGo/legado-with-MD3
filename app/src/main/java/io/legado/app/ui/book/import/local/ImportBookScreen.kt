@@ -20,17 +20,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.AddCircleOutline
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.FolderOpen
-import androidx.compose.material.icons.outlined.Book
-import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -66,6 +55,7 @@ import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.ui.widget.components.card.TextCard
 import io.legado.app.ui.widget.components.filePicker.FilePickerSheet
 import io.legado.app.ui.widget.components.icon.AppIcon
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.list.ListScaffold
 import io.legado.app.ui.widget.components.menu.AppAction
 import io.legado.app.ui.widget.components.menu.AppActionGroup
@@ -114,7 +104,7 @@ private fun ImportBookContent(
         topBarActions = {
             TopBarActionButton(
                 onClick = onSelectFolder,
-                imageVector = Icons.Default.FolderOpen,
+                imageVector = AppSymbols.FolderOpen,
                 contentDescription = stringResource(R.string.select_folder)
             )
         },
@@ -170,13 +160,13 @@ private fun ImportBookContent(
             onSelectInvert = onSelectInvert,
             primaryAction = ActionItem(
                 text = stringResource(R.string.add_to_bookshelf),
-                icon = Icons.Default.CloudDownload,
+                icon = AppSymbols.CloudDownload,
                 onClick = onAddToBookshelf
             ),
             secondaryActions = listOf(
                 ActionItem(
                     text = stringResource(R.string.delete),
-                    icon = Icons.Default.Delete,
+                    icon = AppSymbols.Delete,
                     onClick = onDeleteSelection
                 )
             )
@@ -260,7 +250,8 @@ fun ImportBookRouteScreen(
             when (effect) {
                 is ImportBookEffect.RequestFolderPicker -> {
                     pickerTarget = effect.target
-                    selectDocTree.launch(effect.initialUri)
+                    // 显式传 null，避免把已授权目录作为初始位置（Android 17 会因此直接确认返回）
+                    selectDocTree.launch(null)
                 }
 
                 is ImportBookEffect.OpenBook -> {
@@ -458,7 +449,7 @@ private fun ImportPathNavigationBar(
                     )
                     if (!isLast) {
                         Icon(
-                            imageVector = Icons.Default.ChevronRight,
+                            imageVector = AppSymbols.ChevronRight,
                             contentDescription = null,
                             modifier = Modifier.size(12.dp),
                             tint = LegadoTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
@@ -471,7 +462,7 @@ private fun ImportPathNavigationBar(
         if (canGoBack) {
             SmallTonalButton(
                 onClick = onNavigateBack,
-                icon = Icons.AutoMirrored.Filled.ArrowBack,
+                icon = AppSymbols.ArrowBack,
                 contentDescription = stringResource(R.string.back)
             )
         }
@@ -507,9 +498,9 @@ private fun ImportBookItem(
         ) {
             AppIcon(
                 imageVector = when {
-                    item.isDir -> Icons.Default.Folder
-                    item.isOnBookShelf -> Icons.Outlined.Book
-                    else -> Icons.Outlined.Description
+                    item.isDir -> AppSymbols.Folder
+                    item.isOnBookShelf -> AppSymbols.Book
+                    else -> AppSymbols.Description
                 },
                 contentDescription = null,
                 modifier = Modifier.size(20.dp),
@@ -555,7 +546,7 @@ private fun ImportBookItem(
                 Spacer(modifier = Modifier.width(8.dp))
                 SmallPlainButton(
                     onClick = onAddToBookshelf,
-                    icon = if (isSelected) Icons.Default.Check else Icons.Default.AddCircleOutline,
+                    icon = if (isSelected) AppSymbols.Check else AppSymbols.AddCircleOutline,
                     contentDescription = stringResource(R.string.add_to_bookshelf)
                 )
             }
