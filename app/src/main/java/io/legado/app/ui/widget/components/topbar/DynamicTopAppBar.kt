@@ -8,8 +8,6 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -24,10 +22,10 @@ import io.legado.app.ui.theme.adaptiveHorizontalPadding
 import io.legado.app.ui.theme.isMiuixHyperOs4Enabled
 import io.legado.app.ui.widget.components.SearchBar
 import io.legado.app.ui.widget.components.icon.AppIcons
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.list.ListUiState
 import io.legado.app.ui.widget.components.menu.AppActionGroup
 import kotlinx.collections.immutable.ImmutableList
-
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -43,7 +41,7 @@ fun <T> DynamicTopAppBar(
     onSearchQueryChange: (String) -> Unit,
     onSearchSubmit: (String) -> Unit = {},
     searchPlaceholder: String?,
-    searchLeadingIcon: ImageVector = Icons.Default.Search,
+    searchLeadingIcon: ImageVector = AppSymbols.Search,
     searchTrailingIcon: @Composable (() -> Unit)? = null,
     searchDropdownMenu: (@Composable (onDismiss: () -> Unit) -> Unit)? = null,
     onClearSelection: () -> Unit,
@@ -74,7 +72,6 @@ fun <T> DynamicTopAppBar(
     var showMenu by remember { mutableStateOf(false) }
     val isSelecting = state.selectedIds.isNotEmpty()
     val alwaysShowSearch = showSearchAction && isMiuixHyperOs4Enabled()
-
 
     GlassMediumFlexibleTopAppBar(
         modifier = Modifier

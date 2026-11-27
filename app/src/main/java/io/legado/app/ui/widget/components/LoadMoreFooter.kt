@@ -12,9 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -35,6 +32,7 @@ import io.legado.app.ui.theme.adaptiveHorizontalPadding
 import io.legado.app.ui.widget.components.alert.AppAlertDialog
 import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.ui.widget.components.icon.AppIcon
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.progressIndicator.AppContainedLoadingIndicator
 import io.legado.app.ui.widget.components.text.AppText
 import io.legado.app.utils.sendToClip
@@ -122,7 +120,7 @@ fun LoadMoreFooter(
                             ) {
 
                                 AppIcon(
-                                    imageVector = Icons.Outlined.Info,
+                                    imageVector = AppSymbols.Info,
                                     contentDescription = null,
                                     tint = LegadoTheme.colorScheme.error
                                 )
@@ -156,7 +154,7 @@ fun LoadMoreFooter(
                                 ) {
 
                                     AppIcon(
-                                        imageVector = Icons.Default.Refresh,
+                                        imageVector = AppSymbols.Refresh,
                                         contentDescription = null,
                                         tint = LegadoTheme.colorScheme.error
                                     )
@@ -203,7 +201,7 @@ fun LoadMoreFooter(
                                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                                 ) {
                                     AppIcon(
-                                        imageVector = Icons.Outlined.Info,
+                                        imageVector = AppSymbols.Info,
                                         contentDescription = null,
                                         tint = LegadoTheme.colorScheme.onSurface
                                     )
@@ -233,7 +231,7 @@ fun LoadMoreFooter(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         AppIcon(
-                                            imageVector = Icons.Default.Refresh,
+                                            imageVector = AppSymbols.Refresh,
                                             contentDescription = null,
                                             tint = LegadoTheme.colorScheme.primary
                                         )
@@ -260,7 +258,7 @@ fun LoadMoreFooter(
                                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                                 ) {
                                     AppIcon(
-                                        imageVector = Icons.Outlined.Info,
+                                        imageVector = AppSymbols.Info,
                                         contentDescription = null,
                                         tint = LegadoTheme.colorScheme.onSurface
                                     )
@@ -300,7 +298,7 @@ fun LoadMoreFooter(
                                 ) {
 
                                     AppIcon(
-                                        imageVector = Icons.Outlined.Info,
+                                        imageVector = AppSymbols.Info,
                                         contentDescription = null,
                                         tint = LegadoTheme.colorScheme.onSurface
                                     )

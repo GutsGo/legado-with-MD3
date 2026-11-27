@@ -26,11 +26,6 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.ArrowDropUp
-import androidx.compose.material.icons.filled.Folder
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
@@ -66,6 +61,7 @@ import io.legado.app.ui.widget.components.checkBox.AppCheckbox
 import io.legado.app.ui.widget.components.checkBox.CheckboxItem
 import io.legado.app.ui.widget.components.icon.AppIcon
 import io.legado.app.ui.widget.components.icon.AppIcons
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.menu.AppAction
 import io.legado.app.ui.widget.components.menu.AppActionGroup
 import io.legado.app.ui.widget.components.menu.AppActionMenu
@@ -459,7 +455,7 @@ private fun GroupHeader(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             AppIcon(
-                imageVector = Icons.Default.Folder,
+                imageVector = AppSymbols.Folder,
                 contentDescription = null,
                 tint = LegadoTheme.colorScheme.primary,
                 modifier = Modifier
@@ -553,7 +549,7 @@ private fun GroupHeader(
                 }
             }
             AppIcon(
-                imageVector = if (collapsed) Icons.Default.ArrowDropDown else Icons.Default.ArrowDropUp,
+                imageVector = if (collapsed) AppSymbols.ArrowDropDown else AppSymbols.ArrowDropUp,
                 contentDescription = null,
                 tint = LegadoTheme.colorScheme.onSurfaceVariant,
             )
@@ -665,9 +661,9 @@ private fun CastPoolCard(
             if (wording.hasMembers) {
                 AppIcon(
                     imageVector = if (expanded) {
-                        Icons.Default.ArrowDropUp
+                        AppSymbols.ArrowDropUp
                     } else {
-                        Icons.Default.ArrowDropDown
+                        AppSymbols.ArrowDropDown
                     },
                     contentDescription = null,
                     tint = LegadoTheme.colorScheme.onSurfaceVariant,
@@ -706,7 +702,7 @@ private fun CastPoolCard(
                     }
                     MediumOutlinedButton(
                         onClick = onAddMembers,
-                        icon = Icons.Default.Add,
+                        icon = AppSymbols.Add,
                         contentDescription = stringResource(wording.addMember),
                     )
                 }

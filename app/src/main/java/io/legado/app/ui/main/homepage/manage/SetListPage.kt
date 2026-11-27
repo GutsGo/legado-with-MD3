@@ -6,9 +6,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.DriveFileRenameOutline
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -25,6 +22,7 @@ import io.legado.app.ui.widget.components.button.SecondaryButton
 import io.legado.app.ui.widget.components.button.series.SmallPlainButton
 import io.legado.app.ui.widget.components.card.ReorderableSelectionItem
 import io.legado.app.ui.widget.components.divider.PillDivider
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.utils.move
 import kotlinx.collections.immutable.ImmutableList
 import sh.calvin.reorderable.rememberReorderableLazyListState
@@ -93,12 +91,12 @@ fun SetListPage(
                 trailingAction = {
                     SmallPlainButton(
                         onClick = { onRenameSet(set.sourceUrl) },
-                        icon = Icons.Default.DriveFileRenameOutline,
+                        icon = AppSymbols.DriveFileRenameOutline,
                         contentDescription = stringResource(R.string.homepage_rename_custom_set)
                     )
                     SmallPlainButton(
                         onClick = { onDeleteSet(set.sourceUrl) },
-                        icon = Icons.Default.Delete,
+                        icon = AppSymbols.Delete,
                         contentDescription = stringResource(R.string.delete)
                     )
                 }

@@ -13,9 +13,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -30,6 +27,7 @@ import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.book.SearchBookTagChip
 import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.ui.widget.components.card.TextCard
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.image.cover.CoilBookCover
 import io.legado.app.ui.widget.components.text.AppText
 import io.legado.app.utils.HtmlFormatter
@@ -84,8 +82,8 @@ fun WaterfallItem(
                 )
 
                 val shelfIcon = when (item.shelfState) {
-                    BookShelfState.IN_SHELF -> Icons.Default.Check
-                    BookShelfState.SAME_NAME_AUTHOR -> Icons.Default.Shuffle
+                    BookShelfState.IN_SHELF -> AppSymbols.Check
+                    BookShelfState.SAME_NAME_AUTHOR -> AppSymbols.Shuffle
                     else -> null
                 }
                 if (shelfIcon != null) {

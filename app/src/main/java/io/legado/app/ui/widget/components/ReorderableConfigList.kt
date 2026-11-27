@@ -13,12 +13,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -42,6 +36,7 @@ import io.legado.app.ui.widget.components.button.series.SmallOutlinedButton
 import io.legado.app.ui.widget.components.button.series.SmallPlainButton
 import io.legado.app.ui.widget.components.button.series.SmallTonalButton
 import io.legado.app.ui.widget.components.card.NormalCard
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 
@@ -209,13 +204,13 @@ fun ConfigListEntryRow(
                 if (hasCustomIcon) {
                     SmallPlainButton(
                         onClick = onClearIcon,
-                        icon = Icons.Default.Close,
+                        icon = AppSymbols.Close,
                         contentDescription = stringResource(R.string.delete)
                     )
                 } else {
                     SmallTonalButton(
                         onClick = onSelectIcon,
-                        icon = Icons.Default.Add,
+                        icon = AppSymbols.Add,
                         contentDescription = stringResource(R.string.add),
                     )
                 }
@@ -225,9 +220,9 @@ fun ConfigListEntryRow(
                 SmallOutlinedButton(
                     onClick = toggle,
                     icon = if (entry.enabled) {
-                        Icons.Default.Visibility
+                        AppSymbols.Visibility
                     } else {
-                        Icons.Default.VisibilityOff
+                        AppSymbols.VisibilityOff
                     },
                     contentDescription = stringResource(
                         if (entry.enabled) R.string.disable_selection else R.string.enable_selection
@@ -241,7 +236,7 @@ fun ConfigListEntryRow(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                Icons.Default.Menu,
+                AppSymbols.Menu,
                 contentDescription = null,
                 modifier = Modifier.size(24.dp),
                 tint = LegadoTheme.colorScheme.onSurfaceVariant

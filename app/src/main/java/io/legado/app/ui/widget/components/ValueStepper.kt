@@ -4,9 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Remove
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -23,6 +20,7 @@ import io.legado.app.ui.widget.components.button.series.SmallOutlinedButton
 import io.legado.app.ui.widget.components.button.series.smallIconSize
 import io.legado.app.ui.widget.components.card.TextCard
 import io.legado.app.ui.widget.components.icon.AppIcon
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.mochi.keyboardClick
 import ui.feice.mochi.basic.MochiButtonStyle
 import ui.feice.mochi.basic.MochiIconButton
@@ -52,7 +50,7 @@ fun ValueStepper(
                 onValueChange(newValue)
             },
             enabled = enabled,
-            icon = Icons.Default.Remove,
+            icon = AppSymbols.Remove,
             contentDescription = stringResource(R.string.a11y_decrease),
         )
         if (content != null) {
@@ -78,7 +76,7 @@ fun ValueStepper(
                 onValueChange(newValue)
             },
             enabled = enabled,
-            icon = Icons.Default.Add,
+            icon = AppSymbols.Add,
             contentDescription = stringResource(R.string.a11y_increase),
         )
     }

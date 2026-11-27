@@ -11,13 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -53,6 +46,7 @@ import io.legado.app.ui.widget.components.card.NormalCard
 import io.legado.app.ui.widget.components.card.TextCard
 import io.legado.app.ui.widget.components.icon.AppIcon
 import io.legado.app.ui.widget.components.icon.AppIcons
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.lazylist.FastScrollLazyColumn
 import io.legado.app.ui.widget.components.list.ListUiState
 import io.legado.app.ui.widget.components.menu.AppChoiceDropdown
@@ -189,7 +183,7 @@ private fun BookCacheManageScreen(
                     }
                     TopBarActionButton(
                         onClick = { onIntent(BookCacheManageIntent.Refresh) },
-                        imageVector = Icons.Default.Refresh,
+                        imageVector = AppSymbols.Refresh,
                         contentDescription = stringResource(R.string.refresh)
                     )
                 },
@@ -206,7 +200,7 @@ private fun BookCacheManageScreen(
                             onIntent(BookCacheManageIntent.StartAllDownloads)
                         }
                     },
-                    icon = if (hasRunningDownload) Icons.Default.Stop else Icons.Default.Download,
+                    icon = if (hasRunningDownload) AppSymbols.Stop else AppSymbols.Download,
                     tooltipText = stringResource(
                         if (hasRunningDownload) {
                             R.string.stop_download
@@ -447,7 +441,7 @@ private fun BookCacheBookCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 AppIcon(
-                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    imageVector = AppSymbols.KeyboardArrowRight,
                     contentDescription = null,
                     modifier = Modifier
                         .size(20.dp)
@@ -502,7 +496,7 @@ private fun BookCacheBookCard(
                                 onIntent(BookCacheManageIntent.StartBookDownload(item.bookUrl))
                             }
                         },
-                        icon = if (item.hasActiveDownload) Icons.Default.Stop else Icons.Default.PlayArrow,
+                        icon = if (item.hasActiveDownload) AppSymbols.Stop else AppSymbols.PlayArrow,
                         contentDescription = when {
                             item.hasActiveDownload -> stringResource(
                                 R.string.pause_book_download,
@@ -518,7 +512,7 @@ private fun BookCacheBookCard(
                 }
                 SmallTonalButton(
                     onClick = { onDeleteBook(item) },
-                    icon = Icons.Default.Delete,
+                    icon = AppSymbols.Delete,
                     contentDescription = stringResource(R.string.delete_book_cache, item.name)
                 )
             }
@@ -600,13 +594,13 @@ private fun BookCacheChapterRow(
         if (item.isWaiting || item.isDownloading) {
             SmallTonalButton(
                 onClick = onStop,
-                icon = Icons.Default.Stop,
+                icon = AppSymbols.Stop,
                 contentDescription = stringResource(R.string.pause_chapter_download, item.title)
             )
         } else if (item.isPaused || !item.isCached) {
             SmallTonalButton(
                 onClick = onDownload,
-                icon = Icons.Default.Download,
+                icon = AppSymbols.Download,
                 contentDescription = if (item.isPaused) {
                     stringResource(R.string.resume_chapter_download, item.title)
                 } else {
@@ -616,7 +610,7 @@ private fun BookCacheChapterRow(
         }
         SmallTonalButton(
             onClick = onDelete,
-            icon = Icons.Default.Delete,
+            icon = AppSymbols.Delete,
             contentDescription = stringResource(R.string.delete_chapter_cache, item.title)
         )
     }

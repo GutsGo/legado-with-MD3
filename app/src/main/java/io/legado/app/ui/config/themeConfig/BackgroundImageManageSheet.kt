@@ -9,9 +9,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -25,6 +22,7 @@ import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.button.series.SmallTonalButton
 import io.legado.app.ui.widget.components.card.NormalCard
 import io.legado.app.ui.widget.components.icon.AppIcon
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.settingItem.SliderSettingItem
 import io.legado.app.ui.widget.components.text.AppText
@@ -158,7 +156,7 @@ private fun BackgroundImageTile(
                     contentAlignment = Alignment.Center
                 ) {
                     AppIcon(
-                        imageVector = Icons.Default.Add,
+                        imageVector = AppSymbols.Add,
                         contentDescription = stringResource(R.string.add),
                         modifier = Modifier.size(48.dp),
                         tint = LegadoTheme.colorScheme.primary
@@ -185,7 +183,7 @@ private fun BackgroundImageTile(
                         .align(Alignment.TopEnd)
                         .padding(8.dp)
                         .size(32.dp),
-                    icon = Icons.Default.Close,
+                    icon = AppSymbols.Close,
                     contentDescription = stringResource(R.string.close)
                 )
             }

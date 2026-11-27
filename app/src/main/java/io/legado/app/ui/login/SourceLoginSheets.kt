@@ -21,8 +21,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.runtime.Composable
@@ -44,6 +42,7 @@ import io.legado.app.R
 import io.legado.app.constant.AppConst
 import io.legado.app.data.entities.rule.ExploreKind
 import io.legado.app.help.http.handleRenderProcessGone
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.MarkdownSheet
 import io.legado.app.ui.rss.read.VisibleWebViewCompose
 import io.legado.app.ui.theme.ComposeEngine
@@ -97,7 +96,7 @@ fun SourceLoginSheetHost(
         content = header?.content.orEmpty(),
         onDismissRequest = { onIntent(SourceLoginIntent.DismissSheet) },
         endSheetAction = SheetAction(
-            icon = Icons.Default.ContentCopy,
+            icon = AppSymbols.ContentCopy,
             contentDescription = stringResource(R.string.copy_text),
             onClick = { header?.content?.let { onIntent(SourceLoginIntent.CopyLoginHeader(it)) } },
         ),

@@ -13,9 +13,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,6 +27,7 @@ import io.legado.app.ui.main.bookCoverSharedElementKey
 import io.legado.app.ui.main.homepage.HomepageBookItemUi
 import io.legado.app.ui.theme.fadingEdge
 import io.legado.app.ui.widget.components.card.TextCard
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.image.cover.CoilBookCover
 import kotlinx.collections.immutable.ImmutableList
 
@@ -84,8 +82,8 @@ fun BannerModule(
                 )
 
                 val shelfIcon = when (item.shelfState) {
-                    BookShelfState.IN_SHELF -> Icons.Default.Check
-                    BookShelfState.SAME_NAME_AUTHOR -> Icons.Default.Shuffle
+                    BookShelfState.IN_SHELF -> AppSymbols.Check
+                    BookShelfState.SAME_NAME_AUTHOR -> AppSymbols.Shuffle
                     else -> null
                 }
                 if (shelfIcon != null) {

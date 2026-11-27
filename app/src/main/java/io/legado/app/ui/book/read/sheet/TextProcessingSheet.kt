@@ -20,14 +20,6 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.MenuOpen
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.FilterList
-import androidx.compose.material.icons.filled.FindReplace
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -63,6 +55,7 @@ import io.legado.app.ui.widget.components.alert.AppAlertDialog
 import io.legado.app.ui.widget.components.button.series.MediumToggleButton
 import io.legado.app.ui.widget.components.button.series.MediumTonalButton
 import io.legado.app.ui.widget.components.card.NormalCard
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.menu.AppChoiceDropdown
 import io.legado.app.ui.widget.components.menu.AppChoiceOption
 import kotlinx.collections.immutable.toImmutableList
@@ -164,7 +157,7 @@ fun TextProcessingSheet(
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.MenuOpen,
+                            imageVector = AppSymbols.MenuOpen,
                             contentDescription = stringResource(R.string.open),
                             modifier = Modifier.size(16.dp),
                         )
@@ -280,7 +273,7 @@ private fun ReplaceRulesPage(
             )
             CompactTextProcessTool(
                 selected = replaceEnabled,
-                icon = Icons.Default.FindReplace,
+                icon = AppSymbols.FindReplace,
                 contentDescription = stringResource(R.string.replace_purify),
                 onClick = { onIntent(ReadBookIntent.ChangeReplaceRule(!replaceEnabled)) },
             )
@@ -299,7 +292,7 @@ private fun ReplaceRulesPage(
                 // 省略 onClick：工具方块保持纯展示，由入口包装唯一可点控件。
                 CompactTextProcessTool(
                     selected = filter != ReplaceFilter.Effective,
-                    icon = Icons.Default.FilterList,
+                    icon = AppSymbols.FilterList,
                     contentDescription = stringResource(R.string.replace_filter),
                     modifier = this.modifier,
                 )
@@ -490,13 +483,13 @@ private fun ContentProcessRow(
                 onCheckedChange = {
                     onIntent(ReadBookIntent.ToggleContentProcess(item.id, it))
                 },
-                icon = Icons.Default.VisibilityOff,
-                iconChecked = Icons.Default.Visibility,
+                icon = AppSymbols.VisibilityOff,
+                iconChecked = AppSymbols.Visibility,
                 contentDescription = stringResource(R.string.enable),
             )
             MediumTonalButton(
                 onClick = { onIntent(ReadBookIntent.RequestDeleteContentProcess(item)) },
-                icon = Icons.Default.Delete,
+                icon = AppSymbols.Delete,
                 contentDescription = stringResource(R.string.delete),
             )
         }
@@ -528,7 +521,7 @@ private fun CompactTextProcessSearch(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                Icon(Icons.Default.Search, null, modifier = Modifier.size(14.dp))
+                Icon(AppSymbols.Search, null, modifier = Modifier.size(14.dp))
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                     if (query.isEmpty()) AppText(
                         text = stringResource(R.string.search),

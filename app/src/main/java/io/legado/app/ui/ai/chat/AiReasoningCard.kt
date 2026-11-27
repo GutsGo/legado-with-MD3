@@ -21,9 +21,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -45,6 +42,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.legado.app.R
 import io.legado.app.ui.theme.LegadoTheme
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.text.AppText
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -150,7 +148,7 @@ fun ReasoningCard(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                imageVector = Icons.Default.Lightbulb,
+                imageVector = AppSymbols.Lightbulb,
                 contentDescription = null,
                 modifier = Modifier.size(16.dp),
                 tint = LegadoTheme.colorScheme.secondary
@@ -179,9 +177,9 @@ fun ReasoningCard(
             Spacer(modifier = Modifier.weight(1f))
             Icon(
                 imageVector = if (state.expandState.expanded)
-                    Icons.Default.KeyboardArrowDown
+                    AppSymbols.KeyboardArrowDown
                 else
-                    Icons.Default.KeyboardArrowDown,
+                    AppSymbols.KeyboardArrowDown,
                 contentDescription = null,
                 modifier = Modifier
                     .size(18.dp)

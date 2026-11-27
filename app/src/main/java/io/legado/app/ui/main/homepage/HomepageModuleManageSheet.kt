@@ -10,10 +10,6 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.FilterList
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -39,6 +35,7 @@ import io.legado.app.ui.main.homepage.manage.SourceBrowseDetailPage
 import io.legado.app.ui.widget.components.AppTextField
 import io.legado.app.ui.widget.components.alert.AppAlertDialog
 import io.legado.app.ui.widget.components.icon.AppIcon
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetMenuAction
@@ -134,7 +131,7 @@ fun <T> HomepageModuleManageSheet(
         startSheetAction = when {
             showCustomSetAddModules -> SheetAction(
                 onClick = { showCustomSetAddModules = false },
-                icon = Icons.AutoMirrored.Filled.ArrowBack,
+                icon = AppSymbols.ArrowBack,
                 contentDescription = stringResource(R.string.back),
             )
 
@@ -144,13 +141,13 @@ fun <T> HomepageModuleManageSheet(
                     else if (showSourceBrowser) showSourceBrowser = false
                     else browsingSourceUrl = null
                 },
-                icon = Icons.AutoMirrored.Filled.ArrowBack,
+                icon = AppSymbols.ArrowBack,
                 contentDescription = stringResource(R.string.back),
             )
 
             selectingSetUrl != null -> SheetAction(
                 onClick = { selectingSetUrl = null },
-                icon = Icons.AutoMirrored.Filled.ArrowBack,
+                icon = AppSymbols.ArrowBack,
                 contentDescription = stringResource(R.string.back),
             )
 
@@ -162,14 +159,14 @@ fun <T> HomepageModuleManageSheet(
                 supportsMultipleKinds &&
                 selectedKindTitles.isNotEmpty() -> SheetAction(
                 onClick = { showAddKindGroupDialog = true },
-                icon = Icons.Default.Check,
+                icon = AppSymbols.Check,
                 contentDescription = stringResource(R.string.confirm),
             )
 
             (showSourceBrowser || browsingSourceUrl != null) && !browsingDetail -> {
                 val filterTitle = stringResource(R.string.screen)
                 SheetAction(
-                    icon = Icons.Default.FilterList,
+                    icon = AppSymbols.FilterList,
                     contentDescription = filterTitle,
                     // 分组筛选项：选中项带勾，点击即生效。分组名可能重复，所以「全部」用保留 ID。
                     menu = buildList {

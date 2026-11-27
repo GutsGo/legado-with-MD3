@@ -3,8 +3,6 @@ package io.legado.app.help.http
 import android.annotation.SuppressLint
 import android.net.http.X509TrustManagerExtensions
 import io.legado.app.utils.printOnDebug
-
-
 import java.io.IOException
 import java.io.InputStream
 import java.security.KeyManagementException

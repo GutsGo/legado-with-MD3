@@ -34,17 +34,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.FastForward
-import androidx.compose.material.icons.filled.FastRewind
-import androidx.compose.material.icons.filled.RecordVoiceOver
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.SkipNext
-import androidx.compose.material.icons.filled.SkipPrevious
-import androidx.compose.material.icons.filled.Speed
-import androidx.compose.material.icons.filled.Timer
-import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.filled.WbTwilight
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -94,6 +83,7 @@ import io.legado.app.ui.widget.components.button.series.MediumPlainButton
 import io.legado.app.ui.widget.components.button.series.MediumTonalButton
 import io.legado.app.ui.widget.components.button.series.SmallAnimatedButton
 import io.legado.app.ui.widget.components.card.TextCard
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.player.AnimatedPlayPauseButton
 import io.legado.app.ui.widget.components.player.PlayerAdjustmentSlider
@@ -213,7 +203,7 @@ fun ReadAloudPlayerScreenContent(
                     }
                     MediumTonalButton(
                         onClick = onOpenConfig,
-                        icon = Icons.Default.Settings,
+                        icon = AppSymbols.Settings,
                         contentDescription = stringResource(R.string.setting),
                     )
                 }
@@ -292,12 +282,12 @@ fun ReadAloudPlayerScreenContent(
                     ) {
                         MediumPlainButton(
                             onClick = { onIntent(ReadAloudPlayerIntent.PreviousParagraph) },
-                            icon = Icons.Default.SkipPrevious,
+                            icon = AppSymbols.SkipPrevious,
                             contentDescription = stringResource(R.string.prev_sentence),
                         )
                         MediumTonalButton(
                             onClick = { onIntent(ReadAloudPlayerIntent.PreviousChapter) },
-                            icon = Icons.Default.FastRewind,
+                            icon = AppSymbols.FastRewind,
                             contentDescription = stringResource(R.string.previous_chapter),
                             modifier = Modifier.size(48.dp),
                         )
@@ -310,13 +300,13 @@ fun ReadAloudPlayerScreenContent(
                         )
                         MediumTonalButton(
                             onClick = { onIntent(ReadAloudPlayerIntent.NextChapter) },
-                            icon = Icons.Default.FastForward,
+                            icon = AppSymbols.FastForward,
                             contentDescription = stringResource(R.string.next_chapter),
                             modifier = Modifier.size(48.dp),
                         )
                         MediumPlainButton(
                             onClick = { onIntent(ReadAloudPlayerIntent.NextParagraph) },
-                            icon = Icons.Default.SkipNext,
+                            icon = AppSymbols.SkipNext,
                             contentDescription = stringResource(R.string.next_sentence),
                         )
                     }
@@ -329,7 +319,7 @@ fun ReadAloudPlayerScreenContent(
                         SmallAnimatedButton(
                             containerColor = Color.Transparent,
                             checked = false,
-                            icon = Icons.Default.Tune,
+                            icon = AppSymbols.Tune,
                             text = stringResource(R.string.switch_to_classic_read_aloud),
                             contentDescription = stringResource(R.string.switch_to_classic_read_aloud),
                             onCheckedChange = { onIntent(ReadAloudPlayerIntent.SwitchToClassic) },
@@ -337,7 +327,7 @@ fun ReadAloudPlayerScreenContent(
                         SmallAnimatedButton(
                             containerColor = Color.Transparent,
                             checked = false,
-                            icon = Icons.Default.WbTwilight,
+                            icon = AppSymbols.WbTwilight,
                             text = playerBgModeLabel(state.bgMode),
                             contentDescription = playerBgModeLabel(state.bgMode),
                             onCheckedChange = { onIntent(ReadAloudPlayerIntent.CycleBgMode) },
@@ -345,7 +335,7 @@ fun ReadAloudPlayerScreenContent(
                         SmallAnimatedButton(
                             containerColor = Color.Transparent,
                             checked = false,
-                            icon = Icons.Default.RecordVoiceOver,
+                            icon = AppSymbols.RecordVoiceOver,
                             text = stringResource(R.string.cloud_tts_step_voice),
                             contentDescription = stringResource(R.string.cloud_tts_step_voice),
                             onCheckedChange = {
@@ -355,7 +345,7 @@ fun ReadAloudPlayerScreenContent(
                         SmallAnimatedButton(
                             containerColor = Color.Transparent,
                             checked = false,
-                            icon = Icons.Default.Speed,
+                            icon = AppSymbols.Speed,
                             text = stringResource(R.string.read_aloud_adjust_speed),
                             contentDescription = stringResource(R.string.read_aloud_adjust_speed),
                             onCheckedChange = {
@@ -365,7 +355,7 @@ fun ReadAloudPlayerScreenContent(
                         SmallAnimatedButton(
                             containerColor = Color.Transparent,
                             checked = false,
-                            icon = Icons.Default.Timer,
+                            icon = AppSymbols.Timer,
                             text = stringResource(R.string.set_timer),
                             contentDescription = stringResource(R.string.set_timer),
                             onCheckedChange = {
@@ -456,8 +446,6 @@ fun ReadAloudPlayerScreenContent(
         },
     )
 }
-
-
 
 @Composable
 private fun CoverPage(
@@ -557,7 +545,7 @@ private fun CoverPage(
             if (state.speed != 5) {
                 TextCard(
                     text = "${formatReadAloudSpeedLabel(state.speed)}x",
-                    icon = Icons.Default.Speed,
+                    icon = AppSymbols.Speed,
                     onClick = { onIntent(ReadAloudPlayerIntent.OpenSheet(ReadAloudPlayerSheet.Speed)) },
                 )
             }
@@ -573,7 +561,7 @@ private fun CoverPage(
             timerRemainingText?.let { timerText ->
                 TextCard(
                     text = timerText,
-                    icon = Icons.Default.Timer,
+                    icon = AppSymbols.Timer,
                     onClick = {
                         onIntent(ReadAloudPlayerIntent.OpenSheet(ReadAloudPlayerSheet.Timer))
                     },
@@ -767,7 +755,4 @@ private fun flowingTextBlend(): List<BlendColorEntry> {
         }
     }
 }
-
-
-
 

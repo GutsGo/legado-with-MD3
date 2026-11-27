@@ -1,8 +1,6 @@
 package io.legado.app.ui.widget.components
 
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchColors
@@ -15,6 +13,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
 import io.legado.app.ui.widget.components.coui.AppCouiSwitch
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.mochi.AppMochiSwitch
 import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
@@ -26,7 +25,7 @@ fun AdaptiveSwitch(
     onCheckedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    checkedIcon: ImageVector = Icons.Filled.Check,
+    checkedIcon: ImageVector = AppSymbols.Check,
     uncheckedIcon: ImageVector? = null,
     showIcon: Boolean = true,
     includeStateSemantics: Boolean = true
@@ -79,7 +78,7 @@ fun TinySwitch(
     onCheckedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    checkedIcon: ImageVector = Icons.Filled.Check,
+    checkedIcon: ImageVector = AppSymbols.Check,
     uncheckedIcon: ImageVector? = null,
     showIcon: Boolean = true,
     includeStateSemantics: Boolean = true
@@ -134,7 +133,7 @@ fun IconSwitch(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
     enabled: Boolean = true,
-    checkedIcon: ImageVector = Icons.Filled.Check,
+    checkedIcon: ImageVector = AppSymbols.Check,
     uncheckedIcon: ImageVector? = null,
     showIcon: Boolean = true,
     colors: SwitchColors = SwitchDefaults.colors(),

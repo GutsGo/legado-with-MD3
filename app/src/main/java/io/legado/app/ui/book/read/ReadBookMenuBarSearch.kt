@@ -19,10 +19,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
@@ -39,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import io.legado.app.R
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.card.TextCard
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.text.AnimatedText
 
 @Composable
@@ -113,7 +110,7 @@ internal fun SearchBottomMenuContent(
         ) {
             SearchMenuActionButton(
                 modifier = Modifier.weight(2f),
-                icon = Icons.Default.Search,
+                icon = AppSymbols.Search,
                 text = stringResource(R.string.all_results),
                 onClick = {
                     onIntent(ReadBookIntent.OpenSearch(word = null, autoFocus = false))
@@ -121,7 +118,7 @@ internal fun SearchBottomMenuContent(
             )
             SearchMenuActionButton(
                 modifier = Modifier.weight(1f),
-                icon = Icons.Default.Menu,
+                icon = AppSymbols.Menu,
                 text = stringResource(R.string.main_menu),
                 onClick = {
                     onIntent(ReadBookIntent.HideSearchMenu)
@@ -130,7 +127,7 @@ internal fun SearchBottomMenuContent(
             )
             SearchMenuActionButton(
                 modifier = Modifier.weight(0.55f),
-                icon = Icons.Default.Close,
+                icon = AppSymbols.Close,
                 text = null,
                 iconContentDescription = stringResource(R.string.exit),
                 onClick = { onIntent(ReadBookIntent.ExitSearch) },

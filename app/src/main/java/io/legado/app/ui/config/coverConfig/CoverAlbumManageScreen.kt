@@ -19,12 +19,6 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.outlined.Collections
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.runtime.Composable
@@ -56,6 +50,7 @@ import io.legado.app.ui.widget.components.button.series.SmallPlainButton
 import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.ui.widget.components.card.NormalCard
 import io.legado.app.ui.widget.components.icon.AppIcon
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
 import io.legado.app.ui.widget.components.tabRow.CardTabRow
@@ -134,7 +129,7 @@ fun CoverAlbumManageScreen(
                 actions = {
                     TopBarActionButton(
                         onClick = { onIntent(CoverAlbumIntent.CreateClick) },
-                        imageVector = Icons.Default.Add,
+                        imageVector = AppSymbols.Add,
                         contentDescription = stringResource(R.string.cover_album_create),
                     )
                 },
@@ -153,7 +148,7 @@ fun CoverAlbumManageScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     AppIcon(
-                        imageVector = Icons.Outlined.Collections,
+                        imageVector = AppSymbols.Collections,
                         contentDescription = null,
                         modifier = Modifier.size(48.dp),
                         tint = LegadoTheme.colorScheme.onSurfaceVariant,
@@ -248,7 +243,7 @@ private fun CoverAlbumCard(
                     )
                 } else {
                     AppIcon(
-                        imageVector = Icons.Outlined.Collections,
+                        imageVector = AppSymbols.Collections,
                         contentDescription = null,
                         tint = LegadoTheme.colorScheme.onSurfaceVariant,
                     )
@@ -283,12 +278,12 @@ private fun CoverAlbumCard(
             Column {
                 SmallPlainButton(
                     onClick = onRename,
-                    icon = Icons.Default.Edit,
+                    icon = AppSymbols.Edit,
                     contentDescription = stringResource(R.string.cover_album_rename),
                 )
                 SmallPlainButton(
                     onClick = onDelete,
-                    icon = Icons.Default.Delete,
+                    icon = AppSymbols.Delete,
                     contentDescription = stringResource(R.string.cover_album_delete),
                 )
             }
@@ -311,7 +306,7 @@ private fun CoverAlbumEditorSheet(
         title = album?.name,
         endSheetAction = SheetAction(
             onClick = { onAddImages(isDark) },
-            icon = Icons.Default.Add,
+            icon = AppSymbols.Add,
             contentDescription = stringResource(R.string.cover_album_add_images),
         ),
     ) {
@@ -367,7 +362,7 @@ private fun CoverAlbumEditorSheet(
                         shape = CircleShape,
                     ) {
                         AppIcon(
-                            imageVector = Icons.Default.Close,
+                            imageVector = AppSymbols.Close,
                             contentDescription = stringResource(R.string.delete),
                             modifier = Modifier.size(16.dp),
                         )

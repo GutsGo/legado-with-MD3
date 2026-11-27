@@ -5,8 +5,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -22,6 +20,7 @@ import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.AppSlider
 import io.legado.app.ui.widget.components.button.series.MediumTonalButton
 import io.legado.app.ui.widget.components.card.TextCard
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.text.AppText
 import kotlin.math.roundToInt
@@ -41,7 +40,7 @@ fun AiReasoningLevelButton(
     var showSheet by rememberSaveable { mutableStateOf(false) }
     MediumTonalButton(
         onClick = { showSheet = true },
-        icon = Icons.Default.Lightbulb,
+        icon = AppSymbols.Lightbulb,
         enabled = enabled,
         selected = level != AiReasoningLevel.OFF,
         contentDescription = stringResource(R.string.ai_thinking_mode),

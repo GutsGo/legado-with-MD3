@@ -1,14 +1,12 @@
 package io.legado.app.feature.manga.translation
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Download
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import io.legado.app.R
 import io.legado.app.domain.model.manga.*
 import io.legado.app.ui.widget.components.button.series.SmallOutlinedButton
 import io.legado.app.ui.widget.components.button.series.SmallTonalButton
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 
 @Composable
 internal fun mangaInpaintEngineName(engine: MangaInpaintEngine): String = when (engine) {
@@ -64,13 +62,13 @@ internal fun MangaInpaintModelControls(
         else {
             if (model.phase != MangaInpaintModelPhase.READY) SmallOutlinedButton(
                 enabled = model.phase != MangaInpaintModelPhase.CHECKING && state.inpaintOperation == null,
-                icon = Icons.Default.Download,
+                icon = AppSymbols.Download,
                 onClick = { onIntent(MangaTranslationIntent.DownloadInpaint(engine)) },
                 text = stringResource(R.string.manga_inpaint_download)
             )
             if (model.phase != MangaInpaintModelPhase.CHECKING) SmallOutlinedButton(
                 enabled = state.inpaintOperation == null,
-                icon = Icons.Default.Delete,
+                icon = AppSymbols.Delete,
                 onClick = { onIntent(MangaTranslationIntent.DeleteInpaint(engine)) },
                 text = stringResource(R.string.manga_inpaint_delete)
             )

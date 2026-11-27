@@ -22,18 +22,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.List
-import androidx.compose.material.icons.filled.CalendarMonth
-import androidx.compose.material.icons.filled.AccessTime
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Merge
-import androidx.compose.material.icons.filled.FormatListNumbered
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Timeline
-import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.HorizontalDivider
@@ -99,6 +87,7 @@ import io.legado.app.ui.widget.components.heatmap.rememberDateRange
 import io.legado.app.ui.widget.components.heatmap.rememberDaysInRange
 import io.legado.app.ui.widget.components.heatmap.rememberHeatmapScale
 import io.legado.app.ui.widget.components.heatmap.rememberWeeks
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.image.cover.CoilBookCover
 import io.legado.app.ui.widget.components.lazylist.FastScrollLazyColumn
 import io.legado.app.ui.widget.components.list.TopFloatingStickyItem
@@ -302,18 +291,18 @@ fun ReadRecordScreen(
                                     }
                                     onConfirmDelete(selectedItemKeys.size, action)
                                 },
-                                imageVector = Icons.Default.Delete,
+                                imageVector = AppSymbols.Delete,
                                 contentDescription = stringResource(R.string.delete_selected)
                             )
                         } else {
                             val (icon, description) = when (displayMode) {
-                                DisplayMode.AGGREGATE -> Icons.Default.Timeline to
+                                DisplayMode.AGGREGATE -> AppSymbols.Timeline to
                                         stringResource(R.string.a11y_switch_to_timeline_view)
 
-                                DisplayMode.TIMELINE -> Icons.Default.Schedule to
+                                DisplayMode.TIMELINE -> AppSymbols.Schedule to
                                         stringResource(R.string.a11y_switch_to_latest_view)
 
-                                DisplayMode.LATEST -> Icons.AutoMirrored.Filled.List to
+                                DisplayMode.LATEST -> AppSymbols.List to
                                         stringResource(R.string.a11y_switch_to_aggregate_view)
                             }
                             TopBarActionButton(
@@ -332,13 +321,13 @@ fun ReadRecordScreen(
                             if (!alwaysShowSearch) {
                                 TopBarActionButton(
                                     onClick = { showSearch = !showSearch },
-                                    imageVector = Icons.Default.Search,
+                                    imageVector = AppSymbols.Search,
                                     contentDescription = stringResource(R.string.search),
                                 )
                             }
                             TopBarActionButton(
                                 onClick = { showActionsSheet = true },
-                                imageVector = Icons.Default.MoreVert,
+                                imageVector = AppSymbols.MoreVert,
                                 contentDescription = stringResource(R.string.more_actions)
                             )
                         }
@@ -595,9 +584,9 @@ fun ReadRecordScreen(
                 }
             },
             icon = if (heatmapMode == HeatmapMode.TIME) {
-                Icons.Default.AccessTime
+                AppSymbols.AccessTime
             } else {
-                Icons.Default.FormatListNumbered
+                AppSymbols.FormatListNumbered
             },
             selected = heatmapMode == HeatmapMode.TIME,
             contentDescription = stringResource(R.string.by_duration),
@@ -607,7 +596,7 @@ fun ReadRecordScreen(
                 onIntent(ReadRecordIntent.SelectDate(null))
                 showCalendar = false
             },
-            icon = Icons.Outlined.Delete,
+            icon = AppSymbols.Delete,
             contentDescription = stringResource(R.string.clear),
         ),
     ) {
@@ -733,40 +722,40 @@ private fun ReadRecordActionsSheet(
                 title = stringResource(
                     if (showCalendar) R.string.hide_read_calendar else R.string.show_read_calendar
                 ),
-                imageVector = Icons.Default.CalendarMonth,
+                imageVector = AppSymbols.CalendarMonth,
                 onClick = onToggleCalendar
             )
             CompactSwitchSettingItem(
                 title = stringResource(R.string.enable_read_record),
                 checked = readRecordEnabled,
                 description = stringResource(R.string.enable_read_record_summary),
-                imageVector = Icons.Default.Schedule,
+                imageVector = AppSymbols.Schedule,
                 onCheckedChange = onReadRecordEnabledChange
             )
             CompactClickableSettingItem(
                 title = stringResource(R.string.read_record_scan_issues),
                 description = stringResource(R.string.read_record_scan_issues_summary),
-                imageVector = Icons.Default.Search,
+                imageVector = AppSymbols.Search,
                 onClick = onScanRepair
             )
             CompactClickableSettingItem(
                 title = stringResource(R.string.read_record_repair),
                 description = stringResource(R.string.read_record_repair_summary),
-                imageVector = Icons.Default.Merge,
+                imageVector = AppSymbols.Merge,
                 onClick = onRepairDatabase
             )
             if (skipDeleteConfirm) {
                 CompactClickableSettingItem(
                     title = stringResource(R.string.restore_delete_confirmation),
                     description = stringResource(R.string.restore_delete_confirmation_summary),
-                    imageVector = Icons.Default.Delete,
+                    imageVector = AppSymbols.Delete,
                     onClick = onResetDeleteConfirm,
                 )
             }
             CompactClickableSettingItem(
                 title = stringResource(R.string.clear_read_records),
                 description = stringResource(R.string.clear_read_records_summary),
-                imageVector = Icons.Default.Delete,
+                imageVector = AppSymbols.Delete,
                 onClick = onClearReadRecords
             )
         }
@@ -1021,7 +1010,7 @@ fun LazyListScope.renderListByMode(
                                 } else {
                                     SwipeActionContainer(
                                         startAction = SwipeAction(
-                                            icon = Icons.Default.Delete,
+                                            icon = AppSymbols.Delete,
                                             background = LegadoTheme.colorScheme.error,
                                             onSwipe = {
                                                 onConfirmDelete(1) {
@@ -1085,7 +1074,7 @@ fun LazyListScope.renderListByMode(
                                 } else {
                                     SwipeActionContainer(
                                         startAction = SwipeAction(
-                                            icon = Icons.Default.Delete,
+                                            icon = AppSymbols.Delete,
                                             background = LegadoTheme.colorScheme.error,
                                             onSwipe = {
                                                 onConfirmDelete(0) {
@@ -1134,7 +1123,7 @@ fun LazyListScope.renderListByMode(
                     SwipeActionContainer(
                         modifier = Modifier.animateItem(),
                         startAction = SwipeAction(
-                            icon = Icons.Default.Delete,
+                            icon = AppSymbols.Delete,
                             background = LegadoTheme.colorScheme.error,
                             onSwipe = {
                                 onConfirmDelete(1) {
@@ -1144,7 +1133,7 @@ fun LazyListScope.renderListByMode(
                             contentDescription = deleteActionDescription
                         ),
                         endAction = SwipeAction(
-                            icon = Icons.Default.Merge,
+                            icon = AppSymbols.Merge,
                             background = LegadoTheme.colorScheme.primary,
                             onSwipe = {
                                 onMergeClick(record)

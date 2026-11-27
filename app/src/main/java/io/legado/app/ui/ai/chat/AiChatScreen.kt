@@ -33,16 +33,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
-import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.automirrored.filled.Send
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -95,6 +85,7 @@ import io.legado.app.ui.widget.components.button.series.MediumTonalButton
 import io.legado.app.ui.widget.components.button.series.SmallPlainButton
 import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.ui.widget.components.card.NormalCard
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.text.AppText
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.collectLatest
@@ -450,7 +441,7 @@ fun AiChatScreen(
                                                 shouldStickToBottom = true
                                             }
                                         },
-                                        icon = Icons.Default.KeyboardArrowDown,
+                                        icon = AppSymbols.KeyboardArrowDown,
                                         contentDescription = stringResource(
                                             R.string.ai_scroll_to_bottom
                                         ),
@@ -530,7 +521,7 @@ fun AiChatScreen(
                     ) {
                         MediumTonalButton(
                             onClick = onBackClick,
-                            icon = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                            icon = AppSymbols.KeyboardArrowLeft,
                             contentDescription = stringResource(R.string.back),
                         )
                         Box(
@@ -568,12 +559,12 @@ fun AiChatScreen(
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             MediumTonalButton(
                                 onClick = { scope.launch { drawerState.open() } },
-                                icon = Icons.Default.Menu,
+                                icon = AppSymbols.Menu,
                                 contentDescription = stringResource(R.string.ai_recent_chats)
                             )
                             MediumTonalButton(
                                 onClick = { onIntent(AiChatIntent.NewConversation) },
-                                icon = Icons.Default.Add,
+                                icon = AppSymbols.Add,
                                 contentDescription = stringResource(R.string.ai_new_chat)
                             )
                         }
@@ -694,14 +685,14 @@ private fun RecentChatsDrawer(
                         searchQuery = ""
                     }
                 },
-                icon = Icons.Default.Search,
+                icon = AppSymbols.Search,
                 selected = showSearch,
                 contentDescription = stringResource(R.string.search)
             )
             Spacer(modifier = Modifier.width(8.dp))
             MediumTonalButton(
                 onClick = onNewChat,
-                icon = Icons.Default.Add,
+                icon = AppSymbols.Add,
                 contentDescription = stringResource(R.string.ai_new_chat)
             )
         }
@@ -889,7 +880,7 @@ private fun ReadingContextBar(
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.MenuBook,
+                imageVector = AppSymbols.MenuBook,
                 contentDescription = null,
                 modifier = Modifier.size(16.dp),
                 tint = LegadoTheme.colorScheme.onSecondaryContainer
@@ -907,7 +898,7 @@ private fun ReadingContextBar(
                 modifier = Modifier.size(24.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Default.Close,
+                    imageVector = AppSymbols.Close,
                     contentDescription = stringResource(R.string.cancel),
                     modifier = Modifier.size(14.dp),
                     tint = LegadoTheme.colorScheme.onSecondaryContainer
@@ -1001,13 +992,13 @@ private fun ChatInputBar(
             if (isSending) {
                 MediumTonalButton(
                     onClick = onStop,
-                    icon = Icons.Default.Stop,
+                    icon = AppSymbols.Stop,
                     contentDescription = stringResource(R.string.stop)
                 )
             } else {
                 MediumTonalButton(
                     onClick = onSend,
-                    icon = Icons.AutoMirrored.Filled.Send,
+                    icon = AppSymbols.Send,
                     enabled = value.isNotBlank(),
                     contentDescription = stringResource(R.string.ai_send)
                 )

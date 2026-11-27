@@ -19,12 +19,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.Remove
-import androidx.compose.material.icons.filled.Save
-import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -49,6 +43,7 @@ import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.ConfigListEntry
 import io.legado.app.ui.widget.components.ConfigListEntryRow
 import io.legado.app.ui.widget.components.card.NormalCard
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
 import io.legado.app.ui.widget.components.reorderAccessibility
@@ -131,7 +126,7 @@ fun TextSelectMenuConfigSheet(
                 onSaved(draftItems)
                 onDismissRequest()
             },
-            icon = Icons.Default.Save,
+            icon = AppSymbols.Save,
             contentDescription = stringResource(R.string.save),
         )
     ) {
@@ -188,7 +183,7 @@ fun TextSelectMenuConfigSheet(
                                 SelectMenuItemRow(
                                     item = item,
                                     showIcon = showSelectMenuIcon,
-                                    groupActionIcon = Icons.Default.Remove,
+                                    groupActionIcon = AppSymbols.Remove,
                                     groupActionContentDescription = stringResource(R.string.collapsed_menu),
                                     onGroupAction = {
                                         draftItems = draftItems.map {
@@ -218,7 +213,6 @@ fun TextSelectMenuConfigSheet(
                     }
                 }
 
-
                 stickyHeader(key = "group2") {
                     val subtitle = if (expandTextMenu) stringResource(R.string.merged_in_multiline) else null
                     SheetHeader(
@@ -242,7 +236,7 @@ fun TextSelectMenuConfigSheet(
                                 SelectMenuItemRow(
                                     item = item,
                                     showIcon = showSelectMenuIcon,
-                                    groupActionIcon = Icons.Default.Add,
+                                    groupActionIcon = AppSymbols.Add,
                                     groupActionContentDescription = stringResource(R.string.primary_menu),
                                     onGroupAction = {
                                         draftItems = draftItems.map {
@@ -271,7 +265,6 @@ fun TextSelectMenuConfigSheet(
                         }
                     }
                 }
-
 
                 item (key="group_3"){
                     Box(
@@ -357,7 +350,7 @@ private fun SelectMenuItemRow(
                 modifier = Modifier.size(36.dp),
             ) {
                 Icon(
-                    imageVector = Icons.Default.VisibilityOff,
+                    imageVector = AppSymbols.VisibilityOff,
                     contentDescription = stringResource(R.string.hidden_items),
                     tint = LegadoTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(20.dp),
@@ -408,7 +401,7 @@ private fun HiddenItemsFlowView(
                     )
 
                     Icon(
-                        imageVector = Icons.Default.Add,
+                        imageVector = AppSymbols.Add,
                         contentDescription = null,
                         tint = LegadoTheme.colorScheme.primary,
                         modifier = Modifier.size(16.dp)
@@ -444,7 +437,7 @@ private fun LazyItemScope.SheetHeader(
             color = LegadoTheme.colorScheme.surfaceContainerHigh,
             trailingContent = {
                 Icon(
-                    imageVector = Icons.Default.KeyboardArrowDown,
+                    imageVector = AppSymbols.KeyboardArrowDown,
                     contentDescription = null,
                     tint = LegadoTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier

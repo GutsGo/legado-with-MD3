@@ -15,10 +15,6 @@ import androidx.compose.foundation.layout.tappableElement
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.SelectAll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledIconButton
@@ -52,6 +48,7 @@ import io.legado.app.ui.widget.components.coui.LocalCouiPageBackdrop
 import io.legado.app.ui.widget.components.coui.rememberCouiCapsuleRenderer
 import io.legado.app.ui.widget.components.icon.AppIcon
 import io.legado.app.ui.widget.components.icon.AppIcons
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.menu.AppAction
 import io.legado.app.ui.widget.components.menu.AppActionGroup
 import io.legado.app.ui.widget.components.menu.AppActionMenu
@@ -76,7 +73,7 @@ data class SelectionActions(
 
 data class ActionItem(
     val text: String,
-    val icon: ImageVector = Icons.Default.ExpandMore,
+    val icon: ImageVector = AppSymbols.ExpandMore,
     val onClick: () -> Unit
 )
 
@@ -183,8 +180,8 @@ private fun MiuixSelectionBottomBar(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.padding(8.dp)
         ) {
-            MiuixSelectionAction(onSelectAll, Icons.Default.SelectAll, selectAllDescription, iconTint)
-            MiuixSelectionAction(onSelectInvert, Icons.Default.Refresh, invertSelectionDescription, iconTint)
+            MiuixSelectionAction(onSelectAll, AppSymbols.SelectAll, selectAllDescription, iconTint)
+            MiuixSelectionAction(onSelectInvert, AppSymbols.Refresh, invertSelectionDescription, iconTint)
 
             // 前导动作（可选）：反选之后、主操作之前
             leadingAction?.let { action ->
@@ -275,10 +272,10 @@ private fun CouiSelectionBottomBar(
         renderer = renderer,
     ) {
         FloatingToolbarItem(onClick = onSelectAll) {
-            CouiToolbarActionIcon(Icons.Default.SelectAll, selectAllDescription)
+            CouiToolbarActionIcon(AppSymbols.SelectAll, selectAllDescription)
         }
         FloatingToolbarItem(onClick = onSelectInvert) {
-            CouiToolbarActionIcon(Icons.Default.Refresh, invertSelectionDescription)
+            CouiToolbarActionIcon(AppSymbols.Refresh, invertSelectionDescription)
         }
 
         // 前导动作（可选）：反选之后、主操作之前
@@ -343,12 +340,12 @@ private fun MaterialSelectionBottomBar(
         leadingContent = {
             MediumPlainButton(
                 onClick = onSelectAll,
-                icon = Icons.Default.SelectAll,
+                icon = AppSymbols.SelectAll,
                 contentDescription = selectAllDescription,
             )
             MediumPlainButton(
                 onClick = onSelectInvert,
-                icon = Icons.Default.Refresh,
+                icon = AppSymbols.Refresh,
                 contentDescription = invertSelectionDescription,
             )
             // 前导动作（可选）：反选之后、主操作之前

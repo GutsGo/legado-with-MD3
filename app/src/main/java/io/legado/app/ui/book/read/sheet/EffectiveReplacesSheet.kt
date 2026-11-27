@@ -9,10 +9,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Edit
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -29,6 +25,7 @@ import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.button.series.MediumTonalButton
 import io.legado.app.ui.widget.components.card.NormalCard
 import io.legado.app.ui.widget.components.icon.AppIcon
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.text.AppText
 
@@ -74,7 +71,7 @@ fun EffectiveReplacesSheet(
     ) {
         MediumTonalButton(
             onClick = onOpenContentProcesses,
-            icon = Icons.Default.Edit,
+            icon = AppSymbols.Edit,
             text = stringResource(R.string.content_processes),
             modifier = Modifier
                 .fillMaxWidth()
@@ -126,7 +123,7 @@ fun EffectiveReplacesSheet(
                                         )
                                         Spacer(Modifier.width(4.dp))
                                         AppIcon(
-                                            imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                                            imageVector = AppSymbols.ArrowForward,
                                             contentDescription = null,
                                             modifier = Modifier.size(14.dp),
                                             tint = LegadoTheme.colorScheme.onSurfaceVariant,
@@ -156,7 +153,7 @@ fun EffectiveReplacesSheet(
                                         else -> onDisableRule(rule)
                                     }
                                 },
-                icon = Icons.Default.Close,
+                icon = AppSymbols.Close,
                 contentDescription = stringResource(R.string.close)
                             )
                         }

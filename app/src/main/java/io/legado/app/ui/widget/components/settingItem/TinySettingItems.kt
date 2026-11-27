@@ -23,14 +23,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.DarkMode
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.LightMode
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -72,6 +64,7 @@ import io.legado.app.ui.widget.components.card.CompactCardCornerRadius
 import io.legado.app.ui.widget.components.card.NormalCard
 import io.legado.app.ui.widget.components.card.TextCard
 import io.legado.app.ui.widget.components.icon.AppIcon
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.menu.AppChoiceDropdown
 import io.legado.app.ui.widget.components.menu.AppChoiceOption
 import kotlinx.collections.immutable.toImmutableList
@@ -207,7 +200,7 @@ fun TinySettingItem(
                                 label = "tinySettingArrow",
                             )
                             AppIcon(
-                                imageVector = Icons.Default.KeyboardArrowDown,
+                                imageVector = AppSymbols.KeyboardArrowDown,
                                 contentDescription = null,
                                 tint = LegadoTheme.colorScheme.onSurfaceVariant.copy(alpha = alpha),
                                 modifier = Modifier
@@ -442,7 +435,7 @@ fun TinyClickableSettingItem(
         color = color,
         trailingContent = trailingContent ?: {
             AppIcon(
-                imageVector = Icons.Default.ChevronRight,
+                imageVector = AppSymbols.ChevronRight,
                 contentDescription = null,
                 tint = LegadoTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(20.dp),
@@ -579,7 +572,7 @@ private fun ColorModePill(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             AppIcon(
-                imageVector = Icons.Default.DarkMode,
+                imageVector = AppSymbols.DarkMode,
                 contentDescription = null,
                 modifier = Modifier.size(16.dp),
                 tint = if (!isNightMode) {
@@ -589,7 +582,7 @@ private fun ColorModePill(
                 },
             )
             AppIcon(
-                imageVector = Icons.Default.LightMode,
+                imageVector = AppSymbols.LightMode,
                 contentDescription = null,
                 modifier = Modifier.size(16.dp),
                 tint = if (isNightMode) {
@@ -621,7 +614,7 @@ private fun ColorModePill(
         ) {
             if (currentColor == 0) {
                 AppIcon(
-                    imageVector = Icons.Default.Add,
+                    imageVector = AppSymbols.Add,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
                     tint = LegadoTheme.colorScheme.onSurfaceVariant,
@@ -704,7 +697,7 @@ private fun ClearColorModePill(
                 contentAlignment = Alignment.Center,
             ) {
                 AppIcon(
-                    imageVector = Icons.Default.Refresh,
+                    imageVector = AppSymbols.Refresh,
                     contentDescription = stringResource(R.string.reset_color),
                     modifier = Modifier.size(16.dp),
                     tint = LegadoTheme.colorScheme.onSurfaceVariant,
@@ -846,7 +839,7 @@ private fun BgImageCard(
                     contentAlignment = Alignment.Center,
                 ) {
                     AppIcon(
-                        imageVector = Icons.Default.Refresh,
+                        imageVector = AppSymbols.Refresh,
                         contentDescription = stringResource(R.string.reset),
                         modifier = Modifier.size(14.dp),
                         tint = LegadoTheme.colorScheme.onSurface,
@@ -854,7 +847,7 @@ private fun BgImageCard(
                 }
             } else {
                 AppIcon(
-                    imageVector = Icons.Default.Add,
+                    imageVector = AppSymbols.Add,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
                     tint = LegadoTheme.colorScheme.onSurfaceVariant,

@@ -4,8 +4,6 @@ import android.graphics.drawable.Animatable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.RssFeed
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -28,6 +26,7 @@ import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import io.legado.app.help.coil.CoverExtras
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import org.koin.compose.koinInject
 
 /**
@@ -46,7 +45,7 @@ fun SourceIcon(
     imageLoader: ImageLoader = koinInject(),
     placeholderIcon: @Composable () -> Unit = {
         Icon(
-            Icons.Default.RssFeed,
+            AppSymbols.RssFeed,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.outlineVariant,
             modifier = Modifier.fillMaxSize(0.7f)

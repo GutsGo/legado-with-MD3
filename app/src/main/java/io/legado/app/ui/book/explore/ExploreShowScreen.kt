@@ -20,12 +20,11 @@ import androidx.compose.foundation.lazy.staggeredgrid.itemsIndexed as staggeredI
 import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.GridView
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
 import io.legado.app.ui.widget.components.AppTextField
 import io.legado.app.ui.widget.components.alert.AppAlertDialog
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.text.AppText
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -231,7 +230,7 @@ fun ExploreShowScreen(
             description = stringResource(
                 if (isGridMode) R.string.layout_mode_grid else R.string.layout_mode_list
             ),
-            imageVector = Icons.Default.GridView,
+            imageVector = AppSymbols.GridView,
             onClick = { onIntent(ExploreShowIntent.ToggleLayout) }
         )
         if (isGridMode) {
@@ -241,7 +240,7 @@ fun ExploreShowScreen(
                 value = state.gridCount.toFloat(),
                 valueRange = 1f..10f,
                 steps = 8,
-                imageVector = Icons.Default.GridView,
+                imageVector = AppSymbols.GridView,
                 onValueChange = {
                     onIntent(ExploreShowIntent.SaveGridCount(it.toInt().coerceIn(1, 10)))
                 }
@@ -414,7 +413,7 @@ fun ExploreShowScreen(
                             onClick = {
                                 onIntent(ExploreShowIntent.ShowSheet(ExploreShowSheet.GridCount))
                             },
-                            imageVector = Icons.Default.GridView,
+                            imageVector = AppSymbols.GridView,
                             contentDescription = stringResource(R.string.a11y_switch_layout)
                         )
                         TopBarActionButton(

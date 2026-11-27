@@ -3,11 +3,6 @@ package io.legado.app.feature.manga.translation
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Layers
-import androidx.compose.material.icons.filled.Translate
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -30,6 +25,7 @@ import io.legado.app.ui.widget.components.button.series.MediumOutlinedButton
 import io.legado.app.ui.widget.components.button.series.SmallOutlinedButton
 import io.legado.app.ui.widget.components.button.series.SmallPlainButton
 import io.legado.app.ui.widget.components.button.series.SmallTonalButton
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
 import io.legado.app.ui.widget.components.progressIndicator.AppLinearProgressIndicator
@@ -70,7 +66,7 @@ fun MangaTranslationSheet(
         title = stringResource(R.string.manga_translation_title),
         startSheetAction = if (state.settings.composition in setOf(MangaComposition.SMART, MangaComposition.PATCH)) SheetAction(
             onClick = { onIntent(MangaTranslationIntent.Recompose(chapter = true)) },
-            icon = Icons.Default.Layers,
+            icon = AppSymbols.Layers,
             enabled = state.loaded && !state.busy && state.chapterPages > 0,
             contentDescription = stringResource(R.string.manga_translation_recompose_chapter),
         ) else null,
@@ -82,7 +78,7 @@ fun MangaTranslationSheet(
                     )
                 )
             },
-            icon = Icons.Default.Translate,
+            icon = AppSymbols.Translate,
             enabled = state.loaded && !state.busy && state.chapterPages > 0,
             contentDescription = stringResource(
                 if (state.chapterTranslated) R.string.feature_manga_translation_retry_chapter
@@ -207,7 +203,7 @@ fun MangaTranslationSheet(
                     MediumOutlinedButton(
                         onClick = { clearConfirmation = true },
                         modifier = Modifier.fillMaxWidth(),
-                        icon = Icons.Default.Delete,
+                        icon = AppSymbols.Delete,
                         text = stringResource(R.string.manga_translation_clear)
                     )
                 }
@@ -285,12 +281,12 @@ internal fun MangaOcrModelControls(
         else {
             if (model.phase != MangaOcrModelPhase.READY) SmallTonalButton(
                 enabled = model.phase != MangaOcrModelPhase.CHECKING && state.ocrOperation == null,
-                icon = Icons.Default.Download,
+                icon = AppSymbols.Download,
                 onClick = { onIntent(MangaTranslationIntent.DownloadOcr(engine)) },
                 text = stringResource(R.string.manga_ocr_download))
             if (model.phase != MangaOcrModelPhase.CHECKING) SmallOutlinedButton(
                 enabled = state.ocrOperation == null,
-                icon = Icons.Default.Delete,
+                icon = AppSymbols.Delete,
                 onClick = { onIntent(MangaTranslationIntent.DeleteOcr(engine)) },
                 text = stringResource(R.string.manga_ocr_delete))
         }

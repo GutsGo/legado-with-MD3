@@ -7,9 +7,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -30,6 +27,7 @@ import io.legado.app.ui.widget.components.button.series.SmallPlainButton
 import io.legado.app.ui.widget.components.card.ReorderableSelectionItem
 import io.legado.app.ui.widget.components.card.SelectionItemCard
 import io.legado.app.ui.widget.components.divider.PillDivider
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.text.AppText
 import io.legado.app.utils.move
 import kotlinx.collections.immutable.ImmutableList
@@ -139,12 +137,12 @@ fun SetDetailPage(
                         trailingAction = {
                             SmallPlainButton(
                                 onClick = { onEditModule(module) },
-                                icon = Icons.Default.Edit,
+                                icon = AppSymbols.Edit,
                                 contentDescription = stringResource(R.string.edit)
                             )
                             SmallPlainButton(
                                 onClick = { onRequestDeleteModule(module.id) },
-                                icon = Icons.Default.Delete,
+                                icon = AppSymbols.Delete,
                                 contentDescription = stringResource(R.string.delete)
                             )
                         }
@@ -172,12 +170,12 @@ fun SetDetailPage(
                         trailingAction = {
                             SmallPlainButton(
                                 onClick = { onEditModule(module) },
-                                icon = Icons.Default.Edit,
+                                icon = AppSymbols.Edit,
                                 contentDescription = stringResource(R.string.edit)
                             )
                             SmallPlainButton(
                                 onClick = { onRequestDeleteModule(module.id) },
-                                icon = Icons.Default.Delete,
+                                icon = AppSymbols.Delete,
                                 contentDescription = stringResource(R.string.delete)
                             )
                         }

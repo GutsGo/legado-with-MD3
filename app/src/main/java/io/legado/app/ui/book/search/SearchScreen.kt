@@ -20,14 +20,6 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.FormatListBulleted
-import androidx.compose.material.icons.filled.Book
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.GridView
-import androidx.compose.material.icons.filled.Layers
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -83,6 +75,7 @@ import io.legado.app.ui.widget.components.card.SelectionItemCard
 import io.legado.app.ui.widget.components.conflict.BookshelfConflictSheet
 import io.legado.app.ui.widget.components.icon.AppIcon
 import io.legado.app.ui.widget.components.icon.AppIcons
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.list.TopFloatingStickyItem
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
@@ -404,7 +397,7 @@ fun SearchScreen(
                             onIntent(SearchIntent.LoadMore)
                         }
                     },
-                    icon = if (state.isSearching) Icons.Default.Stop else Icons.Default.PlayArrow,
+                    icon = if (state.isSearching) AppSymbols.Stop else AppSymbols.PlayArrow,
                     tooltipText = if (state.isSearching) stringResource(R.string.stop) else stringResource(R.string.start)
                 )
             }
@@ -706,7 +699,7 @@ fun SearchScreen(
                     stringResource(R.string.search_layout_list)
                 ),
                 entryValues = arrayOf("1", "0"),
-                imageVector = if (isSourceGroupedMode) Icons.Default.GridView else Icons.AutoMirrored.Outlined.FormatListBulleted,
+                imageVector = if (isSourceGroupedMode) AppSymbols.GridView else AppSymbols.FormatListBulleted,
                 onValueChange = { newValue ->
                     if (newValue.toInt() != searchLayoutMode) {
                         onIntent(SearchIntent.SetLayoutMode(newValue.toInt()))
@@ -717,7 +710,7 @@ fun SearchScreen(
             CompactClickableSettingItem(
                 title = stringResource(R.string.content_quality_detection),
                 description = stringResource(R.string.content_quality_detection_summary),
-                imageVector = Icons.Default.Book,
+                imageVector = AppSymbols.Book,
                 onClick = { onIntent(SearchIntent.OpenContentQuality) },
             )
 
@@ -727,7 +720,7 @@ fun SearchScreen(
                     .padding(vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                AppIcon(Icons.Default.Layers, contentDescription = null)
+                AppIcon(AppSymbols.Layers, contentDescription = null)
                 Spacer(modifier = Modifier.width(8.dp))
                 AppText(
                     text = stringResource(R.string.search_type),
@@ -986,7 +979,7 @@ private fun SearchSuggestionPanel(
         if (visibleHints.isNotEmpty()) {
             item {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    AppIcon(Icons.Default.Book, contentDescription = null)
+                    AppIcon(AppSymbols.Book, contentDescription = null)
                     Spacer(modifier = Modifier.width(6.dp))
                     AppText(
                         text = stringResource(R.string.bookshelf),
@@ -1027,7 +1020,7 @@ private fun SearchSuggestionPanel(
                     SmallPlainButton(
                         onClick = onClearHistory,
                         text = stringResource(R.string.clear_all),
-                        icon = Icons.Default.Close
+                        icon = AppSymbols.Close
                     )
                 }
             }
@@ -1058,7 +1051,7 @@ private fun SearchSuggestionPanel(
                     trailingAction = {
                         SmallPlainButton(
                             onClick = { onDeleteHistory(history) },
-                            icon = Icons.Default.Close,
+                            icon = AppSymbols.Close,
                             contentDescription = stringResource(R.string.delete)
                         )
                     }

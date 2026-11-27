@@ -19,9 +19,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Sort
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -49,6 +46,7 @@ import io.legado.app.domain.gateway.OtherSettingsGateway
 import io.legado.app.help.FontFolderRead
 import io.legado.app.help.scanFontFiles
 import io.legado.app.ui.theme.LegadoTheme
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.menu.AppChoiceDropdown
 import io.legado.app.ui.widget.components.menu.AppChoiceOption
 import io.legado.app.utils.FileDoc
@@ -78,7 +76,6 @@ enum class FontSort(@param:StringRes val labelRes: Int) {
         }
     }
 }
-
 
 sealed interface FontFolderState {
     data object Loading : FontFolderState
@@ -179,7 +176,7 @@ fun FontSelectGrid(
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.Sort,
+                            imageVector = AppSymbols.Sort,
                             contentDescription = stringResource(R.string.sort),
                             tint = LegadoTheme.colorScheme.onSurfaceVariant,
                         )
@@ -286,7 +283,7 @@ private fun FontItem(
             )
             if (isSelected) {
                 Icon(
-                    Icons.Default.Check,
+                    AppSymbols.Check,
                     contentDescription = null,
                     tint = LegadoTheme.colorScheme.primary,
                     modifier = Modifier.size(18.dp),

@@ -12,9 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Restore
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -36,6 +33,7 @@ import io.legado.app.ui.widget.components.AppTextField
 import io.legado.app.ui.widget.components.alert.AppAlertDialog
 import io.legado.app.ui.widget.components.button.ConfirmDismissButtonsRow
 import io.legado.app.ui.widget.components.card.GlassCard
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.image.cover.CoilBookCover
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
@@ -335,7 +333,7 @@ internal fun groupCoverFileExtension(mimeType: String?): String {
 @Composable
 fun groupDeleteAction(onRequestDelete: () -> Unit): SheetAction = SheetAction(
     onClick = onRequestDelete,
-    icon = Icons.Default.Delete,
+    icon = AppSymbols.Delete,
     contentDescription = stringResource(R.string.delete),
 )
 
@@ -389,7 +387,7 @@ fun groupResetCoverAction(
                 onCoverPathChange(null)
             }
         },
-        icon = Icons.Default.Restore,
+        icon = AppSymbols.Restore,
         contentDescription = stringResource(R.string.reset),
     )
 }

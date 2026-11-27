@@ -36,17 +36,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.automirrored.filled.List
-import androidx.compose.material.icons.filled.AutoMode
-import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.SwapHoriz
-import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
@@ -77,6 +66,7 @@ import io.legado.app.ui.theme.ThemeColorSpec
 import io.legado.app.ui.theme.ThemeResolver
 import io.legado.app.ui.theme.buildThemeOverrideState
 import io.legado.app.ui.widget.components.icon.AppIcons
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.reader.ReaderMenuAction
 import io.legado.app.ui.widget.components.reader.ReaderMenuAnimatedBottom
 import io.legado.app.ui.widget.components.reader.ReaderMenuAnimatedTop
@@ -252,7 +242,7 @@ private fun MangaMenuTopBar(
             MangaTitleCapsule(state, onIntent, glassEnabled = topBarGlass, backdrop = backdrop)
             if (compact) {
                 MangaMenuIconButton(
-                    Icons.Filled.MoreVert,
+                    AppSymbols.MoreVert,
                     stringResource(R.string.more_actions),
                     glassEnabled = topBarGlass,
                     backdrop = backdrop,
@@ -372,19 +362,19 @@ private fun MangaMenuMergedActions(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         MergedMangaIconButton(
-            Icons.Filled.SwapHoriz,
+            AppSymbols.SwapHoriz,
             tint,
             stringResource(R.string.change_origin),
         ) { onIntent(MangaReaderIntent.ChangeSource) }
         MergedMangaDivider(tint)
         MergedMangaIconButton(
-            Icons.Filled.Refresh,
+            AppSymbols.Refresh,
             tint,
             stringResource(R.string.refresh),
         ) { onIntent(MangaReaderIntent.RefreshChapter) }
         MergedMangaDivider(tint)
         MergedMangaIconButton(
-            Icons.Filled.MoreVert,
+            AppSymbols.MoreVert,
             tint,
             stringResource(R.string.more_actions),
         ) { onIntent(MangaReaderIntent.OpenSourceActions) }
@@ -572,7 +562,7 @@ private fun MangaMenuBottomBar(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
                                 MangaMenuIconButton(
-                                    Icons.AutoMirrored.Filled.ArrowBack,
+                                    AppSymbols.ArrowBack,
                                     stringResource(R.string.previous_chapter),
                                     glassEnabled = glassOnControls,
                                     backdrop = backdrop,
@@ -596,7 +586,7 @@ private fun MangaMenuBottomBar(
                                     glassThumbEnabled = glassOnControls,
                                 )
                                 MangaMenuIconButton(
-                                    Icons.AutoMirrored.Filled.ArrowForward,
+                                    AppSymbols.ArrowForward,
                                     stringResource(R.string.next_chapter),
                                     glassEnabled = glassOnControls,
                                     backdrop = backdrop,
@@ -610,20 +600,20 @@ private fun MangaMenuBottomBar(
                             buildList {
                                 add(
                                 ReaderMenuAction(
-                                    Icons.AutoMirrored.Filled.List,
+                                    AppSymbols.List,
                                     stringResource(R.string.chapter_list)
                                 ) {
                                     onIntent(MangaReaderIntent.OpenCatalog)
                                 })
                                 if (state.cacheAvailable) add(
                                     ReaderMenuAction(
-                                        Icons.Filled.CloudDownload,
+                                        AppSymbols.CloudDownload,
                                         stringResource(R.string.offline_cache),
                                     ) { onIntent(MangaReaderIntent.OpenCacheActions) }
                                 )
                                 add(
                                 ReaderMenuAction(
-                                    icon = Icons.Filled.AutoMode,
+                                    icon = AppSymbols.AutoMode,
                                     description = if (state.autoReadEnabled) {
                                         stringResource(R.string.stop)
                                     } else {
@@ -640,13 +630,13 @@ private fun MangaMenuBottomBar(
                                 )
                                 )
                                 add(ReaderMenuAction(
-                                    Icons.Filled.Translate,
+                                    AppSymbols.Translate,
                                     stringResource(R.string.manga_translation_title),
                                     onClick = onOpenTranslation,
                                 ))
                                 add(
                                 ReaderMenuAction(
-                                    Icons.Filled.Tune,
+                                    AppSymbols.Tune,
                                     stringResource(R.string.manga_reader_page_settings)
                                 ) {
                                     onIntent(

@@ -16,9 +16,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Restore
-import androidx.compose.material.icons.filled.Save
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -38,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import io.legado.app.R
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.AppTextField
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
 import io.legado.app.ui.widget.components.text.AppText
@@ -86,7 +84,7 @@ fun ColorPickerSheet(
                 hexInput = "#00000000"
                 isHexInputError = false
             },
-            icon = Icons.Default.Restore,
+            icon = AppSymbols.Restore,
             contentDescription = stringResource(R.string.reset),
         ),
         endSheetAction = SheetAction(
@@ -94,7 +92,7 @@ fun ColorPickerSheet(
                 onColorSelected(currentColor.toArgb())
                 onDismissRequest()
             },
-            icon = Icons.Default.Save,
+            icon = AppSymbols.Save,
             enabled = parsedHexColor != null && !isHexInputError,
             contentDescription = stringResource(R.string.action_save),
         ),

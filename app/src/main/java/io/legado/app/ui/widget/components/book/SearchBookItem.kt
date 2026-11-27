@@ -20,9 +20,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
@@ -45,6 +42,7 @@ import io.legado.app.ui.theme.adaptiveHorizontalPadding
 import io.legado.app.ui.theme.fadingEdge
 import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.ui.widget.components.card.TextCard
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.image.cover.CoilBookCover
 import io.legado.app.ui.widget.components.image.cover.cachedCoverAspectRatio
 import io.legado.app.ui.widget.components.text.AppText
@@ -155,8 +153,8 @@ fun SearchBookListItem(
             }
 
             val shelfIcon = when (shelfState) {
-                BookShelfState.IN_SHELF -> Icons.Default.Check
-                BookShelfState.SAME_NAME_AUTHOR -> Icons.Default.Shuffle
+                BookShelfState.IN_SHELF -> AppSymbols.Check
+                BookShelfState.SAME_NAME_AUTHOR -> AppSymbols.Shuffle
                 else -> null
             }
 
@@ -342,8 +340,8 @@ fun SearchBookGridItem(
             }
 
             val shelfIcon = when (shelfState) {
-                BookShelfState.IN_SHELF -> Icons.Default.Check
-                BookShelfState.SAME_NAME_AUTHOR -> Icons.Default.Shuffle
+                BookShelfState.IN_SHELF -> AppSymbols.Check
+                BookShelfState.SAME_NAME_AUTHOR -> AppSymbols.Shuffle
                 else -> null
             }
 

@@ -17,9 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,6 +34,7 @@ import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.fadingEdge
 import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.ui.widget.components.card.TextCard
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.image.cover.CoilBookCover
 import io.legado.app.ui.widget.components.text.AppText
 import kotlinx.collections.immutable.ImmutableList
@@ -153,8 +151,8 @@ private fun GridRankingItem(
             )
 
             val shelfIcon = when (item.shelfState) {
-                BookShelfState.IN_SHELF -> Icons.Default.Check
-                BookShelfState.SAME_NAME_AUTHOR -> Icons.Default.Shuffle
+                BookShelfState.IN_SHELF -> AppSymbols.Check
+                BookShelfState.SAME_NAME_AUTHOR -> AppSymbols.Shuffle
                 else -> null
             }
             if (shelfIcon != null) {

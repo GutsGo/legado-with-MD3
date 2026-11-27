@@ -10,15 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.CreateNewFolder
-import androidx.compose.material.icons.filled.FolderOpen
-import androidx.compose.material.icons.filled.ImportExport
-import androidx.compose.material.icons.filled.PhoneAndroid
-import androidx.compose.material.icons.filled.SaveAlt
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
@@ -46,6 +37,7 @@ import io.legado.app.ui.widget.components.AppScaffold
 import io.legado.app.ui.widget.components.AppTextField
 import io.legado.app.ui.widget.components.VoiceAuditionIconButton
 import io.legado.app.ui.widget.components.alert.AppAlertDialog
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.OptionCard
 import io.legado.app.ui.widget.components.modalBottomSheet.OptionSheet
 import io.legado.app.ui.widget.components.settingItem.TinyDropdownSettingItem
@@ -168,19 +160,19 @@ fun VoicePoolScreen(
                 actions = {
                     TopBarActionButton(
                         onClick = { showIoSheet = true },
-                        imageVector = Icons.Default.ImportExport,
+                        imageVector = AppSymbols.ImportExport,
                         contentDescription = stringResource(R.string.cast_pool_io),
                     )
                     if (!alwaysShowSearch) {
                         TopBarActionButton(
                             onClick = { onIntent(MultiRoleRuleIntent.SetSearch(!state.searchActive)) },
-                            imageVector = Icons.Default.Search,
+                            imageVector = AppSymbols.Search,
                             contentDescription = stringResource(R.string.search),
                         )
                     }
                     TopBarActionButton(
                         onClick = { onIntent(MultiRoleRuleIntent.ShowCreateGroup("")) },
-                        imageVector = Icons.Default.CreateNewFolder,
+                        imageVector = AppSymbols.CreateNewFolder,
                         contentDescription = stringResource(R.string.cast_group_create),
                     )
                 },
@@ -190,7 +182,7 @@ fun VoicePoolScreen(
             // 新建池是这一页的主动作，放右下角比顶栏那颗加号好按（配乐库页同理）
             AppFloatingActionButton(
                 onClick = { onIntent(MultiRoleRuleIntent.ShowCreateDialog) },
-                icon = Icons.Default.Add,
+                icon = AppSymbols.Add,
                 tooltipText = stringResource(R.string.cast_create_pool),
             )
         },
@@ -343,22 +335,22 @@ private fun VoicePoolIoSheet(
         title = stringResource(R.string.cast_pool_io),
     ) {
         OptionCard(
-            icon = Icons.Default.CloudDownload,
+            icon = AppSymbols.CloudDownload,
             text = stringResource(R.string.cast_import_tts_server),
             onClick = { send(MultiRoleRuleIntent.AskImportTtsServer) },
         )
         OptionCard(
-            icon = Icons.Default.PhoneAndroid,
+            icon = AppSymbols.PhoneAndroid,
             text = stringResource(R.string.cast_import_multitts),
             onClick = { send(MultiRoleRuleIntent.AskImportMultiTts) },
         )
         OptionCard(
-            icon = Icons.Default.FolderOpen,
+            icon = AppSymbols.FolderOpen,
             text = stringResource(R.string.cast_import_pools),
             onClick = { send(MultiRoleRuleIntent.AskImportPools) },
         )
         OptionCard(
-            icon = Icons.Default.SaveAlt,
+            icon = AppSymbols.SaveAlt,
             text = stringResource(R.string.cast_export_pools),
             onClick = { send(MultiRoleRuleIntent.AskExportPools) },
         )

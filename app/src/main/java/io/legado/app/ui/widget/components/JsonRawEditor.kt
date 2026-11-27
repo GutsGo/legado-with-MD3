@@ -5,9 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AutoFixHigh
-import androidx.compose.material.icons.filled.Compress
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -20,6 +17,7 @@ import com.google.gson.JsonParser
 import io.legado.app.R
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.button.series.SmallPlainButton
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.text.AppText
 import io.legado.app.utils.GSON
 
@@ -48,7 +46,7 @@ fun JsonRawEditor(
                             onValueChange(GSON.toJson(jsonElement))
                         }
                     },
-                    icon = Icons.Default.AutoFixHigh,
+                    icon = AppSymbols.AutoFixHigh,
                     contentDescription = stringResource(R.string.format_json)
                 )
                 SmallPlainButton(
@@ -59,7 +57,7 @@ fun JsonRawEditor(
                             onValueChange(compactGson.toJson(jsonElement))
                         }
                     },
-                    icon = Icons.Default.Compress,
+                    icon = AppSymbols.Compress,
                     contentDescription = stringResource(R.string.minify_json)
                 )
             }

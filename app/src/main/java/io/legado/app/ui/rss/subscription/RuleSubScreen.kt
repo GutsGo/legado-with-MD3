@@ -12,10 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Sort
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -51,6 +47,7 @@ import io.legado.app.ui.widget.components.alert.AppAlertDialog
 import io.legado.app.ui.widget.components.button.series.SmallPlainButton
 import io.legado.app.ui.widget.components.card.SelectionItemCard
 import io.legado.app.ui.widget.components.checkBox.CheckboxItem
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.menu.AppAction
 import io.legado.app.ui.widget.components.menu.AppActionGroup
 import io.legado.app.ui.widget.components.menuItem.RoundDropdownMenuItem
@@ -137,7 +134,7 @@ fun RuleSubScreen(
                     AppAction(
                         "reset_order",
                         stringResource(R.string.sort),
-                        icon = Icons.AutoMirrored.Filled.Sort,
+                        icon = AppSymbols.Sort,
                     ),
                 ),
             ),
@@ -156,7 +153,7 @@ fun RuleSubScreen(
                     onIntent(RuleSubIntent.Add)
                 },
                 tooltipText = stringResource(R.string.add),
-                icon = Icons.Default.Add
+                icon = AppSymbols.Add
             )
         }
     ) { paddingValues ->
@@ -199,7 +196,7 @@ fun RuleSubScreen(
                         trailingAction = {
                             SmallPlainButton(
                                 onClick = { onIntent(RuleSubIntent.Edit(ruleSub)) },
-                                icon = Icons.Default.Edit,
+                                icon = AppSymbols.Edit,
                                 contentDescription = stringResource(R.string.edit)
                             )
                         },

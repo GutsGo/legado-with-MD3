@@ -9,6 +9,8 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.AdaptiveSwitch
@@ -22,6 +24,7 @@ fun SwitchSettingItem(
     description: String? = null,
     checked: Boolean,
     imageVector: ImageVector? = null,
+    iconSize: Dp = 24.dp,
     color: Color? = null,
     enabled: Boolean = true,
     modifier: Modifier = Modifier,
@@ -47,6 +50,7 @@ fun SwitchSettingItem(
                 title = title,
                 description = description,
                 imageVector = imageVector,
+                iconSize = iconSize,
                 color = color,
                 enabled = enabled,
                 semanticRole = Role.Switch,

@@ -22,8 +22,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.ui.res.stringResource
@@ -92,6 +90,7 @@ import io.legado.app.ui.theme.ThemeResolver
 import io.legado.app.ui.theme.miuixCapsuleGlass
 import io.legado.app.ui.widget.components.coui.LocalCouiFloatingNavigation
 import io.legado.app.ui.widget.components.coui.couiFloatingCapsule
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import ui.feice.mochi.effect.glass.LocalMochiBackdrop
 import ui.feice.mochi.effect.glass.MochiGlassSurface
 import ui.feice.mochi.theme.MochiTheme
@@ -540,7 +539,7 @@ fun FloatingBottomBar(
                     .graphicsLayer { alpha = menuAlpha },
             ) {
                 Icon(
-                    Icons.Default.Menu, stringResource(R.string.home_capsule_restore_navigation),
+                    AppSymbols.Menu, stringResource(R.string.home_capsule_restore_navigation),
                     tint = LegadoTheme.colorScheme.onSurface
                 )
             }

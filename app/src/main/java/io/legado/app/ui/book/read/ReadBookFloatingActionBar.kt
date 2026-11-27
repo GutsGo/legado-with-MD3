@@ -9,17 +9,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.DarkMode
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.LightMode
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import kotlinx.coroutines.flow.StateFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -85,13 +79,13 @@ private fun ReadAloudDetachedCapsule(onIntent: (ReadBookIntent) -> Unit) {
     ) {
         MediumTonalButton(
             onClick = { onIntent(ReadBookIntent.BackToSpeakingPosition) },
-            icon = Icons.AutoMirrored.Filled.VolumeUp,
+            icon = AppSymbols.VolumeUp,
             text = stringResource(R.string.back_to_speaking_position),
             contentDescription = stringResource(R.string.back_to_speaking_position),
         )
         MediumTonalButton(
             onClick = { onIntent(ReadBookIntent.ReadAloudFromHere) },
-            icon = Icons.Default.PlayArrow,
+            icon = AppSymbols.PlayArrow,
             text = stringResource(R.string.read_aloud_from_here),
             contentDescription = stringResource(R.string.read_aloud_from_here),
         )
@@ -105,13 +99,13 @@ private fun ReadingAnchorCapsule(onIntent: (ReadBookIntent) -> Unit) {
     ) {
         MediumTonalButton(
             onClick = { onIntent(ReadBookIntent.RestoreLastBookProgress) },
-            icon = Icons.Default.History,
+            icon = AppSymbols.History,
             text = stringResource(R.string.return_reading_position),
             contentDescription = stringResource(R.string.return_reading_position),
         )
         MediumTonalButton(
             onClick = { onIntent(ReadBookIntent.KeepCurrentBookProgress) },
-            icon = Icons.Default.Close,
+            icon = AppSymbols.Close,
             text = stringResource(R.string.dismiss_reading_anchor),
             contentDescription = stringResource(R.string.dismiss_reading_anchor),
         )
@@ -139,13 +133,13 @@ private fun ThemeReminderCapsule(
                 onIntent(ReadBookIntent.DismissReminder)
                 reminder.actionIntent?.let { onIntent(it) }
             },
-            icon = if (isDark) Icons.Default.DarkMode else Icons.Default.LightMode,
+            icon = if (isDark) AppSymbols.DarkMode else AppSymbols.LightMode,
             text = actionText,
             contentDescription = actionText,
         )
         MediumTonalButton(
             onClick = { onIntent(ReadBookIntent.DismissReminder) },
-            icon = Icons.Default.Close,
+            icon = AppSymbols.Close,
             text = stringResource(R.string.dismiss_reading_anchor),
             contentDescription = stringResource(R.string.dismiss_reading_anchor),
         )

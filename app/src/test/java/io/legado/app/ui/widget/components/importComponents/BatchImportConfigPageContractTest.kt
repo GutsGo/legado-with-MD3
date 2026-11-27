@@ -29,7 +29,7 @@ class BatchImportConfigPageContractTest {
             source.contains("configContent: (@Composable () -> Unit)? = null"),
         )
         assertTrue("缺少配置页状态", source.contains("val showConfigPage ="))
-        assertTrue("缺少「配置 ↔ 列表」切换按钮", source.contains("Icons.Default.Settings"))
+        assertTrue("缺少「配置 ↔ 列表」切换按钮", source.contains("icon = AppSymbols.Settings"))
         assertTrue(
             "配置页应隐藏全选与导入按钮",
             source.contains("endSheetAction = if (!isEditing && !showConfigPage && selectedCount > 0)"),

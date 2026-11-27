@@ -28,9 +28,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.ArrowDropUp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -69,6 +66,7 @@ import io.legado.app.R
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.button.AppIconButton
 import io.legado.app.ui.widget.components.icon.AppIcon
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.text.AppText
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
@@ -447,9 +445,9 @@ private fun CastArrow(expanded: Boolean, onClick: () -> Unit) {
     ) {
         AppIcon(
             imageVector = if (expanded) {
-                Icons.Default.ArrowDropUp
+                AppSymbols.ArrowDropUp
             } else {
-                Icons.Default.ArrowDropDown
+                AppSymbols.ArrowDropDown
             },
             contentDescription = null,
         )

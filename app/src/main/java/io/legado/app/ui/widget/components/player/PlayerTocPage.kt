@@ -11,9 +11,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -31,6 +28,7 @@ import io.legado.app.R
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.card.NormalCard
 import io.legado.app.ui.widget.components.icon.AppIcon
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.text.AppText
 import kotlinx.collections.immutable.ImmutableList
 
@@ -140,9 +138,9 @@ fun PlayerTocPage(
                             if (isCurrent) {
                                 AppIcon(
                                     imageVector = if (isPaused) {
-                                        Icons.Default.PlayArrow
+                                        AppSymbols.PlayArrow
                                     } else {
-                                        Icons.Default.Pause
+                                        AppSymbols.Pause
                                     },
                                     contentDescription = null,
                                     modifier = Modifier

@@ -11,9 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -30,6 +27,7 @@ import io.legado.app.ui.widget.components.AppTextField
 import io.legado.app.ui.widget.components.alert.AppAlertDialog
 import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.ui.widget.components.icon.AppIcon
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.text.AnimatedTextLine
 import io.legado.app.ui.widget.components.text.AppText
 import kotlinx.collections.immutable.ImmutableList
@@ -153,7 +151,7 @@ fun KnowledgeFlowTagEditor(
                     )
                 ) {
                     AppIcon(
-                        imageVector = Icons.Default.Add,
+                        imageVector = AppSymbols.Add,
                         contentDescription = stringResource(R.string.add),
                         modifier = Modifier.size(14.dp),
                         tint = LegadoTheme.colorScheme.onSurfaceVariant,
@@ -229,7 +227,7 @@ fun TagChip(
             if (showCloseIcon) {
                 Spacer(modifier = Modifier.width(2.dp))
                 AppIcon(
-                    imageVector = Icons.Default.Close,
+                    imageVector = AppSymbols.Close,
                     contentDescription = null,
                     modifier = Modifier.size(12.dp),
                     tint = LegadoTheme.colorScheme.onSecondaryContainer,

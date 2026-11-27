@@ -6,9 +6,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Save
-import androidx.compose.material.icons.filled.SettingsBackupRestore
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -17,6 +14,7 @@ import androidx.compose.ui.unit.dp
 import io.legado.app.R
 import io.legado.app.ui.widget.components.AppTextField
 import io.legado.app.ui.widget.components.checkBox.CheckboxItem
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
 
@@ -36,14 +34,14 @@ fun CoverRuleConfigSheet(
             onClick = {
                 onIntent(CoverConfigIntent.RestoreDefaultRule)
             },
-            icon = Icons.Default.SettingsBackupRestore,
+            icon = AppSymbols.SettingsBackupRestore,
             contentDescription = stringResource(R.string.restore_default),
         ),
         endSheetAction = SheetAction(
             onClick = {
                 onIntent(CoverConfigIntent.SaveRule)
             },
-            icon = Icons.Default.Save,
+            icon = AppSymbols.Save,
             contentDescription = stringResource(R.string.save),
         )
     ) {

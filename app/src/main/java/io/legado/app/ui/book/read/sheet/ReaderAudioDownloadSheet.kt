@@ -9,10 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Download
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -41,6 +37,7 @@ import io.legado.app.ui.widget.components.SectionTitle
 import io.legado.app.ui.widget.components.ValueStepper
 import io.legado.app.ui.widget.components.button.series.MediumTonalButton
 import io.legado.app.ui.widget.components.card.NormalCard
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
 import io.legado.app.ui.widget.components.progressIndicator.AppLinearProgressIndicator
@@ -117,7 +114,7 @@ fun ReaderAudioDownloadSheet(
         title = stringResource(R.string.read_aloud_audio_download_entry),
         startSheetAction = SheetAction(
             onClick = onDismissRequest,
-            icon = Icons.Default.Close,
+            icon = AppSymbols.Close,
             contentDescription = stringResource(R.string.close),
         ),
     ) {
@@ -221,7 +218,7 @@ fun ReaderAudioDownloadSheet(
                         },
                         modifier = Modifier.weight(1f),
                         enabled = range != null && !running,
-                        icon = Icons.Default.Download,
+                        icon = AppSymbols.Download,
                         text = stringResource(R.string.read_aloud_audio_download_start),
                     )
                     if (running) {
@@ -230,7 +227,7 @@ fun ReaderAudioDownloadSheet(
                                 ReadAloud.cancelDownloadAudio(context)
                                 context.toastOnUi(cancelHintMsg)
                             },
-                            icon = Icons.Default.Close,
+                            icon = AppSymbols.Close,
                             text = stringResource(R.string.read_aloud_audio_download_cancel),
                         )
                     }
@@ -413,7 +410,7 @@ private fun DownloadedRow(
         trailingContent = {
             MediumTonalButton(
                 onClick = onDelete,
-                icon = Icons.Default.Delete,
+                icon = AppSymbols.Delete,
                 contentDescription = stringResource(R.string.read_aloud_audio_download_delete),
             )
         },

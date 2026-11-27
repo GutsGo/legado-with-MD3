@@ -4,8 +4,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -21,6 +19,7 @@ import io.legado.app.ui.theme.adaptiveContentPadding
 import io.legado.app.ui.widget.components.AppFloatingActionButton
 import io.legado.app.ui.widget.components.AppScaffold
 import io.legado.app.ui.widget.components.alert.AppAlertDialog
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.log.LogDetailSheet
 import io.legado.app.ui.widget.components.settingItem.TinyClickableSettingItem
 import io.legado.app.ui.widget.components.tabRow.AppTabRow
@@ -93,7 +92,7 @@ fun TtsCacheScreen(
             if (state.selectedTab == TtsCacheTab.Files && state.files.isNotEmpty()) {
                 AppFloatingActionButton(
                     onClick = { onIntent(TtsCacheIntent.ShowClearAllDialog) },
-                    icon = Icons.Default.DeleteSweep,
+                    icon = AppSymbols.DeleteSweep,
                     tooltipText = stringResource(R.string.clear_all),
                 )
             }

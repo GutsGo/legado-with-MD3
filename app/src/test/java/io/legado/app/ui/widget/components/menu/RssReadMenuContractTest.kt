@@ -77,7 +77,7 @@ class RssReadMenuContractTest {
     fun selectionNoLongerDrawnWithCheckIcon() {
         assertFalse(
             "仍手画 Check 选中图标",
-            codeOf(SCREEN).contains("Icons.Default.Check"),
+            codeOf(SCREEN).contains("AppSymbols.Check"),
         )
     }
 

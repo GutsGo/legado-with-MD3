@@ -11,10 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ClearAll
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Stop
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -23,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.dp
 import io.legado.app.model.Debug
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.MarkdownSheet
 import io.legado.app.ui.book.source.debug.BookSourceDebugFilter
 import io.legado.app.ui.book.source.debug.BookSourceDebugStatus
@@ -74,7 +71,7 @@ fun RssSourceDebugScreen(
                 actions = {
                     TopBarActionButton(
                         { onIntent(RssSourceDebugIntent.Clear) },
-                        Icons.Default.ClearAll,
+                        AppSymbols.ClearAll,
                         "清空日志"
                     )
                 },
@@ -84,7 +81,7 @@ fun RssSourceDebugScreen(
         floatingActionButton = {
             AppFloatingActionButton(
                 onClick = { onIntent(if (state.status == BookSourceDebugStatus.Running) RssSourceDebugIntent.Stop else RssSourceDebugIntent.Start) },
-                icon = if (state.status == BookSourceDebugStatus.Running) Icons.Default.Stop else Icons.Default.PlayArrow,
+                icon = if (state.status == BookSourceDebugStatus.Running) AppSymbols.Stop else AppSymbols.PlayArrow,
                 tooltipText = if (state.status == BookSourceDebugStatus.Running) "停止" else "开始调试",
             )
         },

@@ -27,13 +27,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.BrightnessMedium
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.DarkMode
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -80,6 +73,7 @@ import io.legado.app.ui.widget.components.card.InfoCard
 import io.legado.app.ui.widget.components.dialog.ColorPickerSheet
 import io.legado.app.ui.widget.components.dialog.TimePickerDialog
 import io.legado.app.ui.widget.components.icon.AppIcon
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
 import io.legado.app.ui.widget.components.settingItem.ClickableSettingItem
 import io.legado.app.ui.widget.components.settingItem.DropdownListSettingItem
@@ -175,7 +169,6 @@ fun ThemeConfigScreen(
                         onAction = { onIntent(ThemeConfigIntent.DismissRefactorTip) }
                     )
                 }
-
 
                 SplicedColumnGroup(title = stringResource(R.string.theme)) {
                     // 非 M3 主题风格（Miuix/Mochi/Coui）统一使用下拉组件，与 Miuix 开启时一致。
@@ -955,7 +948,6 @@ fun ThemeConfigScreen(
         )
     }
 
-
     val backgroundImageSheet = state.activeSheet as? ThemeConfigSheet.BackgroundImage
     val backgroundImageTarget = backgroundImageSheet?.target
     fun requestImage(dark: Boolean) {
@@ -1066,7 +1058,6 @@ fun ThemeConfigScreen(
         onClearIcon = { onIntent(ThemeConfigIntent.SelectNavigationIcon(it, "")) },
     )
 
-
     LauncherIconPickerSheet(
         show = state.activeSheet == ThemeConfigSheet.LauncherIcon,
         selectedValue = appShell.launcherIcon,
@@ -1114,14 +1105,14 @@ fun ThemeConfigScreen(
         onSelectFont = { onIntent(ThemeConfigIntent.SelectAppFont(it)) },
         onOpenFolderPicker = { onIntent(ThemeConfigIntent.RequestFontFolder) },
         startSheetAction = SheetAction(
-            icon = Icons.Default.Delete,
+            icon = AppSymbols.Delete,
             contentDescription = stringResource(R.string.clear),
             onClick = {
                 onIntent(ThemeConfigIntent.ClearAppFont)
                 onIntent(ThemeConfigIntent.DismissSheet)
             },
         ),
-        folderIcon = Icons.Default.Add,
+        folderIcon = AppSymbols.Add,
         folderContentDescription = stringResource(R.string.select_folder),
         emptyText = stringResource(R.string.theme_config_no_font_files),
     )
@@ -1190,9 +1181,9 @@ fun ThemeModeSelector(
     onModeSelected: (String) -> Unit
 ) {
     val modes = listOf(
-        Triple("0", stringResource(R.string.flow_sys), Icons.Filled.BrightnessMedium),
-        Triple("1", stringResource(R.string.light_mode), Icons.Filled.LightMode),
-        Triple("2", stringResource(R.string.dark_mode), Icons.Filled.DarkMode)
+        Triple("0", stringResource(R.string.flow_sys), AppSymbols.BrightnessMedium),
+        Triple("1", stringResource(R.string.light_mode), AppSymbols.LightMode),
+        Triple("2", stringResource(R.string.dark_mode), AppSymbols.DarkMode)
     )
 
     val selectedIndex = modes.indexOfFirst { it.first == selectedMode }
@@ -1357,7 +1348,7 @@ fun ThemeColorButton(
                         contentAlignment = Alignment.Center
                     ) {
                         AppIcon(
-                            imageVector = Icons.Default.Check,
+                            imageVector = AppSymbols.Check,
                             contentDescription = null,
                             tint = LegadoTheme.colorScheme.onPrimary,
                             modifier = Modifier.size(24.dp)

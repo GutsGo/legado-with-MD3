@@ -15,13 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.input.rememberTextFieldState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Checklist
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.SelectAll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -44,6 +37,7 @@ import io.legado.app.ui.widget.components.button.series.MediumOutlinedButton
 import io.legado.app.ui.widget.components.button.series.MediumTonalButton
 import io.legado.app.ui.widget.components.button.series.SmallPlainButton
 import io.legado.app.ui.widget.components.checkBox.AppCheckbox
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
 import io.legado.app.ui.widget.components.settingItem.SettingItem
@@ -128,7 +122,7 @@ fun GroupManageBottomSheet(
                 inSelectionMode = false
                 selectedGroups = emptySet()
             },
-            icon = Icons.Default.Close,
+            icon = AppSymbols.Close,
             contentDescription = stringResource(R.string.cancel),
         )
     } else null
@@ -142,7 +136,7 @@ fun GroupManageBottomSheet(
                     groups.toSet()
                 }
             },
-            icon = Icons.Default.SelectAll,
+            icon = AppSymbols.SelectAll,
             contentDescription = if (selectedGroups.size == groups.size && groups.isNotEmpty()) {
                 stringResource(R.string.deselect_all)
             } else {
@@ -151,7 +145,7 @@ fun GroupManageBottomSheet(
         )
         groups.isNotEmpty() -> SheetAction(
             onClick = { inSelectionMode = true },
-            icon = Icons.Default.Checklist,
+            icon = AppSymbols.Checklist,
             contentDescription = stringResource(R.string.selection_mode),
         )
         else -> null
@@ -225,7 +219,7 @@ fun GroupManageBottomSheet(
                     } else {
                         stringResource(R.string.select_all)
                     },
-                    icon = Icons.Default.SelectAll,
+                    icon = AppSymbols.SelectAll,
                     modifier = Modifier.weight(1f)
                 )
                 MediumTonalButton(
@@ -236,7 +230,7 @@ fun GroupManageBottomSheet(
                     } else {
                         stringResource(R.string.delete_selected)
                     },
-                    icon = Icons.Default.Delete,
+                    icon = AppSymbols.Delete,
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -299,13 +293,13 @@ private fun GroupItem(
                 Row {
                     IconButton(onClick = { expanded = !expanded }) {
                         Icon(
-                            Icons.Default.Edit,
+                            AppSymbols.Edit,
                             contentDescription = stringResource(id = R.string.edit)
                         )
                     }
                     IconButton(onClick = { onDeleteGroup(group) }) {
                         Icon(
-                            Icons.Default.Delete,
+                            AppSymbols.Delete,
                             contentDescription = stringResource(id = R.string.delete)
                         )
                     }
@@ -341,7 +335,7 @@ private fun GroupItem(
                             onUpdateGroup(group, state.text.toString())
                             expanded = false
                         },
-                        icon = Icons.Default.Check,
+                        icon = AppSymbols.Check,
                         text = stringResource(id = R.string.ok)
                     )
                 }

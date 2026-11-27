@@ -1,7 +1,6 @@
 package io.legado.app.feature.settings.search
 
 import io.legado.app.ui.widget.components.coui.rememberAppVerticalOverscrollEffect
-
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding

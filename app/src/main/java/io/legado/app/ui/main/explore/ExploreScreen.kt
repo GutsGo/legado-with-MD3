@@ -21,16 +21,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Login
-import androidx.compose.material.icons.automirrored.outlined.Label
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Group
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.VerticalAlignTop
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -70,6 +60,7 @@ import io.legado.app.ui.widget.components.alert.AppAlertDialog
 import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.ui.widget.components.card.TextCard
 import io.legado.app.ui.widget.components.explore.ExploreKindMultiTypeItem
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.lazylist.FastScrollLazyColumn
 import io.legado.app.ui.widget.components.list.ListScaffold
 import io.legado.app.ui.widget.components.list.TopFloatingStickyItem
@@ -317,7 +308,7 @@ fun ExploreScreen(
                             AppAction(
                                 "group:",
                                 stringResource(R.string.all),
-                                icon = Icons.Default.Group,
+                                icon = AppSymbols.Group,
                             )
                         )
                         state.groups.forEach { group ->
@@ -325,7 +316,7 @@ fun ExploreScreen(
                                 AppAction(
                                     "group:$group",
                                     group,
-                                    icon = Icons.AutoMirrored.Outlined.Label,
+                                    icon = AppSymbols.Label,
                                 )
                             )
                         }
@@ -343,7 +334,6 @@ fun ExploreScreen(
         }
     }
 
-
     AppAlertDialog(
         data = sourceToDelete,
         onDismissRequest = { sourceToDeleteUrl = null },
@@ -357,7 +347,6 @@ fun ExploreScreen(
         onDismiss = { sourceToDeleteUrl = null },
     )
 }
-
 
 /** 发现页源长按菜单的稳定 ID：声明与分派共用，避免字面量漂移。 */
 private enum class ExploreSourceMenuAction(val id: String, @StringRes val labelRes: Int) {
@@ -377,12 +366,12 @@ private fun exploreSourceMenuGroups(hasLogin: Boolean): ImmutableList<AppActionG
             id = action.id,
             label = stringResource(action.labelRes),
             icon = when (action) {
-                ExploreSourceMenuAction.ToTop -> Icons.Default.VerticalAlignTop
-                ExploreSourceMenuAction.Edit -> Icons.Default.Edit
-                ExploreSourceMenuAction.Search -> Icons.Default.Search
-                ExploreSourceMenuAction.Login -> Icons.AutoMirrored.Filled.Login
-                ExploreSourceMenuAction.Refresh -> Icons.Default.Refresh
-                ExploreSourceMenuAction.Delete -> Icons.Default.Delete
+                ExploreSourceMenuAction.ToTop -> AppSymbols.VerticalAlignTop
+                ExploreSourceMenuAction.Edit -> AppSymbols.Edit
+                ExploreSourceMenuAction.Search -> AppSymbols.Search
+                ExploreSourceMenuAction.Login -> AppSymbols.Login
+                ExploreSourceMenuAction.Refresh -> AppSymbols.Refresh
+                ExploreSourceMenuAction.Delete -> AppSymbols.Delete
             },
             destructive = action == ExploreSourceMenuAction.Delete,
         )
@@ -498,7 +487,7 @@ fun ExploreSourceHeader(
                         )
                     } else {
                         AppIcon(
-                            imageVector = Icons.Default.ChevronRight,
+                            imageVector = AppSymbols.ChevronRight,
                             contentDescription = null,
                             modifier = Modifier
                                 .rotate(rotation)

@@ -5,11 +5,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -32,6 +27,7 @@ import io.legado.app.ui.widget.components.button.series.SmallPlainButton
 import io.legado.app.ui.widget.components.card.NormalCard
 import io.legado.app.ui.widget.components.card.TextCard
 import io.legado.app.ui.widget.components.dialog.ColorPickerSheet
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
 
@@ -64,7 +60,7 @@ fun LabelColorManageSheet(
                 tagColors.addAll(generatedColors)
                 onColorsChange(tagColors.toList())
             },
-            icon = Icons.Default.AutoAwesome,
+            icon = AppSymbols.AutoAwesome,
             contentDescription = stringResource(R.string.ai_generate),
         ),
         endSheetAction = SheetAction(
@@ -74,7 +70,7 @@ fun LabelColorManageSheet(
                 editingTextColor = 0
                 showColorPicker = true
             },
-            icon = Icons.Default.Add,
+            icon = AppSymbols.Add,
             contentDescription = stringResource(R.string.add),
         )
     ) {
@@ -116,7 +112,7 @@ fun LabelColorManageSheet(
                                     editingTextColor = colorPair.textColor
                                     showColorPicker = true
                                 },
-                                icon = Icons.Default.Edit,
+                                icon = AppSymbols.Edit,
                                 contentDescription = stringResource(R.string.edit)
                             )
                             SmallPlainButton(
@@ -124,7 +120,7 @@ fun LabelColorManageSheet(
                                     tagColors.removeAt(index)
                                     onColorsChange(tagColors.toList())
                                 },
-                                icon = Icons.Default.Delete,
+                                icon = AppSymbols.Delete,
                                 contentDescription = stringResource(R.string.delete)
                             )
                         }

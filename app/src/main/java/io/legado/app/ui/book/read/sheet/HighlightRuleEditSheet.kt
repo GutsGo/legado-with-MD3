@@ -29,8 +29,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Done
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.LaunchedEffect
@@ -103,6 +101,7 @@ import io.legado.app.ui.widget.components.FontSelectSheet
 import io.legado.app.ui.widget.components.SectionTitle
 import io.legado.app.ui.widget.components.card.NormalCard
 import io.legado.app.ui.widget.components.dialog.ColorPickerSheet
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
 import io.legado.app.ui.widget.components.settingItem.TinyClickableSettingItem
@@ -357,7 +356,7 @@ fun HighlightRuleEditSheet(
                     onSave(previewRule)
                 }
             },
-            icon = Icons.Default.Done,
+            icon = AppSymbols.Done,
             contentDescription = stringResource(R.string.save),
         ),
     ) {
@@ -1333,7 +1332,7 @@ internal fun NinePatchEditorDialog(
         title = stringResource(R.string.nine_patch_editor),
         endSheetAction = SheetAction(
             onClick = { onSave(left, right, top, bottom) },
-            icon = Icons.Default.Done,
+            icon = AppSymbols.Done,
             contentDescription = stringResource(R.string.save),
         ),
     ) {

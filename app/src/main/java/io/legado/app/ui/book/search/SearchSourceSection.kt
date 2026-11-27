@@ -13,8 +13,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,6 +30,7 @@ import io.legado.app.ui.theme.fadingEdge
 import io.legado.app.ui.widget.components.book.SearchBookGridItem
 import io.legado.app.ui.widget.components.button.series.SmallTonalButton
 import io.legado.app.ui.widget.components.card.TextCard
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.text.AppText
 
 @OptIn(ExperimentalSharedTransitionApi::class)
@@ -76,7 +75,7 @@ fun SearchSourceSection(
             if (onViewAll != null) {
                 SmallTonalButton(
                     onClick = onViewAll,
-                    icon = Icons.AutoMirrored.Filled.ArrowForward,
+                    icon = AppSymbols.ArrowForward,
                     contentDescription = stringResource(R.string.show_all),
                 )
             }

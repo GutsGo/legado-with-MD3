@@ -22,9 +22,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Save
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -63,6 +60,7 @@ import io.legado.app.ui.widget.components.button.series.MediumPlainButton
 import io.legado.app.ui.widget.components.checkBox.CheckboxItem
 import io.legado.app.ui.widget.components.icon.AppIcon
 import io.legado.app.ui.widget.components.icon.AppIcons
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.menu.AppAction
 import io.legado.app.ui.widget.components.menu.AppActionGroup
 import io.legado.app.ui.widget.components.menu.AppActionMenu
@@ -159,7 +157,7 @@ fun ReplaceEditScreen(
                     ) {
                         TopBarActionButton(
                             onClick = onSave,
-                            imageVector = Icons.Default.Save,
+                            imageVector = AppSymbols.Save,
                             contentDescription = stringResource(R.string.action_save)
                         )
                     }
@@ -205,7 +203,7 @@ fun ReplaceEditScreen(
                     ),
                 onClick = onSave,
                 tooltipText = stringResource(R.string.action_save),
-                icon = Icons.Default.Save
+                icon = AppSymbols.Save
             )
         }, contentWindowInsets = WindowInsets(0, 0, 0, 0)
     ) { innerPadding ->
@@ -371,7 +369,6 @@ fun ReplaceEditScreen(
     }
 }
 
-
 @Composable
 fun GroupSelector(
     currentGroup: String,
@@ -417,7 +414,7 @@ fun GroupSelector(
         }
         MediumPlainButton(
             onClick = onManageClick,
-            icon = Icons.Default.Settings,
+            icon = AppSymbols.Settings,
             contentDescription = stringResource(R.string.group_management)
         )
     }

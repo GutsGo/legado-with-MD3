@@ -10,9 +10,6 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.runtime.Composable
@@ -33,6 +30,7 @@ import io.legado.app.ui.widget.components.AppScaffold
 import io.legado.app.ui.widget.components.alert.AppAlertDialog
 import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.ui.widget.components.card.resolveBaseCardShape
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.menu.AppChoiceDropdown
 import io.legado.app.ui.widget.components.menu.AppChoiceOption
 import io.legado.app.ui.widget.components.progressIndicator.AppCircularProgressIndicator
@@ -91,13 +89,13 @@ fun BookKnowledgeDetailScreen(
                     if (state.entryId != null) {
                         TopBarActionButton(
                             onClick = { showDeleteDialog = true },
-                            imageVector = Icons.Default.Delete,
+                            imageVector = AppSymbols.Delete,
                             contentDescription = stringResource(R.string.delete),
                         )
                     }
                     TopBarActionButton(
                         onClick = { onIntent(KnowledgeDetailIntent.Save) },
-                        imageVector = Icons.Default.Save,
+                        imageVector = AppSymbols.Save,
                         contentDescription = stringResource(R.string.save),
                     )
                 },

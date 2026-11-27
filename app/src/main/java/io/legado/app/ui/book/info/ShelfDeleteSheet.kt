@@ -12,11 +12,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.ExpandLess
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.Icon
@@ -37,6 +32,7 @@ import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.button.ConfirmDismissButtonsRow
 import io.legado.app.ui.widget.components.button.series.MediumTonalButton
 import io.legado.app.ui.widget.components.conflict.ConflictBookCard
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.text.AppText
 
@@ -92,7 +88,7 @@ fun ShelfDeleteSheet(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Info,
+                            imageVector = AppSymbols.Info,
                             contentDescription = null,
                             tint = LegadoTheme.colorScheme.primary,
                             modifier = Modifier
@@ -117,13 +113,13 @@ fun ShelfDeleteSheet(
                         if (copies.size == 1) {
                             MediumTonalButton(
                                 onClick = { onOpenCopy(copies.first()) },
-                                icon = Icons.AutoMirrored.Filled.ArrowForward,
+                                icon = AppSymbols.ArrowForward,
                                 text = stringResource(R.string.shelf_delete_view_copy),
                             )
                         } else {
                             MediumTonalButton(
                                 onClick = { showCopiesList = !showCopiesList },
-                                icon = if (showCopiesList) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                                icon = if (showCopiesList) AppSymbols.ExpandLess else AppSymbols.ExpandMore,
                                 text = stringResource(
                                     R.string.shelf_delete_view_copies,
                                     copies.size

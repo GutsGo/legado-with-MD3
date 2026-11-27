@@ -10,10 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.setTextAndSelectAll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Restore
-import androidx.compose.material.icons.filled.Save
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -33,6 +29,7 @@ import io.legado.app.ui.book.read.ReadBookIntent
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.AppTextField
 import io.legado.app.ui.widget.components.checkBox.AppCheckbox
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetMenuAction
@@ -102,13 +99,13 @@ fun ContentEditSheet(
         onDismissRequest = onDismissRequest,
         title = stringResource(R.string.edit_chapter),
         startSheetAction = SheetAction(
-            icon = Icons.Default.MoreVert,
+            icon = AppSymbols.MoreVert,
             contentDescription = stringResource(R.string.more_menu),
             menu = persistentListOf(
                 SheetMenuAction(
                     id = "reset_content",
                     label = stringResource(R.string.content_edit_reset),
-                    icon = Icons.Default.Restore,
+                    icon = AppSymbols.Restore,
                     onClick = { onIntent(ReadBookIntent.ResetContentEdit) },
                 ),
                 SheetMenuAction(
@@ -130,7 +127,7 @@ fun ContentEditSheet(
                 )
                 onDismissRequest()
             },
-            icon = Icons.Default.Save,
+            icon = AppSymbols.Save,
             contentDescription = stringResource(R.string.action_save),
         ),
     ) {

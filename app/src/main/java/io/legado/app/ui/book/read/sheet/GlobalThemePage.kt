@@ -19,17 +19,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.DarkMode
-import androidx.compose.material.icons.filled.GridView
-import androidx.compose.material.icons.filled.LightMode
-import androidx.compose.material.icons.filled.SpaceBar
-import androidx.compose.material.icons.filled.Speed
-import androidx.compose.material.icons.filled.TextFields
-import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.TooltipAnchorPosition
@@ -71,6 +60,7 @@ import io.legado.app.ui.widget.components.card.NormalCard
 import io.legado.app.ui.widget.components.card.TextCard
 import io.legado.app.ui.widget.components.card.resolveBaseCardShape
 import io.legado.app.ui.widget.components.icon.AppIcon
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.menu.AppChoiceDropdown
 import io.legado.app.ui.widget.components.menu.AppChoiceOption
 import kotlinx.collections.immutable.toImmutableList
@@ -137,7 +127,7 @@ fun GlobalThemePage(
                     modifier = Modifier.fillMaxSize(),
                 ) {
                     AppIcon(
-                        imageVector = Icons.Default.TextFields,
+                        imageVector = AppSymbols.TextFields,
                         contentDescription = stringResource(R.string.compose_type),
                         tint = LegadoTheme.colorScheme.onSurfaceVariant,
                     )
@@ -176,14 +166,14 @@ fun GlobalThemePage(
                         onIntent(ReadBookIntent.ShowSheet(ReadBookSheet.EyeProtection))
                     },
                     selected = eyeProtectionEnabled,
-                    icon = Icons.Default.Visibility,
+                    icon = AppSymbols.Visibility,
                     contentColor = LegadoTheme.colorScheme.onSurfaceVariant,
                     containerColor = LegadoTheme.colorScheme.surfaceContainerHigh,
                     contentDescription = stringResource(R.string.eye_protection),
                 )
                 SmallTonalButton(
                     onClick = onToggleDayNight,
-                    icon = if (isNightTheme) Icons.Default.DarkMode else Icons.Default.LightMode,
+                    icon = if (isNightTheme) AppSymbols.DarkMode else AppSymbols.LightMode,
                     contentColor = LegadoTheme.colorScheme.onSurfaceVariant,
                     containerColor = LegadoTheme.colorScheme.surfaceContainerHigh,
                     selectedContainerColor = LegadoTheme.colorScheme.surfaceContainerHigh,
@@ -246,7 +236,7 @@ fun GlobalThemePage(
                             contentAlignment = Alignment.Center
                         ) {
                             AppIcon(
-                                Icons.Default.GridView,
+                                AppSymbols.GridView,
                                 contentDescription = stringResource(R.string.share_layout),
                                 modifier = Modifier.size(20.dp),
                             )
@@ -310,7 +300,7 @@ fun GlobalThemePage(
                                 contentAlignment = Alignment.Center
                             ) {
                                 AppIcon(
-                                    Icons.Default.Add,
+                                    AppSymbols.Add,
                                     contentDescription = null,
                                     modifier = Modifier.size(20.dp),
                                 )
@@ -340,7 +330,7 @@ fun GlobalThemePage(
                         contentAlignment = Alignment.Center
                     ) {
                         AppIcon(
-                            Icons.Default.ChevronRight,
+                            AppSymbols.ChevronRight,
                             contentDescription = stringResource(R.string.text_bg_style),
                             modifier = Modifier.size(20.dp),
                         )
@@ -438,7 +428,7 @@ fun GlobalThemePage(
                 ) {
                     Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
                         AppIcon(
-                            imageVector = Icons.Default.Speed,
+                            imageVector = AppSymbols.Speed,
                             contentDescription = stringResource(R.string.page_anim_speed),
                             tint = LegadoTheme.colorScheme.onSurfaceVariant,
                         )
@@ -455,7 +445,7 @@ fun GlobalThemePage(
             ) {
                 Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
                     AppIcon(
-                        imageVector = Icons.Default.SpaceBar,
+                        imageVector = AppSymbols.SpaceBar,
                         contentDescription = stringResource(R.string.padding),
                         tint = LegadoTheme.colorScheme.onSurfaceVariant,
                     )
@@ -552,7 +542,7 @@ fun StyleCard(
                     contentAlignment = Alignment.Center,
                 ) {
                     AppIcon(
-                        imageVector = Icons.Default.Check,
+                        imageVector = AppSymbols.Check,
                         contentDescription = null,
                         modifier = Modifier.size(10.dp),
                         tint = LegadoTheme.colorScheme.onSecondaryContainer,

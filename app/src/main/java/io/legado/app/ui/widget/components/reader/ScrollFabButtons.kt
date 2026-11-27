@@ -5,10 +5,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.VerticalAlignBottom
-import androidx.compose.material.icons.filled.VerticalAlignTop
-import androidx.compose.material.icons.outlined.MyLocation
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -25,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import io.legado.app.R
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.button.series.SmallTonalButton
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import kotlinx.coroutines.delay
 
 /** 悬浮按钮：停手后再等这么久才收（沉浸式，不是停手即消失 —— 否则想点的时候按钮正好没了）。 */
@@ -119,7 +116,7 @@ fun ScrollFabButtons(
             if (onLocate != null) {
                 SmallTonalButton(
                     onClick = onLocate,
-                    icon = Icons.Outlined.MyLocation,
+                    icon = AppSymbols.MyLocation,
                     containerColor = LegadoTheme.colorScheme.secondaryContainer,
                     contentDescription = locateContentDescription,
                 )
@@ -128,9 +125,9 @@ fun ScrollFabButtons(
             SmallTonalButton(
                 onClick = { if (jumpToBottom) onScrollBottom() else onScrollTop() },
                 icon = if (jumpToBottom) {
-                    Icons.Default.VerticalAlignBottom
+                    AppSymbols.VerticalAlignBottom
                 } else {
-                    Icons.Default.VerticalAlignTop
+                    AppSymbols.VerticalAlignTop
                 },
                 containerColor = LegadoTheme.colorScheme.secondaryContainer,
                 contentDescription = stringResource(

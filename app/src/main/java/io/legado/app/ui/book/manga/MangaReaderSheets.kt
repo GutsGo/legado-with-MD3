@@ -6,9 +6,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.filled.Translate
-import androidx.compose.material.icons.filled.Layers
-import androidx.compose.material.icons.filled.Delete
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,21 +18,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Login
-import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.DownloadForOffline
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Extension
-import androidx.compose.material.icons.filled.Image
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Save
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.ShoppingCart
-import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -53,6 +35,7 @@ import io.legado.app.ui.book.read.sheet.ReaderBookHeaderState
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.card.NormalCard
 import io.legado.app.ui.widget.components.card.resolveBaseCardShape
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.menu.AppAction
 import io.legado.app.ui.widget.components.menu.AppActionGroup
 import io.legado.app.ui.widget.components.menu.AppActionMenu
@@ -106,7 +89,7 @@ internal fun MangaReaderSourceActionsSheet(
             if (state.sourceCustomButtonAvailable) add(
                 MangaMoreAction(
                     stringResource(R.string.custom_button),
-                    Icons.Default.Extension,
+                    AppSymbols.Extension,
                     MangaReaderIntent.SourceCustomButton(false),
                     MangaReaderIntent.SourceCustomButton(true),
                 )
@@ -115,32 +98,32 @@ internal fun MangaReaderSourceActionsSheet(
                 listOf(
                     MangaMoreAction(
                         stringResource(R.string.change_origin),
-                        Icons.Default.SwapHoriz,
+                        AppSymbols.SwapHoriz,
                         MangaReaderIntent.ChangeSource
                     ),
                     MangaMoreAction(
                         stringResource(R.string.refresh),
-                        Icons.Default.Refresh,
+                        AppSymbols.Refresh,
                         MangaReaderIntent.RefreshChapter
                     ),
                     MangaMoreAction(
                         stringResource(R.string.login),
-                        Icons.AutoMirrored.Filled.Login,
+                        AppSymbols.Login,
                         MangaReaderIntent.OpenSourceLogin
                     ),
                     MangaMoreAction(
                         stringResource(R.string.manga_reader_buy_chapter),
-                        Icons.Default.ShoppingCart,
+                        AppSymbols.ShoppingCart,
                         MangaReaderIntent.RequestPayCurrentChapter
                     ),
                     MangaMoreAction(
                         stringResource(R.string.edit_source),
-                        Icons.Default.Edit,
+                        AppSymbols.Edit,
                         MangaReaderIntent.OpenSourceEdit
                     ),
                     MangaMoreAction(
                         stringResource(R.string.disable_source),
-                        Icons.Default.MoreVert,
+                        AppSymbols.MoreVert,
                         MangaReaderIntent.DisableCurrentSource
                     ),
                 )
@@ -235,45 +218,45 @@ internal fun MangaReaderPageActionsSheet(
         val actions = buildList {
             add(
                 MangaMoreAction(
-                    stringResource(R.string.save_image), Icons.Default.Save,
+                    stringResource(R.string.save_image), AppSymbols.Save,
                     MangaReaderIntent.ExecutePageAction(MangaPageAction.SAVE)
                 )
             )
             add(
                 MangaMoreAction(
-                    stringResource(R.string.share), Icons.Default.Share,
+                    stringResource(R.string.share), AppSymbols.Share,
                     MangaReaderIntent.ExecutePageAction(MangaPageAction.SHARE)
                 )
             )
             add(
                 MangaMoreAction(
-                    stringResource(R.string.copy_text), Icons.Default.ContentCopy,
+                    stringResource(R.string.copy_text), AppSymbols.ContentCopy,
                     MangaReaderIntent.ExecutePageAction(MangaPageAction.COPY)
                 )
             )
             add(
                 MangaMoreAction(
-                    stringResource(R.string.manga_reader_set_cover), Icons.Default.Image,
+                    stringResource(R.string.manga_reader_set_cover), AppSymbols.Image,
                     MangaReaderIntent.ExecutePageAction(MangaPageAction.SET_COVER)
                 )
             )
             if (hasSpread) {
                 add(
                     MangaMoreAction(
-                        stringResource(R.string.manga_reader_save_spread), Icons.Default.Save,
+                        stringResource(R.string.manga_reader_save_spread), AppSymbols.Save,
                         MangaReaderIntent.ExecutePageAction(MangaPageAction.SAVE_SPREAD)
                     )
                 )
                 add(
                     MangaMoreAction(
-                        stringResource(R.string.manga_reader_share_spread), Icons.Default.Share,
+                        stringResource(R.string.manga_reader_share_spread), AppSymbols.Share,
                         MangaReaderIntent.ExecutePageAction(MangaPageAction.SHARE_SPREAD)
                     )
                 )
                 add(
                     MangaMoreAction(
                         stringResource(R.string.manga_reader_copy_spread),
-                        Icons.Default.ContentCopy,
+                        AppSymbols.ContentCopy,
                         MangaReaderIntent.ExecutePageAction(MangaPageAction.COPY_SPREAD)
                     )
                 )
@@ -299,28 +282,28 @@ internal fun MangaReaderPageActionsSheet(
                 if (rowIndex == 0) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         ReaderMenuActionSquare(
-                            icon = Icons.Default.Translate,
+                            icon = AppSymbols.Translate,
                             text = stringResource(if (hasTranslation) R.string.feature_manga_retranslate_short else R.string.feature_manga_translate_short),
                             modifier = Modifier.weight(1f),
                             enabled = onTranslate != null,
                             onClick = { onTranslate?.invoke(hasTranslation) },
                         )
                         ReaderMenuActionSquare(
-                            icon = Icons.Default.Layers,
+                            icon = AppSymbols.Layers,
                             text = stringResource(R.string.feature_manga_recompose_short),
                             modifier = Modifier.weight(1f),
                             enabled = onRecompose != null,
                             onClick = { onRecompose?.invoke() },
                         )
                         ReaderMenuActionSquare(
-                            icon = Icons.Default.Save,
+                            icon = AppSymbols.Save,
                             text = stringResource(R.string.feature_manga_save_translation),
                             modifier = Modifier.weight(1f),
                             enabled = onSaveTranslation != null,
                             onClick = { onSaveTranslation?.invoke() },
                         )
                         ReaderMenuActionSquare(
-                            icon = Icons.Default.Delete,
+                            icon = AppSymbols.Delete,
                             text = stringResource(R.string.feature_manga_translation_clear_page),
                             modifier = Modifier.weight(1f),
                             enabled = onClearTranslation != null,
@@ -347,17 +330,17 @@ internal fun MangaReaderCacheActionsSheet(
         val actions = listOf(
             MangaMoreAction(
                 stringResource(R.string.manga_reader_cache_current),
-                Icons.Default.Download,
+                AppSymbols.Download,
                 MangaReaderIntent.CacheChapters(MangaCacheSelection.CURRENT),
             ),
             MangaMoreAction(
                 stringResource(R.string.manga_reader_cache_following),
-                Icons.Default.CloudDownload,
+                AppSymbols.CloudDownload,
                 MangaReaderIntent.CacheChapters(MangaCacheSelection.FOLLOWING),
             ),
             MangaMoreAction(
                 stringResource(R.string.manga_reader_cache_all),
-                Icons.Default.DownloadForOffline,
+                AppSymbols.DownloadForOffline,
                 MangaReaderIntent.CacheChapters(MangaCacheSelection.ALL),
             ),
         )
