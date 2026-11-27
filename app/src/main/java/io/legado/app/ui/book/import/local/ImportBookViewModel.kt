@@ -8,6 +8,7 @@ import androidx.compose.runtime.Immutable
 import androidx.core.net.toUri
 import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.viewModelScope
+import io.legado.app.R
 import io.legado.app.base.BaseViewModel
 import io.legado.app.constant.AppLog
 import io.legado.app.constant.AppPattern
@@ -102,8 +103,7 @@ sealed interface ImportBookIntent {
 
 sealed interface ImportBookEffect {
     data class RequestFolderPicker(
-        val target: ImportFolderPickTarget,
-        val initialUri: Uri? = null
+        val target: ImportFolderPickTarget
     ) : ImportBookEffect
 
     data class OpenBook(val book: Book) : ImportBookEffect
@@ -149,13 +149,11 @@ class ImportBookViewModel(
         when (intent) {
             ImportBookIntent.Initialize -> initialize()
             ImportBookIntent.SelectFolderClick -> {
+                // 用户主动选文件夹时不带 EXTRA_INITIAL_URI：Android 17 (API 37) 的 DocumentsUI
+                // 在“调用了已持有授权的目录作为初始位置”时会直接确认并立即 finish，
+                // 用户因此无法浏览到其它目录（表现为选择器闪一下就返回）。
                 _effects.tryEmit(
-                    ImportBookEffect.RequestFolderPicker(
-                        target = ImportFolderPickTarget.IMPORT_FOLDER,
-                        initialUri = importBookSettingsGateway.currentSettings.importBookPath
-                            ?.takeIf { it.isUri() }
-                            ?.toUri()
-                    )
+                    ImportBookEffect.RequestFolderPicker(target = ImportFolderPickTarget.IMPORT_FOLDER)
                 )
             }
 
@@ -285,7 +283,12 @@ class ImportBookViewModel(
     }
 
     private fun onFolderPicked(uri: Uri?, target: ImportFolderPickTarget) {
-        uri ?: return
+        if (uri == null) {
+            // 用户取消，或系统选择器未返回任何授权（部分 ROM 会直接 finish）。两者都要有反馈，
+            // 否则界面上只表现为“选择器闪一下就回来、什么都没发生”。
+            _effects.tryEmit(ImportBookEffect.ShowToastRes(R.string.folder_not_selected))
+            return
+        }
         val pickedUri = persistFolderPermission(uri)
         when (target) {
             ImportFolderPickTarget.DEFAULT_BOOK -> {
