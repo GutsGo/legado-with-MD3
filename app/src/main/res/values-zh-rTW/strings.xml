@@ -51,7 +51,7 @@
     <string name="recent_reading">最近閱讀</string>
     <string name="last_read">最後閱讀</string>
     <string name="update_log">更新日誌</string>
-    <string name="bookshelf_empty">書架還空著，先去搜尋書籍或從發現裡新增吧！</string>
+    <string name="bookshelf_empty">書架還空著，先去搜尋書籍或從發現裡新增吧</string>
     <string name="action_search">搜尋</string>
     <string name="action_download">下載</string>
     <string name="layout_list">列表</string>
@@ -453,7 +453,7 @@
     <string name="pt_show_all_find">顯示所有發現</string>
     <string name="ps_show_all_find">關閉則只顯示勾選源的發現</string>
     <string name="update_toc">更新目錄</string>
-    <string name="txt_toc_rule">TXT 目錄規則</string>
+    <string name="txt_toc_rule">目錄規則</string>
     <string name="set_charset">設定編碼</string>
     <string name="swap_sort">倒序-順序</string>
     <string name="sort">排序</string>
@@ -649,6 +649,7 @@
     <string name="indent_3">三字元縮排</string>
     <string name="indent_4">四字元縮排</string>
     <string name="select_folder">選擇資料夾</string>
+    <string name="folder_not_selected">未取得資料夾存取權限，請重新選擇</string>
     <string name="select_file">選擇文件</string>
     <string name="no_find">沒有發現，可以在書源裡新增。</string>
     <string name="restore_default">復原預設</string>
@@ -950,8 +951,8 @@
     <string name="select_theme">切換預設主題</string>
     <string name="sort_by_lastUpdateTime">更新時間排序</string>
     <string name="search_content">全文搜尋</string>
-    <string name="rss_source_empty">這裡目前什麼都沒有！</string>
-    <string name="explore_empty">目前沒有發現源！</string>
+    <string name="rss_source_empty">目前沒有 RSS 源</string>
+    <string name="explore_empty">目前沒有發現源</string>
     <string name="page_key_set_help">將焦點放到輸入框按下物理按鍵會自動輸入鍵值，多個按鍵會自動用英文逗號隔開。</string>
     <string name="theme_name">主題名稱</string>
     <string name="auto_clear_expired">自動清除過期搜尋資料</string>
@@ -2207,9 +2208,16 @@
     <string name="translate">翻譯</string>
     <string name="return_to_original">返回原文</string>
     <string name="translation_progress">翻譯中 %1$d%%</string>
+    <string name="translation_progress_chunk">正在翻譯 %1$d/%2$d…</string>
+    <string name="translation_in_progress_indeterminate">正在翻譯…</string>
+    <string name="translation_not_needed_same_language">本書已經是%1$s，無需翻譯</string>
+    <string name="translation_not_needed_bilingual">本書已是雙語內容，無需翻譯</string>
+    <string name="translation_auto_disabled">本書無需翻譯，已切回原文</string>
     <string name="translation_started">翻譯已開始，請稍候…</string>
     <string name="translation_app_ai_provider">使用應用 AI 介面</string>
     <string name="translation_app_ai_provider_summary">模型、API 金鑰和協定在 AI 設定中配置。</string>
+    <string name="translation_index_translate_summary">B 站 Index-Translate 免費翻譯模型。</string>
+    <string name="translation_index_translate_title">Index-Translate</string>
     <string name="ai_config">AI 設定</string>
     <string name="ai_profile_database">設定檔資料庫</string>
     <string name="ai_model_database">模型</string>
@@ -2427,6 +2435,10 @@
     <string name="highlight_tag_title">標題</string>
     <string name="highlight_tag_pattern">模式</string>
     <string name="highlight_tag_empty_hint">尚未設定高亮標籤規則。新增規則以在書籍詳情頁高亮顯示特定標籤。</string>
+    <string name="book_source_empty">還沒有書源</string>
+    <string name="txt_toc_rule_empty">還沒有目錄規則</string>
+    <string name="dict_rule_empty">還沒有字典規則</string>
+    <string name="highlight_tag_empty">還沒有醒目標籤規則</string>
     <string name="highlight_tag_add_rule">新增規則</string>
     <string name="highlight_tag_edit_rule">編輯規則</string>
     <string name="highlight_tag_title_hint">標題（選填）</string>
@@ -2535,7 +2547,7 @@
     <string name="select_or_search_category">選擇或搜尋分類</string>
     <string name="multi_select_items">多選項目</string>
     <string name="recently_read">最近閱讀：</string>
-    <string name="no_favorites_rss">尚未收藏任何訂閱！</string>
+    <string name="no_favorites_rss">尚未收藏任何訂閱</string>
     <string name="suggestion_label">建議：</string>
     <string name="weekday_mon">週一</string>
     <string name="weekday_tue">週二</string>

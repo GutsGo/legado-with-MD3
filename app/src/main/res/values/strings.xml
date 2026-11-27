@@ -90,7 +90,7 @@
     <string name="recent_reading">Recent reading</string>
     <string name="last_read">Last reading</string>
     <string name="update_log">What\'s new</string>
-    <string name="bookshelf_empty">The bookshelf is still empty. Search for books or add them from discovery!</string>
+    <string name="bookshelf_empty">The bookshelf is still empty. Search for books or add them from discovery</string>
     <string name="action_search">Search</string>
     <string name="action_download">Download</string>
     <string name="layout_list">List</string>
@@ -555,7 +555,7 @@
     <string name="pt_show_all_find">Display all Discovery</string>
     <string name="ps_show_all_find">Display the selected origin\'s Discovery if closed</string>
     <string name="update_toc">Update Chapters</string>
-    <string name="txt_toc_rule">Text Catalog Rules</string>
+    <string name="txt_toc_rule">Catalog Rules</string>
     <string name="select_section_export">Choose some chapters to be exported</string>
     <string name="set_charset">Text encoding</string>
     <string name="swap_sort">Ascending/Descending order</string>
@@ -756,6 +756,7 @@
     <string name="indent_3">Indent with 3 chars</string>
     <string name="indent_4">Indent with 4 chars</string>
     <string name="select_folder">Select a folder</string>
+    <string name="folder_not_selected">Folder access not granted. Please select again.</string>
     <string name="select_file">Select a file</string>
     <string name="no_find">No Discovery, you can add it in BookSource</string>
     <string name="restore_default">Restore default</string>
@@ -1164,8 +1165,8 @@
     <string name="sort_by_lastUpdateTime">Sort by update time</string>
     <string name="sort_by_respondTime">Sort by respond time</string>
     <string name="search_content">Search content</string>
-    <string name="rss_source_empty">Empty now!</string>
-    <string name="explore_empty">Empty now!</string>
+    <string name="rss_source_empty">No RSS sources yet</string>
+    <string name="explore_empty">Nothing here yet</string>
     <string name="page_key_set_help">Focusing on the input box and pressing a physical key will automatically enter the value of the key, and multiple keys will be automatically separated by commas.</string>
     <string name="theme_name">Theme name</string>
     <string name="auto_clear_expired">"Clear Expired Search Histories Automatically "</string>
@@ -2266,9 +2267,16 @@
     <string name="translate">Translate</string>
     <string name="return_to_original">Return to Original</string>
     <string name="translation_progress">Translating %1$d%%</string>
+    <string name="translation_progress_chunk">Translating %1$d of %2$d…</string>
+    <string name="translation_in_progress_indeterminate">Translating…</string>
+    <string name="translation_not_needed_same_language">This book is already in %1$s; translation is not needed.</string>
+    <string name="translation_not_needed_bilingual">This book already contains bilingual text; translation is not needed.</string>
+    <string name="translation_auto_disabled">This book does not need translation. Switched back to the original text.</string>
     <string name="translation_started">Translation started, please wait…</string>
     <string name="translation_app_ai_provider">Use App AI Interface</string>
     <string name="translation_app_ai_provider_summary">Model, API key, and protocol are configured in AI Settings.</string>
+    <string name="translation_index_translate_summary">Built-in free public model of Bilibili Index-Translate.</string>
+    <string name="translation_index_translate_title">Index-Translate</string>
 
     <string name="ai_config">AI Settings</string>
     <string name="ai_profile_database">Profile Database</string>
@@ -2525,6 +2533,7 @@
     <string name="homepage_edit_raw_json">Edit Raw JSON (LayoutConfig)</string>
     <string name="home_recent_reading">Recently Reading</string>
     <string name="home_recent_books">Recent reading history</string>
+    <string name="home_last_7_days">Last 7 days</string>
     <string name="home_dashboard_settings">Home components</string>
     <string name="home_no_recent_reading">No reading history yet</string>
     <string name="home_total_read_books">Books Read</string>
@@ -2534,6 +2543,7 @@
     <string name="home_today_reading_goal">Today\'s Reading Goal</string>
     <string name="home_set_goal">Set goal</string>
     <string name="home_today_goal_value">%1$d / %2$d</string>
+    <string name="home_app_bar_date_pattern" translatable="false">EEE, MMM d</string>
     <string name="home_minutes">minutes</string>
     <string name="home_set_reading_goal">Set Reading Goal</string>
     <string name="home_goal_minutes_label">Goal (minutes)</string>
@@ -2644,6 +2654,10 @@
     <string name="highlight_tag_title">Title</string>
     <string name="highlight_tag_pattern">Pattern</string>
     <string name="highlight_tag_empty_hint">No highlight tag rules configured. Add rules to highlight specific tags on the book info screen.</string>
+    <string name="book_source_empty">No book sources yet</string>
+    <string name="txt_toc_rule_empty">No TOC rules yet</string>
+    <string name="dict_rule_empty">No dictionary rules yet</string>
+    <string name="highlight_tag_empty">No highlight tag rules yet</string>
     <string name="highlight_tag_add_rule">Add Rule</string>
     <string name="highlight_tag_edit_rule">Edit Rule</string>
     <string name="highlight_tag_title_hint">Title (optional)</string>
@@ -2759,7 +2773,7 @@
     <string name="explore_jump_page_hint">Page number</string>
     <string name="multi_select_items">Multi-select Items</string>
     <string name="recently_read">Recently Read: </string>
-    <string name="no_favorites_rss">No favorite subscriptions yet!</string>
+    <string name="no_favorites_rss">No favorite subscriptions yet</string>
     <string name="suggestion_label">Suggestion:</string>
     <string name="weekday_mon">Mon</string>
     <string name="weekday_tue">Tue</string>
@@ -4083,4 +4097,8 @@
     <string name="dimensional_bookshelf_counter" translatable="false">%1$02d / %2$02d</string>
     <string name="dimensional_bookshelf_previous_book">Previous book</string>
     <string name="dimensional_bookshelf_next_book">Next book</string>
+    <string name="dict_pronounce">Pronounce</string>
+    <string name="dict_pronounce_failed">Audio playback failed</string>
+    <string name="dict_section_expand">Expand section</string>
+    <string name="dict_section_collapse">Collapse section</string>
 </resources>

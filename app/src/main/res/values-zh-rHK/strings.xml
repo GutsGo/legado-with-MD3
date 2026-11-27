@@ -49,7 +49,7 @@
     <string name="recent_reading">最近閲讀</string>
     <string name="last_read">最後閲讀</string>
     <string name="update_log">更新日誌</string>
-    <string name="bookshelf_empty">書架還空著，先去搜索書籍或從發現裏添加吧！</string>
+    <string name="bookshelf_empty">書架還空著，先去搜索書籍或從發現裏添加吧</string>
     <string name="action_search">搜尋</string>
     <string name="action_download">下載</string>
     <string name="layout_list">列表</string>
@@ -451,7 +451,7 @@
     <string name="pt_show_all_find">顯示所有發現</string>
     <string name="ps_show_all_find">關閉則只顯示勾選源的發現</string>
     <string name="update_toc">更新目錄</string>
-    <string name="txt_toc_rule">TXT 目錄規則</string>
+    <string name="txt_toc_rule">目錄規則</string>
     <string name="set_charset">設置編碼</string>
     <string name="swap_sort">倒序-順序</string>
     <string name="sort">排序</string>
@@ -640,6 +640,7 @@
     <string name="indent_3">三字符縮進</string>
     <string name="indent_4">四字符縮進</string>
     <string name="select_folder">選擇文件夾</string>
+    <string name="folder_not_selected">未取得文件夾存取權限，請重新選擇</string>
     <string name="select_file">選擇文件</string>
     <string name="no_find">沒有發現，可以在書源裏添加。</string>
     <string name="restore_default">恢復默認</string>
@@ -946,8 +947,8 @@
     <string name="share_selected_source">分享選中源</string>
     <string name="sort_by_lastUpdateTime">更新時間排序</string>
     <string name="search_content">全文搜索</string>
-    <string name="rss_source_empty">Empty now!</string>
-    <string name="explore_empty">目前沒有發現源!</string>
+    <string name="rss_source_empty">目前沒有 RSS 源</string>
+    <string name="explore_empty">目前沒有發現源</string>
     <string name="page_key_set_help">將焦點放到輸入框按下物理按鍵會自動輸入鍵值,多個按鍵會自動用英文逗號隔開.</string>
     <string name="theme_name">主題名</string>
     <string name="auto_clear_expired">自動清除過期搜尋資料</string>
@@ -2000,6 +2001,10 @@
     <string name="highlight_tag_display_mode">顯示模式</string>
     <string name="highlight_tag_edit_rule">編輯規則</string>
     <string name="highlight_tag_empty_hint">未設定高亮標籤規則。添加規則以在書籍詳情頁面高亮特定標籤。</string>
+    <string name="book_source_empty">還沒有書源</string>
+    <string name="txt_toc_rule_empty">還沒有目錄規則</string>
+    <string name="dict_rule_empty">還沒有字典規則</string>
+    <string name="highlight_tag_empty">還沒有醒目標籤規則</string>
     <string name="highlight_tag_mode_horizontal">橫向</string>
     <string name="highlight_tag_mode_vertical">縱向</string>
     <string name="highlight_tag_pattern">正則表達式</string>
@@ -2129,7 +2134,7 @@
     <string name="no_bookmarks_to_export">沒有可匯出的書籤</string>
     <string name="no_crash_logs">無崩潰日誌</string>
     <string name="no_earlier_data">無更早的資料</string>
-    <string name="no_favorites_rss">暫無收藏訂閱！</string>
+    <string name="no_favorites_rss">暫無收藏訂閱</string>
     <string name="no_logs">無日誌</string>
     <string name="no_more_data">沒有更多資料</string>
     <string name="no_other_groups">沒有其他分組</string>
@@ -2528,6 +2533,8 @@
     <string name="translate_chapter">翻譯章節</string>
     <string name="translation_app_ai_provider">使用應用 AI 介面</string>
     <string name="translation_app_ai_provider_summary">模型、API Key 和協議在 AI 設定中配置。</string>
+    <string name="translation_index_translate_summary">B 站 Index-Translate 免費翻譯模型。</string>
+    <string name="translation_index_translate_title">Index-Translate</string>
     <string name="translation_cache">翻譯緩存</string>
     <string name="translation_cache_size">緩存大小：%1$s</string>
     <string name="translation_config">翻譯設定</string>
@@ -2535,6 +2542,11 @@
     <string name="translation_in_progress">翻譯中：%1$d%%</string>
     <string name="translation_options">翻譯選項</string>
     <string name="translation_progress">翻譯中 %1$d%%</string>
+    <string name="translation_progress_chunk">正在翻譯 %1$d/%2$d…</string>
+    <string name="translation_in_progress_indeterminate">正在翻譯…</string>
+    <string name="translation_not_needed_same_language">本書已經是%1$s，無需翻譯</string>
+    <string name="translation_not_needed_bilingual">本書已是雙語內容，無需翻譯</string>
+    <string name="translation_auto_disabled">本書無需翻譯，已切回原文</string>
     <string name="translation_prompt">翻譯提示詞</string>
     <string name="translation_provider">翻譯供應商</string>
     <string name="translation_started">翻譯已開始，請稍候…</string>
