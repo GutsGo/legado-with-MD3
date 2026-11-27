@@ -19,6 +19,7 @@ import io.legado.app.utils.fromJsonObject
 import io.legado.app.utils.getFile
 import io.legado.app.utils.isContentScheme
 import io.legado.app.utils.printOnDebug
+import io.legado.app.utils.toLocalPath
 import splitties.init.appCtx
 import java.io.File
 import java.io.InputStream
@@ -369,7 +370,9 @@ class ReadStyleRepository(
                     target.outputStream().use(input::copyTo)
                 } ?: return@runCatching false
             } else {
-                val source = File(sourcePath)
+                // 规则字体常是 `file://` uri（选择器给的），按裸路径判存会误判成不存在，
+                // 导出包里就会静默少掉这份字体。
+                val source = File(sourcePath.toLocalPath())
                 if (!source.isFile) return@runCatching false
                 source.copyTo(target, overwrite = true)
             }

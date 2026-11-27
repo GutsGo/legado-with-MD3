@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.core.net.toUri
 import io.legado.app.data.entities.HighlightRule
 import io.legado.app.utils.isContentScheme
+import io.legado.app.utils.toLocalPath
 import java.io.File
 
 internal object HighlightRuleAssetTransfer {
@@ -141,5 +142,16 @@ internal fun Context.isReadableHighlightFont(path: String): Boolean {
             contentResolver.openAssetFileDescriptor(path.toUri(), "r")?.use { true } ?: false
         }.getOrDefault(false)
     }
-    return File(path).isFile
+    return isReadableLocalFontReference(path)
 }
+
+/**
+ * 非 `content://` 的字体引用能不能读到。
+ *
+ * 规则里的字体既可能是绝对路径，也可能是 `file://` uri——「导入字体」放进应用私有
+ * `files/font` 目录后，选择器给的就是 `file://` 形式。只按 `File(path)` 判存会把后者
+ * 判定成不可读，`HighlightRuleRepository.load()` 随即把它从库里清掉，表现就是
+ * 「选了自定义字体、保存后马上又没了」。
+ */
+internal fun isReadableLocalFontReference(path: String): Boolean =
+    !path.isContentScheme() && File(path.toLocalPath()).isFile
