@@ -28,6 +28,14 @@ data class ReaderChapterInput(
      * 旧页被当成有效结果继续用，胶囊与徽记就要等退出重进阅读器才更新。
      */
     val castRenderHash: Int = 0,
+    /**
+     * 本章正文实际使用的译文目标语言；null 表示显示的是原文。
+     *
+     * 章节输入窗会保留前后章，切回旧章时直接复用这份已排版内容。若翻译开关或目标
+     * 语言已经变化，旧输入会让正文与按钮高亮长期不一致（按钮显示关着、正文仍是译文），
+     * 导航前用这个签名判断要不要丢弃重载。
+     */
+    val translatedTargetLanguage: String? = null,
 )
 
 /**

@@ -29,12 +29,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.Login
-import androidx.compose.material.icons.filled.Block
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Payment
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -64,6 +58,7 @@ import io.legado.app.constant.ReadMenuBlurMode
 import io.legado.app.data.entities.BookSource
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.icon.AppIcon
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.menu.AppAction
 import io.legado.app.ui.widget.components.menu.AppActionGroup
 import io.legado.app.ui.widget.components.menu.AppActionMenu
@@ -187,7 +182,7 @@ internal fun MenuTitleBar(
             ) {
                 MenuTitleGlassButton(
                     onClick = { onIntent(ReadBookIntent.CloseReadBook()) },
-                    icon = Icons.AutoMirrored.Filled.ArrowBack,
+                    icon = AppSymbols.ArrowBack,
                     contentDescription = stringResource(R.string.back),
                     state = state,
                     colors = colors,
@@ -670,7 +665,7 @@ internal fun ReadMenuSourceDropdown(
                 AppAction(
                     id = ReadMenuSourceLoginAction,
                     label = loginLabel,
-                    icon = Icons.AutoMirrored.Filled.Login,
+                    icon = AppSymbols.Login,
                 )
             )
         }
@@ -679,7 +674,7 @@ internal fun ReadMenuSourceDropdown(
                 AppAction(
                     id = ReadMenuSourcePayAction,
                     label = payLabel,
-                    icon = Icons.Default.Payment,
+                    icon = AppSymbols.Payment,
                 )
             )
         }
@@ -687,14 +682,14 @@ internal fun ReadMenuSourceDropdown(
             AppAction(
                 id = ReadMenuSourceEditAction,
                 label = editLabel,
-                icon = Icons.Default.Edit,
+                icon = AppSymbols.Edit,
             )
         )
         add(
             AppAction(
                 id = ReadMenuSourceDisableAction,
                 label = disableLabel,
-                icon = Icons.Default.Block,
+                icon = AppSymbols.Block,
             )
         )
     }
@@ -940,6 +935,7 @@ private fun RowScope.TitleBarActionButtons(
         state.isReadAloudRunning,
         state.isAutoPage,
         state.translationMode,
+        state.translationEligibility,
         state.useMultiSpeaker,
         state.multiRoleCast,
         eyeProtectionActive,

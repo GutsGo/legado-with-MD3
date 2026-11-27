@@ -232,6 +232,7 @@ object SettingsSearchCatalog {
         SettingsSearchItem("ai.ai_chapter_summary", SettingsSearchPage.Ai, R.string.ai_chapter_summary, groupIndex = 2, groupTitleRes = R.string.ai_tasks),
         SettingsSearchItem("ai.ai_prompt_config", SettingsSearchPage.Ai, R.string.ai_prompt_config, groupIndex = 2, groupTitleRes = R.string.ai_tasks, descriptionRes = R.string.ai_prompt_config_desc),
         SettingsSearchItem("translation.llm_provider", SettingsSearchPage.Translation, R.string.llm_provider, groupIndex = 0, groupTitleRes = R.string.translation_provider),
+        SettingsSearchItem("translation.index_translate", SettingsSearchPage.Translation, R.string.translation_index_translate_title, groupIndex = 0, groupTitleRes = R.string.translation_provider, parentId = "translation.llm_provider", descriptionRes = R.string.translation_index_translate_summary),
         SettingsSearchItem("translation.llm_target_language", SettingsSearchPage.Translation, R.string.llm_target_language, groupIndex = 1, groupTitleRes = R.string.translation_options),
         SettingsSearchItem("translation.llm_max_chars_per_chunk", SettingsSearchPage.Translation, R.string.llm_max_chars_per_chunk, groupIndex = 1, groupTitleRes = R.string.translation_options),
         SettingsSearchItem("translation.translation_app_ai_provider", SettingsSearchPage.Translation, R.string.translation_app_ai_provider, groupIndex = 2, groupTitleRes = R.string.ai_config, descriptionRes = R.string.translation_app_ai_provider_summary),

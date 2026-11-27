@@ -4,6 +4,7 @@ import io.legado.app.data.entities.Book
 import io.legado.app.data.entities.BookChapter
 import io.legado.app.domain.gateway.TranslationCacheGateway
 import io.legado.app.domain.gateway.TranslationSettingsGateway
+import io.legado.app.domain.model.TranslationConstants
 import io.legado.app.domain.usecase.TranslateChapterUseCase
 import io.legado.app.help.book.BookHelp
 import io.legado.app.help.coroutine.Coroutine
@@ -39,22 +40,36 @@ object TranslationManager : KoinComponent {
         return _taskStateFlows[key]?.takeIf { it.value.status.isActive() }
     }
 
+    private fun currentProvider(): String =
+        translationSettingsGateway.currentSettings.provider
+
+    /**
+     * 整章译文按 provider 分文件保存；旧的无 provider 文件只在非 Index 引擎下回退。
+     */
+    private fun readableCacheFile(book: Book, chapter: BookChapter): java.io.File? {
+        val language = currentTargetLanguage()
+        val provider = currentProvider()
+        val primary = translationCacheGateway.getCacheFile(book, chapter, language, provider)
+        if (primary.exists()) return primary
+        if (provider != TranslationConstants.PROVIDER_INDEX_TRANSLATE) {
+            val legacy = translationCacheGateway.getCacheFile(book, chapter, language)
+            if (legacy.exists()) return legacy
+        }
+        return null
+    }
+
     /**
      * Check if translated cache file exists for a chapter.
      */
     fun hasTranslatedCache(book: Book, chapter: BookChapter): Boolean {
-        val cacheFile =
-            translationCacheGateway.getCacheFile(book, chapter, currentTargetLanguage())
-        return cacheFile.exists()
+        return readableCacheFile(book, chapter) != null
     }
 
     /**
      * Get finished cached translation for a chapter.
      */
     fun getCachedTranslation(book: Book, chapter: BookChapter): String? {
-        val cacheFile =
-            translationCacheGateway.getCacheFile(book, chapter, currentTargetLanguage())
-        return if (cacheFile.exists()) cacheFile.readText() else null
+        return readableCacheFile(book, chapter)?.readText()
     }
 
     /**
@@ -192,7 +207,7 @@ object TranslationManager : KoinComponent {
         clearChapterState(book.bookUrl, bookChapter.index)
     }
 
-    private fun currentTargetLanguage(): String {
+    fun currentTargetLanguage(): String {
         return translationSettingsGateway.currentSettings.targetLanguage
     }
 

@@ -844,6 +844,7 @@ val appModule = module {
             downloadCacheSettingsGateway = get(),
             backupSettingsGateway = get(),
             themeSettingsGateway = get(),
+            translationSettingsGateway = get(),
             httpTtsRepository = get(),
             bookSourceRepository = get(),
             bookmarkRepository = get(),

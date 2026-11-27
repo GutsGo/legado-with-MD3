@@ -22,6 +22,8 @@ import io.legado.app.domain.model.settings.ReadAloudContentSplitMode
 import io.legado.app.domain.model.settings.ReadAloudTimerMode
 import io.legado.app.domain.model.settings.ReadStyleItem
 import io.legado.app.domain.usecase.BookmarkTargetVerdict
+import io.legado.app.domain.model.TranslationEligibility
+import io.legado.app.model.translation.TranslationChapterProgress
 import io.legado.app.model.translation.TranslationChapterStatus
 import io.legado.app.ui.book.read.sheet.ReaderBookSheetTab
 import io.legado.app.ui.book.searchContent.SearchResult
@@ -294,7 +296,8 @@ data class ReadBookUiState(
     val chineseConverterActive: Boolean = false,
     // Translation
     val translationMode: Boolean = false,
-    val translationStatus: TranslationChapterStatus = TranslationChapterStatus.Idle,
+    val translationProgress: TranslationChapterProgress = TranslationChapterProgress(),
+    val translationEligibility: TranslationEligibility = TranslationEligibility.Unknown,
     val menuState: ReadBookMenuState = ReadBookMenuState(),
     // Ordered modal layers; opening a child retains its parent.
     val sheetStack: ImmutableList<ReadBookSheet> = persistentListOf(),
@@ -378,6 +381,9 @@ data class ReadBookUiState(
     // AI 域状态见 ReadAiUiState —— 由 ReadAiDelegate 独立持有
     val eyeProtection: EyeProtectionUiState = EyeProtectionUiState(),
 ) {
+    val translationStatus: TranslationChapterStatus
+        get() = translationProgress.status
+
     val activeSheet: ReadBookSheet?
         get() = sheetStack.lastOrNull()
 

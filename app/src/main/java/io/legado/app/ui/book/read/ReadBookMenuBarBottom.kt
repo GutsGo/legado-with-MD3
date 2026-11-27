@@ -19,11 +19,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.BrightnessAuto
-import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -45,6 +40,7 @@ import com.kyant.backdrop.Backdrop
 import io.legado.app.R
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.AppVerticalSlider
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import kotlinx.coroutines.flow.StateFlow
 import kotlin.math.ceil
 import kotlin.math.roundToInt
@@ -169,7 +165,7 @@ internal fun MenuBottomBar(
             ) {
                 BottomBarGlassIconButton(
                     onClick = { onIntent(ReadBookIntent.PrevChapter) },
-                    icon = Icons.AutoMirrored.Filled.ArrowBack,
+                    icon = AppSymbols.ArrowBack,
                     colors = colors,
                     backdrop = backdrop,
                     menuConfig = state.menuConfig,
@@ -198,7 +194,7 @@ internal fun MenuBottomBar(
 
                 BottomBarGlassIconButton(
                     onClick = { onIntent(ReadBookIntent.NextChapter) },
-                    icon = Icons.AutoMirrored.Filled.ArrowForward,
+                    icon = AppSymbols.ArrowForward,
                     colors = colors,
                     backdrop = backdrop,
                     menuConfig = state.menuConfig,
@@ -222,6 +218,7 @@ internal fun MenuBottomBar(
             state.isReadAloudRunning,
             state.isAutoPage,
             state.translationMode,
+            state.translationEligibility,
             state.useReplaceRule,
             state.useMultiSpeaker,
             state.multiRoleCast,
@@ -383,7 +380,7 @@ internal fun BrightnessBar(
         ) {
             ReadMenuGlassIconButton(
                 onClick = ::toggleAuto,
-                icon = Icons.Filled.BrightnessAuto,
+                icon = AppSymbols.BrightnessAuto,
                 colors = colors,
                 backdrop = backdrop,
                 menuConfig = menuConfig,
@@ -408,7 +405,7 @@ internal fun BrightnessBar(
             )
             ReadMenuGlassIconButton(
                 onClick = onTogglePosition,
-                icon = Icons.Filled.SwapHoriz,
+                icon = AppSymbols.SwapHoriz,
                 colors = colors,
                 backdrop = backdrop,
                 menuConfig = menuConfig,
@@ -427,7 +424,7 @@ internal fun BrightnessBar(
         ) {
             ReadMenuGlassIconButton(
                 onClick = ::toggleAuto,
-                icon = Icons.Filled.BrightnessAuto,
+                icon = AppSymbols.BrightnessAuto,
                 colors = colors,
                 backdrop = backdrop,
                 menuConfig = menuConfig,

@@ -20,6 +20,7 @@ import io.legado.app.help.book.ContentProcessor
 import io.legado.app.help.config.ReadBookConfig
 import io.legado.app.model.ReadBook
 import io.legado.app.model.translation.TranslationChapterKey
+import io.legado.app.model.translation.TranslationChapterProgress
 import io.legado.app.model.translation.TranslationChapterStatus
 import io.legado.app.model.translation.TranslationManager
 import io.legado.app.utils.MD5Utils
@@ -81,9 +82,9 @@ class ReadAiDelegate(
         suspend fun listChapters(bookUrl: String): List<BookChapter>
 
         /** 翻译任务状态落在阅读态快照里，由阅读页统一渲染。 */
-        val translationStatus: TranslationChapterStatus
+        val translationProgress: TranslationChapterProgress
 
-        fun updateTranslationStatus(status: TranslationChapterStatus)
+        fun updateTranslationProgress(progress: TranslationChapterProgress)
     }
 
     private val _uiState = MutableStateFlow(ReadAiUiState())
@@ -102,12 +103,15 @@ class ReadAiDelegate(
      *
      * 返回当前状态，供阅读态快照同步取用；同一章节已在观察中时直接复用，不重建订阅。
      */
-    fun observeChapterTranslation(book: Book?, chapterIndex: Int): TranslationChapterStatus {
+    fun observeChapterTranslation(book: Book?, chapterIndex: Int): TranslationChapterProgress {
         val key = book
-            ?.takeIf { it.getTranslationMode() }
+            ?.takeIf {
+                it.getTranslationMode() &&
+                    it.getTranslationChapterIndex() == chapterIndex
+            }
             ?.let { TranslationChapterKey(it.bookUrl, chapterIndex) }
         if (key == observedTranslationKey && translationStatusJob?.isActive == true) {
-            return host.translationStatus
+            return host.translationProgress
         }
 
         translationStatusJob?.cancel()
@@ -116,21 +120,31 @@ class ReadAiDelegate(
         }
         if (taskFlow == null) {
             observedTranslationKey = null
-            return TranslationChapterStatus.Idle
+            return TranslationChapterProgress()
         }
 
         observedTranslationKey = key
         translationStatusJob = scope.launch {
             taskFlow.takeWhile { taskState ->
                 if (observedTranslationKey == taskState.key) {
-                    host.updateTranslationStatus(taskState.status)
+                    host.updateTranslationProgress(
+                        TranslationChapterProgress(
+                            status = taskState.status,
+                            currentChunk = taskState.currentChunk,
+                            totalChunks = taskState.totalChunks,
+                        )
+                    )
                 }
                 taskState.status == TranslationChapterStatus.Translating ||
                         taskState.status == TranslationChapterStatus.Thinking
             }.collect {}
             if (observedTranslationKey == key) observedTranslationKey = null
         }
-        return taskFlow.value.status
+        return TranslationChapterProgress(
+            status = taskFlow.value.status,
+            currentChunk = taskFlow.value.currentChunk,
+            totalChunks = taskFlow.value.totalChunks,
+        )
     }
 
     /**

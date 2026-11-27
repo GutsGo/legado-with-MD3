@@ -84,7 +84,6 @@ import io.legado.app.feature.reader.platform.ReaderPerfTrace
 import io.legado.app.help.IntentHelp
 import io.legado.app.model.ReadBook
 import io.legado.app.model.SourceCallBack
-import io.legado.app.model.translation.TranslationChapterStatus
 import io.legado.app.ui.book.read.page.entities.PageDirection
 import io.legado.app.ui.book.read.sheet.CastSheetVisuals
 import io.legado.app.ui.book.read.sheet.LocalCastSheetVisuals
@@ -867,11 +866,11 @@ fun ReadBookRouteScreen(
                 seekState = viewModel.seekState,
             )
             AnimatedVisibility(
-                visible = state.translationStatus == TranslationChapterStatus.Thinking,
+                visible = state.translationMode && state.translationProgress.isActive,
                 enter = fadeIn(tween(180)) + scaleIn(tween(220), initialScale = 0.88f),
                 exit = fadeOut(tween(140)) + scaleOut(tween(180), targetScale = 0.88f),
             ) {
-                TranslationThinkingCapsule()
+                TranslationProgressCapsule(progress = state.translationProgress)
             }
             if (featureOverlaysInitialized) {
                 // 正文内新做的悬浮窗（分配角色 / 分配表 / AI 分配 / 背景音乐 / 听书下载）用底栏

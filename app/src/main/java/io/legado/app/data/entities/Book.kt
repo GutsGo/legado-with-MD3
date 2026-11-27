@@ -352,12 +352,59 @@ data class Book(
         return this.durChapterIndex
     }
 
-    fun setTranslationMode(enabled: Boolean) {
-        config.translationMode = enabled
+    /**
+     * 翻译开关是章节级的：`translationEnabledChapters` 记录哪些章被用户打开过，
+     * [config.translationMode] 只表示“当前这一章此刻是否在翻译”。
+     *
+     * 关闭只移除目标章；开启则记录章节并把当前态切到该章。
+     */
+    fun setTranslationMode(enabled: Boolean, chapterIndex: Int? = null) {
+        val targetIndex = chapterIndex ?: config.translationChapterIndex
+        if (enabled) {
+            config.translationMode = true
+            config.translationChapterIndex = targetIndex
+            targetIndex?.let {
+                translationEnabledChapters().apply {
+                    if (!contains(it)) add(it)
+                }
+            }
+        } else {
+            targetIndex?.let { translationEnabledChapters().remove(it) }
+            if (chapterIndex == null || config.translationChapterIndex == chapterIndex) {
+                config.translationMode = false
+                config.translationChapterIndex = null
+            }
+        }
     }
 
     fun getTranslationMode(): Boolean {
         return config.translationMode
+    }
+
+    fun getTranslationChapterIndex(): Int? {
+        return config.translationChapterIndex
+    }
+
+    /** 该章是否被用户打开过翻译；与“当前正在显示哪一章”无关。 */
+    fun isTranslationEnabledForChapter(chapterIndex: Int): Boolean {
+        return config.translationEnabledChapters?.contains(chapterIndex) == true
+    }
+
+    /** 把当前翻译态切到 [chapterIndex]：记录里有就恢复，没有就关闭。 */
+    fun restoreTranslationModeForChapter(chapterIndex: Int) {
+        if (isTranslationEnabledForChapter(chapterIndex)) {
+            config.translationMode = true
+            config.translationChapterIndex = chapterIndex
+        } else {
+            config.translationMode = false
+            config.translationChapterIndex = null
+        }
+    }
+
+    /** Gson 反序列化老配置时新字段可能是 null，访问时补成空列表。 */
+    private fun translationEnabledChapters(): MutableList<Int> {
+        return config.translationEnabledChapters
+            ?: mutableListOf<Int>().also { config.translationEnabledChapters = it }
     }
 
     // dailyChapters 的 setter 和 getter
@@ -505,7 +552,9 @@ data class Book(
 
         var fixedType: Boolean = false, // 固定书籍类型,不随书源更新
 
-        var translationMode: Boolean = false, // 是否启用翻译阅读模式
+        var translationMode: Boolean = false, // 当前章此刻是否启用翻译
+        var translationChapterIndex: Int? = null, // 当前翻译态绑定的章节
+        var translationEnabledChapters: MutableList<Int>? = null, // 用户打开过翻译的章节集合
 
         var openCredits: Int = 0,    // 音频片头（秒）
         var closeCredits: Int = 0,   // 音频片尾（秒）

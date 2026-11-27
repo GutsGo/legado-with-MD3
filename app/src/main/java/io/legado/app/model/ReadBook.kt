@@ -17,6 +17,8 @@ import io.legado.app.domain.gateway.OtherSettingsGateway
 import io.legado.app.domain.gateway.ReadSettingsGateway
 import io.legado.app.feature.reader.core.navigation.ReaderChapterPaginationSnapshot
 import io.legado.app.feature.reader.core.source.ReaderChapterSourceParser
+import io.legado.app.domain.model.BilingualContentMerger
+import io.legado.app.domain.model.TranslationEligibilityAnalyzer
 import io.legado.app.feature.reader.core.semantic.ReaderSemanticLocation
 import io.legado.app.feature.reader.legacy.LegacyReaderChapterPaginationResult
 import io.legado.app.feature.reader.legacy.LegacyReaderChapterPaginator
@@ -345,6 +347,7 @@ object ReadBook : CoroutineScope by MainScope(), KoinComponent {
         durChapterIndex = book.durChapterIndex
         durChapterPos = book.durChapterPos
         isLocalBook = book.isLocal
+        normalizeTranslationScope()
         clearTextChapter()
         renderCallBack?.upContent()
         callBack?.upMenuView()
@@ -375,6 +378,9 @@ object ReadBook : CoroutineScope by MainScope(), KoinComponent {
         if (durChapterIndex != book.durChapterIndex) {
             durChapterIndex = book.durChapterIndex
             durChapterPos = book.durChapterPos
+            normalizeTranslationScope()
+            clearTextChapter()
+        } else if (normalizeTranslationScope()) {
             clearTextChapter()
         }
         callBack?.upMenuView()
@@ -765,6 +771,7 @@ object ReadBook : CoroutineScope by MainScope(), KoinComponent {
             (durChapterIndex != progress.durChapterIndex
                     || durChapterPos != progress.durChapterPos)
         ) {
+            prepareTranslationScopeForChapter(progress.durChapterIndex)
             durChapterIndex = progress.durChapterIndex
             durChapterPos = progress.durChapterPos
             publishSnapshot()
@@ -852,12 +859,13 @@ object ReadBook : CoroutineScope by MainScope(), KoinComponent {
         }
     }
 
+    /**
+     * 丢弃章节窗后必须停掉所有翻译观察者：否则旧任务（尤其是切换目标语言前启动的任务）
+     * 仍会推送旧语言译文，把刚清空的窗口重新写成「签名是新的、内容是旧的」。
+     */
     private fun clearTranslationObserverJobs() {
-        translationObserverJobs.entries.filter { it.key !in durChapterIndex - 1..durChapterIndex + 1 }
-            .forEach { (index, job) ->
-                job.cancel()
-                translationObserverJobs.remove(index)
-            }
+        translationObserverJobs.values.forEach { it.cancel() }
+        translationObserverJobs.clear()
     }
 
     fun uploadProgress(toast: Boolean = false, successAction: (() -> Unit)? = null) {
@@ -1151,9 +1159,80 @@ object ReadBook : CoroutineScope by MainScope(), KoinComponent {
         return true
     }
 
+    /**
+     * 切章前恢复目标章自己的翻译开关记录。
+     *
+     * 返回 true 表示本章或目标章涉及翻译，必须清空章节窗重载：目标章的译文可能还没排版，
+     * 旧章的译文输入也不能跟着搬进邻章。两章都没开翻译时返回 false，可继续复用预取的原文。
+     */
+    private fun prepareTranslationScopeForChapter(targetIndex: Int): Boolean {
+        if (targetIndex == durChapterIndex) return false
+        val book = book ?: return false
+        val previousActive = book.getTranslationMode()
+        val previousIndex = book.getTranslationChapterIndex()
+        val targetEnabled = book.isTranslationEnabledForChapter(targetIndex)
+        book.restoreTranslationModeForChapter(targetIndex)
+        if (previousActive != book.getTranslationMode() ||
+            previousIndex != book.getTranslationChapterIndex()
+        ) {
+            book.save()
+        }
+        return previousActive || targetEnabled
+    }
+
+    /**
+     * 打开书/外部进度更新后校正开关：先把旧版单章节绑定迁移进章节集合，
+     * 再按当前章恢复。当前章被记录为开启时，重开书也继续翻译。
+     */
+    private fun normalizeTranslationScope(): Boolean {
+        val book = book ?: return false
+        var changed = false
+        val legacyIndex = book.getTranslationChapterIndex()
+        if (book.getTranslationMode() && legacyIndex != null &&
+            !book.isTranslationEnabledForChapter(legacyIndex)
+        ) {
+            book.setTranslationMode(true, legacyIndex)
+            changed = true
+        }
+        val previousActive = book.getTranslationMode()
+        val previousIndex = book.getTranslationChapterIndex()
+        book.restoreTranslationModeForChapter(durChapterIndex)
+        val stateChanged = previousActive != book.getTranslationMode() ||
+            previousIndex != book.getTranslationChapterIndex()
+        if (changed || stateChanged) {
+            book.save()
+        }
+        return changed || stateChanged
+    }
+
+    /**
+     * 章节输入窗会保留前后章，切回时直接复用已排版的输入。翻译开关或目标语言变化后，
+     * 旧的译文输入不能继续复用，否则会出现「按钮没高亮、正文还是译文，点两次才回到原文」。
+     * 这里只丢弃前后章缓存；当前章由切换翻译模式时显式 [clearTextChapter]。
+     */
+    private fun pruneStaleTranslatedChapterInputs() {
+        val expectedLanguage = if (book?.getTranslationMode() == true) {
+            TranslationManager.currentTargetLanguage()
+        } else {
+            null
+        }
+        val window = readerChapterInputWindow
+        readerChapterInputWindow = ReaderChapterInputWindow(
+            previous = window.previous?.takeIf { it.translatedTargetLanguage == expectedLanguage },
+            current = window.current,
+            next = window.next?.takeIf { it.translatedTargetLanguage == expectedLanguage },
+            nextPlus = window.nextPlus?.takeIf { it.translatedTargetLanguage == expectedLanguage },
+        )
+    }
+
     fun moveToNextChapter(upContent: Boolean, upContentInPlace: Boolean = true): Boolean {
         prepareManualNavigation()
         if (durChapterIndex < simulatedChapterSize - 1) {
+            // 翻译开关按章保存：换章先恢复目标章记录，涉及翻译时丢掉旧窗口重载。
+            if (prepareTranslationScopeForChapter(durChapterIndex + 1)) {
+                clearTextChapter()
+            }
+            pruneStaleTranslatedChapterInputs()
             moveReaderChapterInputNext()
             clearExpiredChapterLoadingJob()
             if (readerChapterInputWindow.current == null) {
@@ -1182,6 +1261,10 @@ object ReadBook : CoroutineScope by MainScope(), KoinComponent {
         upContentInPlace: Boolean = true
     ): Boolean {
         if (durChapterIndex < simulatedChapterSize - 1) {
+            if (prepareTranslationScopeForChapter(durChapterIndex + 1)) {
+                clearTextChapter()
+            }
+            pruneStaleTranslatedChapterInputs()
             moveReaderChapterInputNext()
             clearExpiredChapterLoadingJob()
             if (readerChapterInputWindow.current == null) {
@@ -1212,11 +1295,16 @@ object ReadBook : CoroutineScope by MainScope(), KoinComponent {
     ): Boolean {
         prepareManualNavigation()
         if (durChapterIndex > 0) {
+            // 先用旧排版算出上一章末页位置，再清窗口；否则 position 只剩 Int.MAX_VALUE。
             val position = if (toLast) {
                 readerPagination(durChapterIndex - 1)?.lastPageStart
                     ?: previousChapterEndPosition(durChapterIndex - 1)
                     ?: Int.MAX_VALUE
             } else 0
+            if (prepareTranslationScopeForChapter(durChapterIndex - 1)) {
+                clearTextChapter()
+            }
+            pruneStaleTranslatedChapterInputs()
             moveReaderChapterInputPrevious(position)
             clearExpiredChapterLoadingJob()
             if (readerChapterInputWindow.current == null) {
@@ -1282,6 +1370,7 @@ object ReadBook : CoroutineScope by MainScope(), KoinComponent {
         val chapterCount = book?.bookUrl?.let { appDb.bookChapterDao.getChapterCount(it) }
             ?: chapterSize
         if (index < chapterCount) {
+            prepareTranslationScopeForChapter(index)
             clearTextChapter()
             if (upContent) renderCallBack?.upContent()
             durChapterIndex = index
@@ -1504,25 +1593,17 @@ object ReadBook : CoroutineScope by MainScope(), KoinComponent {
                 return@async
             }
             if (addLoading(index)) {
-                val content = if (book.getTranslationMode()) {
-                    TranslationManager.getCachedTranslation(book, chapter)
-                        ?: run {
-                            TranslationManager.startTranslation(book, chapter)?.let { taskFlow ->
-                                startTranslationObserver(taskFlow, book, chapter)
-                            }
-                            BookHelp.getContent(book, chapter)
-                        }
-                } else {
-                    BookHelp.getContent(book, chapter)
-                }
+                // 译文解析统一放在 contentLoadFinish 里：无论是本地已有正文、刚下载完成，
+                // 还是正在流式翻译，都走同一处，避免「下载完成的那一次没触发翻译」。
+                val content = BookHelp.getContent(book, chapter)
                 content?.let {
                     contentLoadFinish(
                         book,
                         chapter,
                         it,
-                        upContent,
-                        resetPageOffset,
-                        preserveReadAloudPosition,
+                        upContent = upContent,
+                        resetPageOffset = resetPageOffset,
+                        preserveReadAloudPosition = preserveReadAloudPosition,
                         success = success
                     )
                 } ?: download(
@@ -1554,21 +1635,16 @@ object ReadBook : CoroutineScope by MainScope(), KoinComponent {
                     appDb.bookChapterDao.getChapter(book.bookUrl, index)
                 }!!
                 val content = ReaderPerfTrace.suspendSection("content.resolve") {
-                    if (book.getTranslationMode()) {
-                        TranslationManager.getCachedTranslation(book, chapter)
-                            ?: run {
-                                TranslationManager.startTranslation(book, chapter)
-                                    ?.let { taskFlow ->
-                                        startTranslationObserver(taskFlow, book, chapter)
-                                    }
-                                BookHelp.getContent(book, chapter) ?: downloadAwait(chapter)
-                            }
-                    } else {
-                        BookHelp.getContent(book, chapter) ?: downloadAwait(chapter)
-                    }
+                    BookHelp.getContent(book, chapter) ?: downloadAwait(chapter)
                 }
                 ReaderPerfTrace.suspendSection("content.layout-and-publish") {
-                    contentLoadFinishAwait(book, chapter, content, upContent, resetPageOffset)
+                    contentLoadFinishAwait(
+                        book = book,
+                        chapter = chapter,
+                        content = content,
+                        upContent = upContent,
+                        resetPageOffset = resetPageOffset,
+                    )
                 }
                 success?.invoke()
             } catch (e: Exception) {
@@ -1658,7 +1734,12 @@ object ReadBook : CoroutineScope by MainScope(), KoinComponent {
      * Collects mixedContent updates and calls contentLoadFinish to refresh the page.
      * The observer stops automatically when translation completes or fails.
      */
-    private fun startTranslationObserver(taskFlow: MutableStateFlow<TranslationChapterState>, book: Book, chapter: BookChapter) {
+    private fun startTranslationObserver(
+        taskFlow: MutableStateFlow<TranslationChapterState>,
+        book: Book,
+        chapter: BookChapter,
+        originalContent: String,
+    ) {
         val chapterIndex = chapter.index
         translationObserverJobs[chapterIndex]?.cancel()
 
@@ -1670,9 +1751,10 @@ object ReadBook : CoroutineScope by MainScope(), KoinComponent {
                         TranslationChapterStatus.Thinking -> {
                             state.mixedContent?.let { mixed ->
                                 contentLoadFinish(
-                                    book,
-                                    chapter,
-                                    mixed,
+                                    book = book,
+                                    chapter = chapter,
+                                    content = originalContent,
+                                    translatedContent = mixed,
                                     upContent = true,
                                     resetPageOffset = false,
                                 )
@@ -1712,6 +1794,7 @@ object ReadBook : CoroutineScope by MainScope(), KoinComponent {
         book: Book,
         chapter: BookChapter,
         content: String,
+        translatedContent: String? = null,
         upContent: Boolean = true,
         resetPageOffset: Boolean,
         preserveReadAloudPosition: Boolean = false,
@@ -1722,11 +1805,13 @@ object ReadBook : CoroutineScope by MainScope(), KoinComponent {
         if (canceled || chapter.index !in readerChapterWindowRange) {
             return
         }
+        val resolvedTranslation = resolveTranslatedContent(book, chapter, content, translatedContent)
         chapterLayoutScheduler.submit(chapter.taskKey()) {
             layoutLoadedChapter(
                 book = book,
                 chapter = chapter,
                 content = content,
+                translatedContent = resolvedTranslation,
                 upContent = upContent,
                 resetPageOffset = resetPageOffset,
                 preserveReadAloudPosition = preserveReadAloudPosition,
@@ -1737,10 +1822,46 @@ object ReadBook : CoroutineScope by MainScope(), KoinComponent {
         }
     }
 
+    /**
+     * 解析本章应当使用的译文：调用方显式传入（流式预览）优先，其次读完整缓存；
+     * 两者都没有且翻译模式开着时启动翻译任务，并让观察者随译文推进刷新页面。
+     *
+     * 所有正文入口（本地读取、下载完成、重排）都必须经过这里。否则「刚下载完正文」
+     * 这一路会绕过翻译，表现为点了翻译却只有原文。
+     */
+    private fun resolveTranslatedContent(
+        book: Book,
+        chapter: BookChapter,
+        originalContent: String,
+        provided: String?,
+    ): String? {
+        if (!book.getTranslationMode()) return null
+        // 翻译开关只服务当前章：预取的下一章不能因为本书开关还开着就去跑模型。
+        if (chapter.index != durChapterIndex ||
+            book.getTranslationChapterIndex() != chapter.index
+        ) {
+            return null
+        }
+        if (originalContent.isBlank() || originalContent.startsWith("加载正文失败")) return null
+        if (provided != null) return provided
+        // 兜底：即使 UI 侧还没拿到适用性判定（或判定为 Unknown），也不对原文语言 == 目标
+        // 语言、或本身已双语的章节启动模型翻译，避免白跑请求。
+        val targetLanguage = TranslationManager.currentTargetLanguage()
+        if (!TranslationEligibilityAnalyzer.analyze(listOf(originalContent), targetLanguage).isTranslatable) {
+            return null
+        }
+        TranslationManager.getCachedTranslation(book, chapter)?.let { return it }
+        TranslationManager.startTranslation(book, chapter)?.let { taskFlow ->
+            startTranslationObserver(taskFlow, book, chapter, originalContent)
+        }
+        return null
+    }
+
     private suspend fun CoroutineScope.layoutLoadedChapter(
         book: Book,
         chapter: BookChapter,
         content: String,
+        translatedContent: String?,
         upContent: Boolean,
         resetPageOffset: Boolean,
         preserveReadAloudPosition: Boolean,
@@ -1754,7 +1875,35 @@ object ReadBook : CoroutineScope by MainScope(), KoinComponent {
             chineseConverterType = readSettingsGateway.currentSettings.chineseConverterType,
         )
         val contents = ReaderPerfTrace.section("content.process") {
-            contentProcessor.getContent(book, chapter, content, includeTitle = false, paragraphIndent = null, includePresentation = true)
+            val original = contentProcessor.getContent(
+                book = book,
+                chapter = chapter,
+                content = content,
+                includeTitle = false,
+                paragraphIndent = null,
+                // 双语模式下段落数量会翻倍，本地呈现锚点无法再对齐，因此只在纯原文时取呈现。
+                includePresentation = translatedContent.isNullOrBlank(),
+            )
+            if (translatedContent.isNullOrBlank()) {
+                original
+            } else {
+                val translated = contentProcessor.getContent(
+                    book = book,
+                    chapter = chapter,
+                    content = translatedContent,
+                    includeTitle = false,
+                    paragraphIndent = null,
+                    includePresentation = false,
+                )
+                original.copy(
+                    textList = BilingualContentMerger.merge(
+                        original.textList,
+                        translated.textList,
+                    ),
+                    // 双语列表比原始段落多一倍，旧 presentation 锚点无法再对齐。
+                    presentation = null,
+                )
+            }
         }
         ensureActive()
         wholeBookPageCoordinator.updateChapterContent(
@@ -1766,7 +1915,12 @@ object ReadBook : CoroutineScope by MainScope(), KoinComponent {
             contentHash = if (book.isLocalTxt) {
                 ChapterContentHasher.fromLocalOffsets(chapter.start, chapter.end)
             } else {
-                ChapterContentHasher.fromContent(content)
+                // 译文变化必须改变分页身份；否则流式翻译落地的新段落会被当成旧内容复用。
+                val hashSource = translatedContent
+                    ?.takeIf { it.isNotBlank() }
+                    ?.let { "$content\u0000$it" }
+                    ?: content
+                ChapterContentHasher.fromContent(hashSource)
             },
             layoutGeneration = pageEstimateGeneration,
         )
@@ -1804,6 +1958,9 @@ object ReadBook : CoroutineScope by MainScope(), KoinComponent {
             bookSourceHash = bookSource.hashCode(),
             pageEstimateGeneration = pageEstimateGeneration,
             castRenderHash = castRenderHash,
+            translatedTargetLanguage = translatedContent
+                ?.takeIf { it.isNotBlank() }
+                ?.let { TranslationManager.currentTargetLanguage() },
         )
         ensureActive()
         if (!isCurrentLocalChapter(chapter) || !publishReaderChapterInput(readerChapterInput)) return
@@ -1835,6 +1992,7 @@ object ReadBook : CoroutineScope by MainScope(), KoinComponent {
         book: Book,
         chapter: BookChapter,
         content: String,
+        translatedContent: String? = null,
         upContent: Boolean = true,
         resetPageOffset: Boolean
     ) {
@@ -1842,11 +2000,13 @@ object ReadBook : CoroutineScope by MainScope(), KoinComponent {
         if (chapter.index !in readerChapterWindowRange) {
             return
         }
+        val resolvedTranslation = resolveTranslatedContent(book, chapter, content, translatedContent)
         chapterLayoutScheduler.submit(chapter.taskKey()) {
             layoutLoadedChapter(
                 book = book,
                 chapter = chapter,
                 content = content,
+                translatedContent = resolvedTranslation,
                 upContent = upContent,
                 resetPageOffset = resetPageOffset,
                 preserveReadAloudPosition = false,
@@ -2098,6 +2258,7 @@ object ReadBook : CoroutineScope by MainScope(), KoinComponent {
             } else if (simulatedChapterSize > 0 && durChapterIndex > simulatedChapterSize - 1) {
                 durChapterIndex = simulatedChapterSize - 1
             }
+            normalizeTranslationScope()
             clearTextChapter()
             synchronized(this) {
                 loadingChapters.clear()

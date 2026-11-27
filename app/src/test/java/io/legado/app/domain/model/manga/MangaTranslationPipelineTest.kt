@@ -82,6 +82,7 @@ class MangaTranslationPipelineTest {
         val settings = MangaTranslationSettings(textEngine = MangaTranslateEngine.FOLLOW_SETTINGS)
         assertEquals(MangaTranslateEngine.GOOGLE, settings.resolvedEngine(TranslationConstants.PROVIDER_GOOGLE))
         assertEquals(MangaTranslateEngine.AI, settings.resolvedEngine(TranslationConstants.PROVIDER_APP_AI))
+        assertEquals(MangaTranslateEngine.GOOGLE, settings.resolvedEngine(TranslationConstants.PROVIDER_INDEX_TRANSLATE))
         assertEquals(MangaTranslateEngine.AI, MangaTranslationSettings().resolvedEngine(TranslationConstants.PROVIDER_GOOGLE))
     }
 }

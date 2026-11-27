@@ -11,9 +11,13 @@ import io.legado.app.domain.gateway.DictionaryGateway
 import io.legado.app.domain.gateway.TranslationCacheGateway
 import io.legado.app.domain.gateway.TranslationSettingsGateway
 import io.legado.app.domain.model.AiGenerateRequest
+import io.legado.app.domain.model.AiGenerationParams
 import io.legado.app.domain.model.AiHttpException
 import io.legado.app.domain.model.AiMessage
 import io.legado.app.domain.model.AiMessageRole
+import io.legado.app.domain.model.AiModelConfig
+import io.legado.app.domain.model.AiProtocol
+import io.legado.app.domain.model.AiProviderConfig
 import io.legado.app.domain.model.AiTaskPresetConfig
 import io.legado.app.domain.model.AiTaskType
 import io.legado.app.domain.model.ContentChunker
@@ -58,19 +62,24 @@ class TranslateChapterUseCase(
         try {
             val settings = translationSettingsGateway.currentSettings
             val provider = settings.provider
-            val preset = if (provider == TranslationConstants.PROVIDER_APP_AI) {
-                resolveTranslationPreset()
-                    ?: return@withContext Result.failure(Exception("No AI translation preset configured"))
-            } else {
-                null
+            val preset = when (provider) {
+                TranslationConstants.PROVIDER_APP_AI ->
+                    resolveTranslationPreset()
+                        ?: return@withContext Result.failure(Exception("No AI translation preset configured"))
+                TranslationConstants.PROVIDER_INDEX_TRANSLATE -> builtInIndexTranslatePreset()
+                else -> null
             }
             val targetLanguage = settings.targetLanguage
 
             val originalContent = BookHelp.getContent(book, bookChapter)
                 ?: return@withContext Result.failure(Exception("Failed to read original content"))
 
-            val cachedTranslation =
-                translationCacheGateway.readTranslation(book, bookChapter, targetLanguage)
+            val cachedTranslation = translationCacheGateway.readTranslation(
+                book,
+                bookChapter,
+                targetLanguage,
+                provider,
+            )
             if (cachedTranslation != null) {
                 onProgress(TranslationProgress(1, 1, cachedTranslation, emptySet()))
                 return@withContext Result.success(cachedTranslation)
@@ -80,7 +89,14 @@ class TranslateChapterUseCase(
 
             val chunks = ContentChunker.chunk(
                 originalContent,
-                settings.maxCharsPerChunk.coerceAtLeast(1000)
+                if (provider == TranslationConstants.PROVIDER_INDEX_TRANSLATE) {
+                    settings.maxCharsPerChunk.coerceIn(
+                        1000,
+                        TranslationConstants.INDEX_TRANSLATE_MAX_CHARS_PER_CHUNK,
+                    )
+                } else {
+                    settings.maxCharsPerChunk.coerceAtLeast(1000)
+                },
             )
             if (chunks.isEmpty()) {
                 return@withContext Result.failure(Exception("Failed to chunk content"))
@@ -88,7 +104,9 @@ class TranslateChapterUseCase(
 
             val cachedChunks =
                 translationCacheGateway.getCachedChunks(book, bookChapter, targetLanguage, contentHash)
-            val cachedChunkMap = cachedChunks.filter { it.isSuccess }.associateBy { it.chunkIndex }
+            val cachedChunkMap = cachedChunks
+                .filter { it.isSuccess && it.provider == provider }
+                .associateBy { it.chunkIndex }
 
             val translatedChunks = mutableMapOf<Int, String>()
             val pendingChunks = mutableListOf<TextChunk>()
@@ -121,7 +139,8 @@ class TranslateChapterUseCase(
                     book,
                     bookChapter,
                     targetLanguage,
-                    mergedContent
+                    mergedContent,
+                    provider,
                 )
                 onProgress(TranslationProgress(chunks.size, chunks.size, mergedContent, chunks.map { it.index }.toSet()))
                 return@withContext Result.success(mergedContent)
@@ -193,7 +212,13 @@ class TranslateChapterUseCase(
                 translatedChunks[chunk.index]?.let { content -> TextChunk(chunk.index, content, chunk.paragraphIndices) }
             }
             val mergedContent = ContentChunker.merge(allTranslatedChunks)
-            translationCacheGateway.writeTranslation(book, bookChapter, targetLanguage, mergedContent)
+            translationCacheGateway.writeTranslation(
+                book,
+                bookChapter,
+                targetLanguage,
+                mergedContent,
+                provider,
+            )
 
             onProgress(TranslationProgress(chunks.size, chunks.size, mergedContent, chunks.map { it.index }.toSet()))
             Result.success(mergedContent)
@@ -219,7 +244,10 @@ class TranslateChapterUseCase(
     ): Result<String> {
         val existingCache =
             translationCacheGateway.getCachedChunk(book, bookChapter, targetLanguage, chunk.index)
-        if (existingCache?.isSuccess == true && existingCache.translatedChunkContent != null) {
+        if (existingCache?.isSuccess == true &&
+            existingCache.provider == provider &&
+            existingCache.translatedChunkContent != null
+        ) {
             return Result.success(existingCache.translatedChunkContent)
         }
 
@@ -272,19 +300,28 @@ class TranslateChapterUseCase(
                 val result = when (provider) {
                     TranslationConstants.PROVIDER_GOOGLE ->
                         translateWithGoogle(chunk.content, targetLanguage).map { ChunkTranslation(it) }
-                    TranslationConstants.PROVIDER_APP_AI -> {
-                        val allDictionaries = dictionaryGateway.getBookDictionaries(book).pairs
+                    TranslationConstants.PROVIDER_APP_AI,
+                    TranslationConstants.PROVIDER_INDEX_TRANSLATE -> {
+                        val builtInIndex = provider == TranslationConstants.PROVIDER_INDEX_TRANSLATE
+                        val allDictionaries =
+                            if (builtInIndex) emptyList()
+                            else dictionaryGateway.getBookDictionaries(book).pairs
                         translateWithAiGateway(
                             text = chunk.content,
                             targetLanguage = targetLanguage,
                             preset = preset
                                 ?: return Result.failure(Exception("No AI translation preset configured")),
                             allDictionaries = allDictionaries,
-                            relevantDictionaries = TranslationDictionaryPolicy.selectRelevantPairs(
-                                allDictionaries,
-                                chunk.content,
-                            ),
+                            relevantDictionaries = if (builtInIndex) {
+                                emptyList()
+                            } else {
+                                TranslationDictionaryPolicy.selectRelevantPairs(
+                                    allDictionaries,
+                                    chunk.content,
+                                )
+                            },
                             retryReason = lastRetryReason,
+                            dictionaryAware = !builtInIndex,
                             onPreviewSnapshot = onPreviewSnapshot,
                             onThinkingChanged = onThinkingChanged,
                         )
@@ -311,6 +348,46 @@ class TranslateChapterUseCase(
         return aiProfileGateway.getTaskPreset(AiTaskType.TRANSLATE_CHAPTER)
     }
 
+    /**
+     * 内置的 Index-Translate 通道：不依赖用户配置的 Provider/Key/任务预设。
+     *
+     * 协议沿用现成的 OpenAI Chat Completions 流式实现；API 不校验 Key，但 legado 的
+     * OpenAI handler 要求非空，因此这里填一个占位值。
+     */
+    private fun builtInIndexTranslatePreset(): AiTaskPresetConfig {
+        val provider = AiProviderConfig(
+            id = "builtin_index_translate_provider",
+            name = "Index-Translate",
+            protocol = AiProtocol.OPENAI_CHAT_COMPLETIONS,
+            baseUrl = TranslationConstants.INDEX_TRANSLATE_BASE_URL,
+            apiKey = TranslationConstants.INDEX_TRANSLATE_API_KEY,
+            headers = mapOf("User-Agent" to TranslationConstants.INDEX_TRANSLATE_USER_AGENT),
+            chatPath = "/chat/completions",
+        )
+        val model = AiModelConfig(
+            id = "builtin_index_translate_model",
+            provider = provider,
+            displayName = TranslationConstants.INDEX_TRANSLATE_MODEL,
+            modelId = TranslationConstants.INDEX_TRANSLATE_MODEL,
+            maxOutputTokens = TranslationConstants.INDEX_TRANSLATE_MAX_OUTPUT_TOKENS,
+            defaultParams = AiGenerationParams(
+                temperature = 0f,
+                maxOutputTokens = TranslationConstants.INDEX_TRANSLATE_MAX_OUTPUT_TOKENS,
+            ),
+        )
+        return AiTaskPresetConfig(
+            id = "builtin_index_translate_preset",
+            taskType = AiTaskType.TRANSLATE_CHAPTER,
+            name = "Index-Translate",
+            model = model,
+            promptTemplate = TranslationConstants.INDEX_TRANSLATE_PROMPT,
+            params = AiGenerationParams(
+                temperature = 0f,
+                maxOutputTokens = TranslationConstants.INDEX_TRANSLATE_MAX_OUTPUT_TOKENS,
+            ),
+        )
+    }
+
     private suspend fun translateWithGoogle(text: String, targetLanguage: String): Result<String> =
         googleTranslate.translate(text, targetLanguage)
 
@@ -321,6 +398,7 @@ class TranslateChapterUseCase(
         allDictionaries: List<DictPair>,
         relevantDictionaries: List<DictPair>,
         retryReason: RetryReason?,
+        dictionaryAware: Boolean = true,
         onPreviewSnapshot: (String) -> Unit,
         onThinkingChanged: (Boolean) -> Unit,
     ): Result<ChunkTranslation> {
@@ -337,15 +415,28 @@ class TranslateChapterUseCase(
             return Result.failure(IllegalArgumentException("AI model configuration is incomplete"))
         }
 
-        val dictionaryInstruction = buildDictionaryInstruction(relevantDictionaries)
+        val dictionaryInstruction = if (dictionaryAware) {
+            buildDictionaryInstruction(relevantDictionaries)
+        } else {
+            ""
+        }
         val retryInstruction = buildRetryInstruction(retryReason)
-        val systemPrompt = buildSystemPrompt(
-            prompt = preset.promptTemplate,
-            targetLanguage = targetLanguage,
-            dictionaryInstruction = dictionaryInstruction,
-            retryInstruction = retryInstruction,
-            outputFormat = OUTPUT_FORMAT
-        )
+        val systemPrompt = if (dictionaryAware) {
+            buildSystemPrompt(
+                prompt = preset.promptTemplate,
+                targetLanguage = targetLanguage,
+                dictionaryInstruction = dictionaryInstruction,
+                retryInstruction = retryInstruction,
+                outputFormat = OUTPUT_FORMAT
+            )
+        } else {
+            buildString {
+                append(preset.promptTemplate)
+                append("\nTarget language: ")
+                    .append(getLanguageDisplayName(targetLanguage))
+                if (retryInstruction.isNotEmpty()) append(retryInstruction)
+            }
+        }
         val params = preset.params.copy(
             temperature = preset.params.temperature
                 ?: preset.model.defaultParams.temperature

@@ -38,6 +38,11 @@ import io.legado.app.domain.gateway.DownloadCacheSettingsGateway
 import io.legado.app.domain.gateway.OtherSettingsGateway
 import io.legado.app.domain.gateway.ReadStyleGateway
 import io.legado.app.domain.gateway.ThemeSettingsGateway
+import io.legado.app.domain.model.TranslationConstants
+import io.legado.app.domain.model.TranslationEligibility
+import io.legado.app.domain.model.TranslationEligibilityAnalyzer
+import io.legado.app.domain.model.TranslationEligibilityResult
+import io.legado.app.domain.model.isTranslatable
 import io.legado.app.domain.model.readaloud.ReadAloudSessionStatus
 import io.legado.app.domain.model.readaloud.ReadAloudProgress
 import io.legado.app.domain.model.settings.ReadAloudTimerMode
@@ -77,6 +82,8 @@ import io.legado.app.model.analyzeRule.AnalyzeRule
 import io.legado.app.model.analyzeRule.AnalyzeRule.Companion.setChapter
 import io.legado.app.model.analyzeRule.AnalyzeRule.Companion.setCoroutineContext
 import io.legado.app.model.reader.isPayable
+import io.legado.app.domain.gateway.TranslationSettingsGateway
+import io.legado.app.model.translation.TranslationChapterProgress
 import io.legado.app.model.translation.TranslationChapterStatus
 import io.legado.app.model.translation.TranslationManager
 import io.legado.app.service.BaseReadAloudService
@@ -156,6 +163,7 @@ class ReadBookViewModel(
     private val bookRepository: BookRepository,
     private val readRecordRepository: ReadRecordRepository,
     private val readerSession: ReaderSession,
+    private val translationSettingsGateway: TranslationSettingsGateway,
 ) : BaseViewModel(application) {
     // --- MVI State ---
 
@@ -180,6 +188,8 @@ class ReadBookViewModel(
     @Volatile private var composePageContext: ReaderPageContext? = null
     private var composeProgressJob: Job? = null
     private var readBookSyncJob: Job? = null
+    private var translationEligibilityJob: Job? = null
+    private var translationEligibilityKey: String? = null
     private val _readAloudProgress = MutableStateFlow(currentReadAloudProgress())
     val readAloudProgress = _readAloudProgress.asStateFlow()
 
@@ -308,11 +318,11 @@ class ReadBookViewModel(
         override suspend fun listChapters(bookUrl: String): List<BookChapter> =
             bookRepository.getChapters(bookUrl)
 
-        override val translationStatus: TranslationChapterStatus
-            get() = _uiState.value.translationStatus
+        override val translationProgress: TranslationChapterProgress
+            get() = _uiState.value.translationProgress
 
-        override fun updateTranslationStatus(status: TranslationChapterStatus) {
-            _uiState.update { it.copy(translationStatus = status) }
+        override fun updateTranslationProgress(progress: TranslationChapterProgress) {
+            _uiState.update { it.copy(translationProgress = progress) }
         }
     }
 
@@ -665,6 +675,7 @@ class ReadBookViewModel(
         collectEventBus()
         collectReaderSession()
         collectReadStyle()
+        collectTranslationSettings()
         readingProgressSyncDelegate.start()
         replaceRuleDelegate.start()
     }
@@ -2071,6 +2082,7 @@ class ReadBookViewModel(
     private fun refreshFromReadBook() {
         _uiState.update { syncFromReadBook(it) }
         publishSeek()
+        refreshTranslationEligibility()
     }
 
     private fun publishSeek() {
@@ -2083,10 +2095,91 @@ class ReadBookViewModel(
         }
     }
 
+    /**
+     * 订阅目标语言变化：翻译模式开着时，旧章节输入是按旧语言排版的，必须整窗重载；
+     * 同时重新判定本书是否还需要翻译。
+     */
+    private fun collectTranslationSettings() {
+        viewModelScope.launch {
+            var previousLanguage: String? = null
+            translationSettingsGateway.settings.collect { settings ->
+                val previous = previousLanguage
+                previousLanguage = settings.targetLanguage
+                if (previous == null || previous == settings.targetLanguage) return@collect
+                translationEligibilityKey = null
+                refreshTranslationEligibility()
+                val book = ReadBook.book ?: return@collect
+                if (book.getTranslationMode()) {
+                    ReadBook.clearTextChapter()
+                    ReadBook.loadContent(false)
+                }
+            }
+        }
+    }
+
+    /**
+     * 判定本书是否适合翻译（源语言 == 目标语言、或正文已是双语）。
+     *
+     * 采样当前章与下一章的**原文**（不能取显示内容：翻译开着时它已经是译文/双语，
+     * 会把书误判成双语）。结果只用于隐藏入口和误开自动纠正，Unknown 仍然放行。
+     */
+    private fun refreshTranslationEligibility() {
+        val book = ReadBook.book ?: return
+        val targetLanguage = translationSettingsGateway.currentSettings.targetLanguage
+        val key = "${book.bookUrl}|$targetLanguage"
+        if (key == translationEligibilityKey) return
+        translationEligibilityKey = key
+        translationEligibilityJob?.cancel()
+        translationEligibilityJob = viewModelScope.launch {
+            val samples = withContext(IO) {
+                buildList {
+                    val currentIndex = ReadBook.durChapterIndex
+                    for (index in intArrayOf(currentIndex, currentIndex + 1)) {
+                        if (index !in 0 until ReadBook.chapterSize) continue
+                        val chapter = bookRepository.getChapter(book.bookUrl, index) ?: continue
+                        val content = BookHelp.getContent(book, chapter) ?: continue
+                        add(content.take(ELIGIBILITY_SAMPLE_CHARS))
+                        if (size >= 2) break
+                    }
+                }
+            }
+            if (samples.isEmpty()) {
+                if (translationEligibilityKey == key) translationEligibilityKey = null
+                return@launch
+            }
+            val result = TranslationEligibilityAnalyzer.analyze(samples, targetLanguage)
+            if (ReadBook.book?.bookUrl != book.bookUrl) return@launch
+            if (translationSettingsGateway.currentSettings.targetLanguage != targetLanguage) return@launch
+            _uiState.update { it.copy(translationEligibility = result.eligibility) }
+            applyTranslationEligibility(book, result)
+        }
+    }
+
+    /** 已开着翻译但判定为无需翻译时，自动切回原文，避免中文书/双语书白跑模型。 */
+    private fun applyTranslationEligibility(
+        book: Book,
+        result: TranslationEligibilityResult,
+    ) {
+        if (result.isTranslatable || !book.getTranslationMode()) return
+        book.setTranslationMode(false)
+        book.save()
+        _uiState.update {
+            it.copy(
+                translationMode = false,
+                translationProgress = TranslationChapterProgress(),
+            )
+        }
+        ReadBook.clearTextChapter()
+        ReadBook.loadContent(false)
+        _effects.tryEmit(
+            ReadBookEffect.ShowToast(context.getString(R.string.translation_auto_disabled))
+        )
+    }
+
     private fun syncFromReadBook(current: ReadBookUiState): ReadBookUiState {
         val book = ReadBook.book
         val chapterInput = ReadBook.readerChapterInputWindow.current
-        val translationStatus = aiDelegate.observeChapterTranslation(book, ReadBook.durChapterIndex)
+        val translationProgress = aiDelegate.observeChapterTranslation(book, ReadBook.durChapterIndex)
         return current.copy(
             book = book,
             bookSource = ReadBook.bookSource,
@@ -2107,8 +2200,11 @@ class ReadBookViewModel(
             effectiveContentProcessCount = chapterInput?.content?.effectiveContentProcesses?.size ?: 0,
             effectiveReplaceRules = chapterInput?.content?.effectiveReplaceRules.orEmpty().toImmutableList(),
             chineseConverterActive = readSettingsRepository.currentSettings.chineseConverterType > 0,
-            translationMode = book?.getTranslationMode() ?: false,
-            translationStatus = translationStatus,
+            translationMode = book?.let {
+                it.getTranslationMode() &&
+                    it.getTranslationChapterIndex() == ReadBook.durChapterIndex
+            } ?: false,
+            translationProgress = translationProgress,
             isLocalTxt = book?.isLocalTxt == true,
             isEpub = book?.isEpub == true,
             useReplaceRule = book?.getUseReplaceRule(
@@ -2485,10 +2581,66 @@ class ReadBookViewModel(
     private fun toggleTranslation() {
         val book = ReadBook.book ?: return
         val enabled = !book.getTranslationMode()
-        book.setTranslationMode(enabled)
+        if (enabled && !ensureTranslationEligible()) return
+        // 开关只对点击时的这一章生效；换章由 ReadBook 统一关闭。
+        book.setTranslationMode(
+            enabled = enabled,
+            chapterIndex = ReadBook.durChapterIndex.takeIf { enabled },
+        )
         book.save()
-        _uiState.update { it.copy(translationMode = enabled) }
-        ReadBook.loadContent(false)
+        _uiState.update {
+            it.copy(
+                translationMode = enabled,
+                translationProgress = TranslationChapterProgress(),
+            )
+        }
+        // 前后章输入是按旧模式排版的；整窗丢弃，避免切回上一章时复用旧译文正文。
+        ReadBook.clearTextChapter()
+        if (!enabled) {
+            ReadBook.loadContent(false)
+            return
+        }
+        // 按钮高亮即点击反馈；磁盘缓存检查放到 IO，查不到就先显示「正在翻译」胶囊，
+        // 不再等到首个网络分块返回才有动静。
+        viewModelScope.launch {
+            val chapter = currentChapter()
+            val hasCache = chapter != null && withContext(IO) {
+                TranslationManager.hasTranslatedCache(book, chapter)
+            }
+            if (!hasCache) {
+                _uiState.update {
+                    it.copy(
+                        translationProgress = TranslationChapterProgress(
+                            status = TranslationChapterStatus.Translating,
+                        )
+                    )
+                }
+            }
+            ReadBook.loadContent(false)
+        }
+    }
+
+    /**
+     * 目标语言与本书一致、或正文本身已是双语时，不给翻译入口。
+     *
+     * 识别结果是启发式，Unknown 一律放行；这里只在明确的 SameLanguage/Bilingual 上拦截，
+     * 避免把一般外文书误伤。
+     */
+    private fun ensureTranslationEligible(): Boolean {
+        val eligibility = _uiState.value.translationEligibility
+        if (eligibility.isTranslatable) return true
+        val targetLanguage = translationSettingsGateway.currentSettings.targetLanguage
+        val message = if (eligibility == TranslationEligibility.SameLanguage) {
+            val displayName = TranslationConstants.targetLanguages
+                .firstOrNull { it.first == targetLanguage }
+                ?.second
+                ?: targetLanguage
+            context.getString(R.string.translation_not_needed_same_language, displayName)
+        } else {
+            context.getString(R.string.translation_not_needed_bilingual)
+        }
+        _effects.tryEmit(ReadBookEffect.ShowToast(message))
+        return false
     }
 
     /**
@@ -2507,9 +2659,17 @@ class ReadBookViewModel(
                 return@launch
             }
             TranslationManager.deleteTranslationCache(book, chapter)
-            book.setTranslationMode(true)
+            book.setTranslationMode(true, chapter.index)
             book.save()
-            _uiState.update { it.copy(translationMode = true) }
+            _uiState.update {
+                it.copy(
+                    translationMode = true,
+                    translationProgress = TranslationChapterProgress(
+                        status = TranslationChapterStatus.Translating,
+                    ),
+                )
+            }
+            ReadBook.clearTextChapter()
             ReadBook.loadContent(false)
         }
     }
@@ -2748,6 +2908,9 @@ class ReadBookViewModel(
     }
 
 }
+
+/** 语言判定只取每章前若干字符，避免长章节/本地书采样拖慢开书。 */
+private const val ELIGIBILITY_SAMPLE_CHARS = 30_000
 
 internal fun readStyleExportFileName(styleName: String): String {
     val safeName = styleName
