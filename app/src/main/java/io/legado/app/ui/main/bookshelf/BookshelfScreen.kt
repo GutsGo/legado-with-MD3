@@ -57,22 +57,6 @@ import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.FormatListBulleted
-import androidx.compose.material.icons.filled.Bookmarks
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.GridView
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Link
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Save
-import androidx.compose.material.icons.filled.UploadFile
-import androidx.compose.material.icons.filled.Wifi
-import androidx.compose.material.icons.outlined.ViewCarousel
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.SnackbarHost
@@ -142,10 +126,10 @@ import io.legado.app.ui.widget.components.alert.AppAlertDialog
 import io.legado.app.ui.widget.components.card.NormalCard
 import io.legado.app.ui.widget.components.card.TextCard
 import io.legado.app.ui.widget.components.checkBox.AppCheckbox
-
 import io.legado.app.ui.widget.components.filePicker.FilePickerSheet
 import io.legado.app.ui.widget.components.icon.AppIcon
 import io.legado.app.ui.widget.components.icon.AppIcons
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.image.cover.bookshelfSharedCoverSourceId
 import io.legado.app.ui.widget.components.importComponents.SourceInputDialog
 import io.legado.app.ui.widget.components.lazylist.FastScrollLazyVerticalGrid
@@ -627,7 +611,7 @@ fun BookshelfScreen(
                                         )
                                     }
                                 },
-                                icon = Icons.AutoMirrored.Filled.FormatListBulleted,
+                                icon = AppSymbols.FormatListBulleted,
                                 contentDescription = stringResource(R.string.group_manage),
                             )
                             BookshelfGroupMenu(
@@ -709,17 +693,17 @@ fun BookshelfScreen(
                                     )
                                 )
                             }
-                            add(AppAction("add_remote", stringResource(R.string.add_remote_book), icon = AppIcons.leadingOrNull(Icons.Default.Wifi)))
-                            add(AppAction("add_local", stringResource(R.string.book_local), icon = AppIcons.leadingOrNull(Icons.Default.Save)))
-                            add(AppAction("update_toc", stringResource(R.string.update_toc), icon = AppIcons.leadingOrNull(Icons.Default.Refresh)))
-                            add(AppAction("layout", stringResource(R.string.layout_setting), icon = AppIcons.leadingOrNull(Icons.Default.GridView)))
-                            add(AppAction("group_manage", stringResource(R.string.group_manage), icon = AppIcons.leadingOrNull(Icons.Outlined.ViewCarousel)))
-                            add(AppAction("add_url", stringResource(R.string.add_url), icon = AppIcons.leadingOrNull(Icons.Default.Link)))
-                            add(AppAction("selection_mode", stringResource(R.string.selection_mode), icon = AppIcons.leadingOrNull(Icons.Default.Edit)))
-                            add(AppAction("bookshelf_management", stringResource(R.string.bookshelf_management), icon = AppIcons.leadingOrNull(Icons.Default.Bookmarks)))
-                            add(AppAction("export", stringResource(R.string.export_bookshelf), icon = AppIcons.leadingOrNull(Icons.Default.UploadFile)))
-                            add(AppAction("import", stringResource(R.string.import_bookshelf), icon = AppIcons.leadingOrNull(Icons.Default.CloudDownload)))
-                            add(AppAction("log", stringResource(R.string.log), icon = AppIcons.leadingOrNull(Icons.Default.History)))
+                            add(AppAction("add_remote", stringResource(R.string.add_remote_book), icon = AppIcons.leadingOrNull(AppSymbols.Wifi)))
+                            add(AppAction("add_local", stringResource(R.string.book_local), icon = AppIcons.leadingOrNull(AppSymbols.Save)))
+                            add(AppAction("update_toc", stringResource(R.string.update_toc), icon = AppIcons.leadingOrNull(AppSymbols.Refresh)))
+                            add(AppAction("layout", stringResource(R.string.layout_setting), icon = AppIcons.leadingOrNull(AppSymbols.GridView)))
+                            add(AppAction("group_manage", stringResource(R.string.group_manage), icon = AppIcons.leadingOrNull(AppSymbols.ViewCarousel)))
+                            add(AppAction("add_url", stringResource(R.string.add_url), icon = AppIcons.leadingOrNull(AppSymbols.Link)))
+                            add(AppAction("selection_mode", stringResource(R.string.selection_mode), icon = AppIcons.leadingOrNull(AppSymbols.Edit)))
+                            add(AppAction("bookshelf_management", stringResource(R.string.bookshelf_management), icon = AppIcons.leadingOrNull(AppSymbols.Bookmarks)))
+                            add(AppAction("export", stringResource(R.string.export_bookshelf), icon = AppIcons.leadingOrNull(AppSymbols.UploadFile)))
+                            add(AppAction("import", stringResource(R.string.import_bookshelf), icon = AppIcons.leadingOrNull(AppSymbols.CloudDownload)))
+                            add(AppAction("log", stringResource(R.string.log), icon = AppIcons.leadingOrNull(AppSymbols.History)))
                         }.toImmutableList()
                         AppActionMenu(
                             groups = persistentListOf(
@@ -905,7 +889,7 @@ fun BookshelfScreen(
                                 .fillMaxSize()
                                 .padding(
                                     top = paddingValues.calculateTopPadding(),
-                                    bottom = 120.dp.coerceAtLeast(bottomOverlayPadding)
+                                    bottom = paddingValues.calculateBottomPadding()
                                 ),
                             messageResId = R.string.bookshelf_empty
                         )
@@ -1232,7 +1216,6 @@ fun BookshelfScreen(
                         }
                     }
 
-
                     BookshelfGroupMenu(
                         groups = uiState.groups,
                         currentGroupId = currentMenuGroupId,
@@ -1446,7 +1429,7 @@ private fun BookshelfSelectionBar(
     val selectedBookUrls = uiState.selectedBookUrls
     val hasSelection = selectedBookUrls.isNotEmpty()
     val download = if (hasSelection) {
-        ActionItem(stringResource(R.string.action_download), Icons.Default.Download) {
+        ActionItem(stringResource(R.string.action_download), AppSymbols.Download) {
             onIntent(BookshelfIntent.ShowOverlay(BookshelfOverlay.BatchDownloadConfirmDialog))
         }
     } else null
@@ -1843,7 +1826,7 @@ fun BookshelfPage(
                     .fillMaxSize()
                     .padding(
                         top = paddingValues.calculateTopPadding(),
-                        bottom = 120.dp.coerceAtLeast(bottomOverlayPadding)
+                        bottom = paddingValues.calculateBottomPadding()
                     ),
                 message = stringResource(R.string.bookshelf_empty_global_search),
                 buttonText = stringResource(R.string.global_search),
@@ -1855,7 +1838,7 @@ fun BookshelfPage(
                     .fillMaxSize()
                     .padding(
                         top = paddingValues.calculateTopPadding(),
-                        bottom = 120.dp.coerceAtLeast(bottomOverlayPadding)
+                        bottom = paddingValues.calculateBottomPadding()
                     ),
                 messageResId = R.string.bookshelf_empty
             )

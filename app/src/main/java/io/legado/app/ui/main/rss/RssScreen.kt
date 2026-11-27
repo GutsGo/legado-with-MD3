@@ -25,14 +25,6 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Login
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.Subscriptions
-import androidx.compose.material.icons.filled.VerticalAlignTop
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -60,9 +52,11 @@ import io.legado.app.data.entities.RssSource
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.adaptiveContentPadding
 import io.legado.app.ui.theme.LocalBottomOverlayPadding
+import io.legado.app.ui.widget.components.EmptyMessage
 import io.legado.app.ui.widget.components.alert.AppAlertDialog
 import io.legado.app.ui.widget.components.coui.rememberAppVerticalOverscrollEffect
 import io.legado.app.ui.widget.components.card.GlassCard
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.menu.AppAction
 import io.legado.app.ui.widget.components.menu.AppActionGroup
 import io.legado.app.ui.widget.components.menu.AppActionMenu
@@ -299,7 +293,7 @@ fun RssScreen(
                                 horizontalArrangement = Arrangement.Center
                             ) {
                                 AppIcon(
-                                    imageVector = Icons.Default.Subscriptions,
+                                    imageVector = AppSymbols.Subscriptions,
                                     contentDescription = null
                                 )
                                 Spacer(modifier = Modifier.width(12.dp))
@@ -326,7 +320,7 @@ fun RssScreen(
                                 horizontalArrangement = Arrangement.Center
                             ) {
                                 AppIcon(
-                                    imageVector = Icons.Default.Star,
+                                    imageVector = AppSymbols.Star,
                                     contentDescription = null
                                 )
                                 Spacer(modifier = Modifier.width(12.dp))
@@ -335,6 +329,28 @@ fun RssScreen(
                                     style = LegadoTheme.typography.labelMediumEmphasized
                                 )
                             }
+                        }
+                    }
+                }
+
+                if (state.items.isEmpty()) {
+                    item(span = { GridItemSpan(maxLineSpan) }) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 48.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            EmptyMessage(
+                                message = stringResource(
+                                    if (state.isSearch) {
+                                        R.string.search_empty
+                                    } else {
+                                        R.string.rss_source_empty
+                                    }
+                                ),
+                                isLoading = state.isLoading
+                            )
                         }
                     }
                 }
@@ -385,11 +401,11 @@ private fun rssSourceMenuGroups(hasLogin: Boolean): ImmutableList<AppActionGroup
             id = action.id,
             label = stringResource(action.labelRes),
             icon = when (action) {
-                RssSourceMenuAction.ToTop -> Icons.Default.VerticalAlignTop
-                RssSourceMenuAction.Edit -> Icons.Default.Edit
-                RssSourceMenuAction.Login -> Icons.AutoMirrored.Filled.Login
-                RssSourceMenuAction.Disable -> Icons.Default.Close
-                RssSourceMenuAction.Delete -> Icons.Default.Delete
+                RssSourceMenuAction.ToTop -> AppSymbols.VerticalAlignTop
+                RssSourceMenuAction.Edit -> AppSymbols.Edit
+                RssSourceMenuAction.Login -> AppSymbols.Login
+                RssSourceMenuAction.Disable -> AppSymbols.Close
+                RssSourceMenuAction.Delete -> AppSymbols.Delete
             },
             destructive = action == RssSourceMenuAction.Delete,
         )

@@ -12,8 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LoadingIndicator
@@ -49,6 +47,7 @@ import io.legado.app.ui.widget.components.GroupManageBottomSheet
 import io.legado.app.ui.widget.components.alert.AppAlertDialog
 import io.legado.app.ui.widget.components.button.series.SmallPlainButton
 import io.legado.app.ui.widget.components.card.ReorderableSelectionItem
+import io.legado.app.ui.widget.components.icon.symbols.AppSymbols
 import io.legado.app.ui.widget.components.menu.AppAction
 import io.legado.app.ui.widget.components.menu.AppActionGroup
 import io.legado.app.ui.widget.components.menu.AppActionMenu
@@ -271,7 +270,6 @@ fun ReplaceRuleScreen(
         }
     }
 
-
     GroupManageBottomSheet(
         show = showGroupManageSheet,
         groups = groups,
@@ -280,7 +278,6 @@ fun ReplaceRuleScreen(
         onDeleteGroup = { onIntent(ReplaceRuleIntent.DeleteGroup(it)) },
         onDeleteGroups = { onIntent(ReplaceRuleIntent.DeleteGroups(it)) }
     )
-
 
     AppAlertDialog(
         data = showDeleteRuleDialog,
@@ -303,6 +300,7 @@ fun ReplaceRuleScreen(
         onSearchToggle = { onIntent(ReplaceRuleIntent.SetSearchMode(it)) },
         onSearchQueryChange = { onIntent(ReplaceRuleIntent.UpdateSearchQuery(it)) },
         searchPlaceholder = stringResource(R.string.replace_purify_search),
+        emptyMessage = stringResource(R.string.replace_filter_empty),
         onClearSelection = { onIntent(ReplaceRuleIntent.ClearSelection) },
         onSelectAll = { onIntent(ReplaceRuleIntent.SelectAll) },
         onSelectInvert = { onIntent(ReplaceRuleIntent.InvertSelection) },
@@ -356,7 +354,7 @@ fun ReplaceRuleScreen(
                     onNavigateToEdit(ReplaceEditRoute(id = -1))
                 },
                 tooltipText = stringResource(R.string.add),
-                icon = Icons.Default.Add
+                icon = AppSymbols.Add
             )
         },
         snackbarHostState = snackbarHostState,
