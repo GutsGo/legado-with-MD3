@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T00:00:00+09:00",
+  "title": "Design System: Legado with MD3",
+  "extensions": {
+    "colorMeta": {
+      "primary": { "role": "primary", "displayName": "主题主色（动态）", "canonical": "LegadoTheme.colorScheme.primary", "tonalRamp": ["runtime-resolved: Material dynamic scheme"] },
+      "surface": { "role": "neutral", "displayName": "页面/容器底（动态）", "canonical": "LegadoTheme.colorScheme.surface / surfaceContainer", "tonalRamp": ["runtime-resolved: Material dynamic scheme"] },
+      "on-surface-variant": { "role": "neutral", "displayName": "辅助文字（动态）", "canonical": "LegadoTheme.colorScheme.onSurfaceVariant", "tonalRamp": ["runtime-resolved: Material dynamic scheme"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "排版数字", "purpose": "仪表盘大数字（headlineLarge 32sp Bold）；正文字体跟随用户设置" },
+      "label": { "displayName": "图注", "purpose": "大数字下方的说明，绝不做数字上方的眉题" }
+    },
+    "shadows": [
+      { "name": "cover-ambient", "value": "shadow(6.dp, RoundedCornerShape(16.dp))", "purpose": "仅书封：营造放在桌上的实体感，页面其余部分平面分层" }
+    ],
+    "motion": [
+      { "name": "rule-progress", "value": "animateFloatAsState (Compose default)", "purpose": "细规则线进度入场，一次性、不散射" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Hairline Rule",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "2dp 全宽细规则线：分隔与进度的签名元素，替代卡片与进度环。",
+      "html": "<div class=\"ds-hairline\"><div class=\"ds-hairline-fill\"></div></div>",
+      "css": ".ds-hairline { height: 2px; width: 100%; background: rgba(128,128,128,0.10); } .ds-hairline-fill { height: 2px; width: 62%; background: var(--ds-primary, #6750a4); }"
+    },
+    {
+      "name": "Glass Card",
+      "kind": "card",
+      "refersTo": null,
+      "description": "16dp 圆角、tonal 平面、透明度随用户设置的容器卡。",
+      "html": "<div class=\"ds-glass-card\">WebDAV 备份</div>",
+      "css": ".ds-glass-card { background: var(--ds-surface-container, #f3edf7); color: var(--ds-on-surface, #1d1b20); border-radius: 16px; padding: 12px 14px; opacity: 0.92; }"
+    },
+    {
+      "name": "Editorial Stat",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "大数字在上、图注在下的无容器数据槽，槽间以 1dp 竖规则线分隔。",
+      "html": "<div class=\"ds-stat\"><div class=\"ds-stat-figure\">128 <span>本</span></div><div class=\"ds-stat-label\">累计阅读</div></div>",
+      "css": ".ds-stat-figure { font-size: 32px; font-weight: 700; } .ds-stat-figure span { font-size: 12px; font-weight: 400; opacity: 0.6; margin-left: 4px; vertical-align: baseline; } .ds-stat-label { font-size: 13px; opacity: 0.6; margin-top: 4px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "今日阅读头版",
+    "overview": "首页仪表盘是「今日阅读头版」：书封与排版数字是头版主角，分隔与进度用细规则线而非容器卡，工具功能退到页脚。整体仍是 Material Design 3 阅读器，品牌经由主题化表达（动态取色、用户可换字体、圆角可覆盖）。",
+    "keyCharacteristics": [
+      "无容器的编辑排版块 + 大号排版数字",
+      "全宽 2dp 细规则线承担分隔与进度（签名动作）",
+      "单层卡片，禁止卡片套卡片",
+      "主色只承担进度、强调与选中，不铺底"
+    ],
+    "rules": [
+      { "name": "The One Voice Rule", "body": "主色在首屏占比极小：只出现在规则线进度、百分比文本和 tonal 按钮上，其余一律中性。", "section": "colors" },
+      { "name": "The Label-Above Rule", "body": "统计卡内所有标签统一放数值上方（用户指定），皆为 labelMedium 灰阶。", "section": "typography" }
+    ],
+    "dos": [
+      "Do 颜色全部经 LegadoTheme.colorScheme 角色取用；图标全部 AppSymbols/AppIcons（Lucide，2px 描边）。",
+      "Do 分隔与进度优先用 2dp 细规则线；数据用「大数字 + 下方图注」。"
+    ],
+    "donts": [
+      "Don't 卡片套卡片；同一屏不要出现「图标 + 标题」的工具卡阵列。",
+      "Don't 新增 androidx.compose.material.icons 调用；Lucide 无实心变体，不为强调引入 fill。",
+      "Don't 写死色值或给文本用纯灰；不做发光进度条、进度环等装饰化数据图形。"
+    ]
+  }
+}
