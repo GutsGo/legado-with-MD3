@@ -34,6 +34,16 @@ fun String?.isUri(): Boolean {
     return this.startsWith("file://", true) || isContentScheme()
 }
 
+/**
+ * 本地文件引用 → 绝对路径。
+ *
+ * 字体、背景图这类资源有两套存法：`file://` uri（文件选择器与 `Uri.fromFile` 给的）
+ * 和裸绝对路径（应用内导入的目标路径）。用 `File(reference)` 直接判存会漏掉前者——
+ * `File("file:///a/b.ttf")` 不是文件，读起来像是"文件不存在"。
+ */
+fun String.toLocalPath(): String =
+    if (startsWith("file://", ignoreCase = true)) toUri().path ?: this else this
+
 fun String?.isAbsUrl() =
     this?.let {
         it.startsWith("http://", true) || it.startsWith("https://", true)
