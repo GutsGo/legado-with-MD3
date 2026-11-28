@@ -722,8 +722,6 @@ fun BookItem(
     titleCenter: Boolean = true,
     titleMaxLines: Int = 2,
     coverShadow: Boolean = false,
-    isSearchMode: Boolean = false,
-    searchKey: String = "",
     /** 选择模式：系列卡被拆成单本，封面左下角补一个系列归属标签 */
     isEditMode: Boolean = false,
     /** 私密书籍且尚未解锁：只渲染模糊封面与占位内容，不渲染任何真实文字 */
@@ -803,15 +801,6 @@ fun BookItem(
     } else {
         null
     }
-    val matchedSourceLabel = if (
-        isSearchMode &&
-        searchKey.isNotBlank() &&
-        book.originName.contains(searchKey, ignoreCase = true)
-    ) {
-        book.originName
-    } else {
-        null
-    }
     // 系列归属标签只在选择模式补：普通态由系列卡本身表达归属，
     // 单本左下角仍留给来源/类型，避免和原有信息抢位置
     val seriesLabel = if (isEditMode) {
@@ -844,7 +833,7 @@ fun BookItem(
                 leftBottomText = if (locked) {
                     null
                 } else {
-                    matchedSourceLabel ?: seriesLabel ?: bookTypeLabel
+                    seriesLabel ?: bookTypeLabel
                 },
                 showLoadingPlaceholder = true,
                 // 模糊与"已隐藏"叠加层都交给封面组件在**共享元素节点内部**渲染。
@@ -872,7 +861,6 @@ fun BookItem(
         if (isUpdating) stringResource(R.string.loading) else null,
         book.durChapterTitle,
         book.latestChapterTitle,
-        matchedSourceLabel,
         bookTypeLabel,
     )
 

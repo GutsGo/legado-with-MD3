@@ -2229,8 +2229,6 @@ fun BookshelfPage(
                         titleCenter = bookItemTitleCenter,
                         titleMaxLines = bookItemTitleMaxLines,
                         coverShadow = bookItemCoverShadow,
-                        isSearchMode = uiState.isSearch,
-                        searchKey = uiState.searchKey,
                         isEditMode = uiState.isEditMode,
                         sharedTransitionScope = sharedTransitionScope,
                         animatedVisibilityScope = animatedVisibilityScope,

@@ -1,6 +1,7 @@
 package io.legado.app.ui.main.bookshelf
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -42,12 +43,17 @@ class BookshelfTagDisplayTest {
     }
 
     @Test
-    fun `hiding every tag does not remove search metadata`() {
+    fun `hiding every tag keeps name and author searchable`() {
         val item = book.toUiItem()
         assertTrue(item.book.getDisplayTags(false, false, false).isEmpty())
-        assertTrue(item.matches("待看"))
-        assertTrue(item.matches("仙侠"))
-        assertTrue(item.matches("120万字"))
+        // 搜索只匹配书名与作者名；标签、分类、字数、来源名不再参与匹配，
+        // 否则分类词/字数区间会带出大量与搜索词无关的书
+        assertTrue(item.matches("书名"))
+        assertTrue(item.matches("作者"))
+        assertFalse(item.matches("待看"))
+        assertFalse(item.matches("仙侠"))
+        assertFalse(item.matches("120万字"))
+        assertFalse(item.matches("书源"))
     }
 
     @Test

@@ -59,7 +59,7 @@ data class BookShelfItem(
 
     fun getUnreadChapterNum() = max(totalChapterNum - durChapterIndex - 1, 0)
 
-    /** 仅筛选展示内容；搜索仍使用包含全部来源的 [BookUiItem.displayTags]。 */
+    /** 仅筛选展示内容；搜索只匹配书名与作者，见 [BookUiItem.matches]。 */
     fun getDisplayTags(
         showCustomTags: Boolean = true,
         showSourceTags: Boolean = true,
@@ -110,11 +110,15 @@ data class BookUiItem(
     val displayTags: ImmutableList<String>,
     val isPrivate: Boolean = false
 ) {
+    /**
+     * 书架搜索只匹配书名与作者名。
+     *
+     * 不再匹配来源名、分类/自定义标签和字数：分类词、字数区间这类字段
+     * 会带出大量与搜索词无关的书。
+     */
     fun matches(key: String): Boolean {
         return book.name.contains(key, true) ||
-                book.author.contains(key, true) ||
-                book.originName.contains(key, true) ||
-                displayTags.any { it.contains(key, true) }
+                book.author.contains(key, true)
     }
 }
 
