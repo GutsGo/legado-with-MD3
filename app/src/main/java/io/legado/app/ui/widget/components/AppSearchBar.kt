@@ -51,13 +51,16 @@ fun AppSearchBar(
     if (isMiuix) {
         var internalExpanded by remember { mutableStateOf(expanded) }
         var internalQuery by remember { mutableStateOf(query) }
+        // 滞后回声会截断输入并销毁 IME 组合（拼音提前上屏），只有真正外部的
+        // query 变化才允许写回输入框，见 QueryEchoGuard。
+        val queryEchoGuard = remember { QueryEchoGuard() }
 
         LaunchedEffect(expanded) {
             internalExpanded = expanded
         }
 
         LaunchedEffect(query) {
-            if (query != internalQuery) {
+            if (queryEchoGuard.shouldApplyExternal(query, internalQuery)) {
                 internalQuery = query
             }
         }
@@ -69,6 +72,7 @@ fun AppSearchBar(
                     query = internalQuery,
                     onQueryChange = { newQuery ->
                         if (newQuery.isNotEmpty() || internalExpanded) {
+                            queryEchoGuard.recordPushed(newQuery)
                             internalQuery = newQuery
                             onQueryChange(newQuery)
                         }
@@ -99,6 +103,8 @@ fun AppSearchBar(
     }
     val searchBarState = rememberSearchBarState(initialValue = initialSearchBarValue)
     val textFieldState = rememberTextFieldState(initialText = query)
+    // 同 Miuix 分支：拦截滞后回声，避免截断输入/销毁 IME 组合，见 QueryEchoGuard。
+    val queryEchoGuard = remember { QueryEchoGuard() }
     val scope = rememberCoroutineScope()
     val latestQuery by rememberUpdatedState(query)
     val latestExpanded by rememberUpdatedState(expanded)
@@ -107,7 +113,7 @@ fun AppSearchBar(
     val latestOnSearch by rememberUpdatedState(onSearch)
 
     LaunchedEffect(query) {
-        if (query != textFieldState.text.toString()) {
+        if (queryEchoGuard.shouldApplyExternal(query, textFieldState.text.toString())) {
             textFieldState.setTextAndPlaceCursorAtEnd(query)
         }
     }
@@ -117,6 +123,7 @@ fun AppSearchBar(
             .distinctUntilChanged()
             .collect { newQuery ->
                 if (newQuery != latestQuery) {
+                    queryEchoGuard.recordPushed(newQuery)
                     latestOnQueryChange(newQuery)
                 }
             }

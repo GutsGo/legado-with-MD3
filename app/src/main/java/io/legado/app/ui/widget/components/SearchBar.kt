@@ -98,6 +98,9 @@ fun SearchBar(
     }
 
     val textFieldState = rememberTextFieldState(initialText = query)
+    // 滞后回声会截断输入并销毁 IME 组合（拼音提前上屏），只有真正外部的
+    // query 变化才允许写回输入框，见 QueryEchoGuard。
+    val queryEchoGuard = remember { QueryEchoGuard() }
     val focusRequester = remember { FocusRequester() }
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -124,7 +127,7 @@ fun SearchBar(
     }
 
     LaunchedEffect(query) {
-        if (query != textFieldState.text.toString()) {
+        if (queryEchoGuard.shouldApplyExternal(query, textFieldState.text.toString())) {
             textFieldState.edit {
                 replace(0, length, query)
             }
@@ -135,6 +138,7 @@ fun SearchBar(
         snapshotFlow { textFieldState.text.toString() }
             .collect { newText ->
                 if (newText != latestQuery) {
+                    queryEchoGuard.recordPushed(newText)
                     latestOnQueryChange(newText)
                 }
             }

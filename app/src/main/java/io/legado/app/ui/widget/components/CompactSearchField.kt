@@ -12,6 +12,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -36,9 +41,22 @@ fun CompactSearchField(
     modifier: Modifier = Modifier,
 ) {
     val shape = RoundedCornerShape(10.dp)
+    // 输入文本以本地状态为准；外部 query 只处理真正的外部改写，拦截 ViewModel
+    // 往返的滞后回声，避免截断输入、销毁 IME 组合（拼音提前上屏）。见 QueryEchoGuard。
+    var text by remember { mutableStateOf(query) }
+    val queryEchoGuard = remember { QueryEchoGuard() }
+    LaunchedEffect(query) {
+        if (queryEchoGuard.shouldApplyExternal(query, text)) {
+            text = query
+        }
+    }
     BasicTextField(
-        value = query,
-        onValueChange = onQueryChange,
+        value = text,
+        onValueChange = { newText ->
+            queryEchoGuard.recordPushed(newText)
+            text = newText
+            onQueryChange(newText)
+        },
         modifier = modifier
             .height(32.dp)
             .clip(shape)
@@ -66,7 +84,7 @@ fun CompactSearchField(
                     modifier = Modifier.weight(1f),
                     contentAlignment = Alignment.CenterStart,
                 ) {
-                    if (query.isEmpty()) {
+                    if (text.isEmpty()) {
                         AppText(
                             text = placeholder,
                             style = LegadoTheme.typography.labelSmall,

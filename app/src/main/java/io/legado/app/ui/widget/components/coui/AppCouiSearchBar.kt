@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -25,6 +26,7 @@ import com.itos.coui.search.rememberCouiSearchBarState
 import io.legado.app.R
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.ThemeResolver
+import io.legado.app.ui.widget.components.QueryEchoGuard
 import timber.log.Timber
 
 // The pinned SearchBar creates its renderer internally and cannot accept a fallback renderer.
@@ -61,13 +63,20 @@ internal fun AppCouiSearchBar(
     var expanded by rememberSaveable { mutableStateOf(autoFocus) }
     var text by rememberSaveable { mutableStateOf(query) }
     var previousAutoFocus by rememberSaveable { mutableStateOf(autoFocus) }
+    // 滞后回声会截断输入并销毁 IME 组合（拼音提前上屏），只有真正外部的
+    // query 变化才允许写回输入框，见 QueryEchoGuard。
+    val queryEchoGuard = remember { QueryEchoGuard() }
     LaunchedEffect(autoFocus) {
         if (autoFocus != previousAutoFocus) {
             expanded = autoFocus
             previousAutoFocus = autoFocus
         }
     }
-    LaunchedEffect(query) { text = query }
+    LaunchedEffect(query) {
+        if (queryEchoGuard.shouldApplyExternal(query, text)) {
+            text = query
+        }
+    }
     val state = rememberCouiSearchBarState(expanded)
     val dark = LegadoTheme.isDark
     val nativeColors = CouiSearchBarDefaults.colors(dark)
@@ -95,6 +104,7 @@ internal fun AppCouiSearchBar(
                 query = text,
                 onQueryChange = { value ->
                     val needsClear = value.isEmpty() && text.isNotEmpty() && onClear != null
+                    queryEchoGuard.recordPushed(value)
                     text = value
                     if (needsClear) onClear() else onQueryChange(value)
                 },

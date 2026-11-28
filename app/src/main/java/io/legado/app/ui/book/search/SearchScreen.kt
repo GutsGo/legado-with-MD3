@@ -65,6 +65,7 @@ import io.legado.app.ui.widget.components.AppFloatingActionButton
 import io.legado.app.ui.widget.components.coui.rememberAppVerticalOverscrollEffect
 import io.legado.app.ui.widget.components.AppScaffold
 import io.legado.app.ui.widget.components.LoadMoreFooter
+import io.legado.app.ui.widget.components.QueryEchoGuard
 import io.legado.app.ui.widget.components.SearchBar
 import io.legado.app.ui.widget.components.alert.AppAlertDialog
 import io.legado.app.ui.widget.components.book.SearchBookListItem
@@ -181,8 +182,14 @@ fun SearchScreen(
             totalCount > 0 && lastVisible >= totalCount - 3
         }
     }
+    // 防抖推送的 query 绕回来会滞后 200ms 以上，直接覆盖 queryInput 会截断
+    // 正在输入的文字并销毁 IME 组合（拼音提前上屏），只有真正外部的 query
+    // 变化才允许写回，见 QueryEchoGuard。
+    val queryEchoGuard = remember { QueryEchoGuard() }
     LaunchedEffect(state.query) {
-        if (state.query != queryInput) queryInput = state.query
+        if (queryEchoGuard.shouldApplyExternal(state.query, queryInput)) {
+            queryInput = state.query
+        }
     }
     LaunchedEffect(Unit) {
         snapshotFlow { queryInput }
@@ -193,7 +200,10 @@ fun SearchScreen(
                     ignoreNextDebouncedQuery = null
                     return@collect
                 }
-                if (newQuery != latestQuery) onIntent(SearchIntent.UpdateQuery(newQuery))
+                if (newQuery != latestQuery) {
+                    queryEchoGuard.recordPushed(newQuery)
+                    onIntent(SearchIntent.UpdateQuery(newQuery))
+                }
             }
     }
     LaunchedEffect(
@@ -293,6 +303,9 @@ fun SearchScreen(
         val normalized = rawQuery.trim()
         if (normalized.isNotBlank()) {
             ignoreNextDebouncedQuery = normalized
+            // 提交也是一次对外推送：随后的 state.query 回声必须被识别，否则
+            // 提交后立刻继续输入会被旧值覆盖截断
+            queryEchoGuard.recordPushed(normalized)
             queryInput = normalized
             if (normalized != state.query) {
                 onIntent(SearchIntent.UpdateQuery(normalized))
@@ -418,6 +431,8 @@ fun SearchScreen(
                         state = state,
                         listState = suggestionsListState,
                         onUseHistory = { keyword ->
+                            // 与提交同理：历史词写回也是一次对外推送
+                            queryEchoGuard.recordPushed(keyword)
                             queryInput = keyword
                             onIntent(SearchIntent.UseHistoryKeyword(keyword))
                         },
