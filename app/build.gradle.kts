@@ -39,6 +39,21 @@ val enableAbiSplits = providers.gradleProperty("enableAbiSplits")
     .map(String::toBoolean)
     .getOrElse(true)
 
+val signingPropsFile = rootProject.file("key.properties")
+val signingProps = Properties().apply {
+    if (signingPropsFile.exists()) {
+        signingPropsFile.inputStream().use { load(it) }
+    }
+}
+val signingStoreFile = signingProps.getProperty("storeFile")?.trim()?.takeIf { it.isNotEmpty() }
+    ?: (project.findProperty("RELEASE_STORE_FILE") as String?)?.trim()?.takeIf { it.isNotEmpty() }
+val signingStorePassword = signingProps.getProperty("storePassword")?.trim()?.takeIf { it.isNotEmpty() }
+    ?: (project.findProperty("RELEASE_STORE_PASSWORD") as String?)?.trim()?.takeIf { it.isNotEmpty() }
+val signingKeyAlias = signingProps.getProperty("keyAlias")?.trim()?.takeIf { it.isNotEmpty() }
+    ?: (project.findProperty("RELEASE_KEY_ALIAS") as String?)?.trim()?.takeIf { it.isNotEmpty() }
+val signingKeyPassword = signingProps.getProperty("keyPassword")?.trim()?.takeIf { it.isNotEmpty() }
+    ?: (project.findProperty("RELEASE_KEY_PASSWORD") as String?)?.trim()?.takeIf { it.isNotEmpty() }
+
 android {
     // Compose 1.13.0-beta01 要求 compileSdk >= 37.1；Miuix 0.9.5-beta01 的 AAR 元数据进一步要求 37.2
     // （android-37.0/37.1 会被 checkAarMetadata 拒绝）。
@@ -47,12 +62,12 @@ android {
     namespace = "io.legado.app"
 
     signingConfigs {
-        if (project.hasProperty("RELEASE_STORE_FILE")) {
+        if (signingStoreFile != null) {
             create("myConfig") {
-                storeFile = file(project.property("RELEASE_STORE_FILE") as String)
-                storePassword = project.property("RELEASE_STORE_PASSWORD") as String
-                keyAlias = project.property("RELEASE_KEY_ALIAS") as String
-                keyPassword = project.property("RELEASE_KEY_PASSWORD") as String
+                storeFile = file(signingStoreFile)
+                storePassword = signingStorePassword
+                keyAlias = signingKeyAlias
+                keyPassword = signingKeyPassword
                 enableV1Signing = true
                 enableV2Signing = true
                 enableV3Signing = true
@@ -95,7 +110,7 @@ android {
 
     buildTypes {
         getByName("release") {
-            if (project.hasProperty("RELEASE_STORE_FILE")) {
+            if (signingStoreFile != null) {
                 signingConfig = signingConfigs.getByName("myConfig")
             }
             manifestPlaceholders["app_name"] = "@string/app_name"

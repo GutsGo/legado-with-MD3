@@ -31,3 +31,7 @@ replay_pid*.log
 
 # 本地测试书源，不入库
 /resource/
+
+# 本地签名配置（含密码与 keystore 路径），只放本机，不入库
+/key.properties
+*.jks
