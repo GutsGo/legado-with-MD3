@@ -1,89 +1,89 @@
 {
-  "tag_name": "3.26.31",
-  "name": "Release 3.26.31",
-  "body": "### 下载哪个包\n\n- legado-3.26.31-core-*.apk：基础包，不含本地推理运行时；云端 OCR、AI 识图/翻译可用。\n- legado-3.26.31-comic-*.apk：漫画增强版，内置本地 OCR、擦字与气泡检测，体积明显更大。\n- 原 full 版用户：产品标记已从 full 改为 comic，应用内更新不会跨包升级，请手动下载一次 comic 包，之后恢复正常更新。\n\n### 更新内容\n\n* fix(update): 更新来源与关于页链接指向 fork 仓库\n\n**Full Changelog**: https://github.com/GutsGo/legado-with-MD3/commits/3.26.31",
+  "tag_name": "4.0.1",
+  "name": "Release 4.0.1",
+  "body": "### 下载哪个包\n\n- legado-4.0.1-core-*.apk：基础包，不含本地推理运行时；云端 OCR、AI 识图/翻译可用。\n- legado-4.0.1-comic-*.apk：漫画增强版，内置本地 OCR、擦字与气泡检测，体积明显更大。\n- 原 full 版用户：产品标记已从 full 改为 comic，应用内更新不会跨包升级，请手动下载一次 comic 包，之后恢复正常更新。\n\n### 更新内容\n\n* chore(release): 更新版本至 4.0.1\n\n**Full Changelog**: https://github.com/GutsGo/legado-with-MD3/commits/4.0.1",
   "prerelease": false,
-  "created_at": "2026-11-27T14:50:06Z",
+  "created_at": "2026-11-28T05:54:25Z",
   "assets": [
     {
-      "browser_download_url": "https://github.com/GutsGo/legado-with-MD3/releases/download/3.26.31/legado-3.26.31-comic-arm64-v8a.apk",
+      "browser_download_url": "https://github.com/GutsGo/legado-with-MD3/releases/download/4.0.1/legado-4.0.1-comic-arm64-v8a.apk",
       "content_type": "application/vnd.android.package-archive",
-      "created_at": "2026-11-28T06:03:27Z",
+      "created_at": "2026-11-28T06:32:38Z",
       "download_count": 0,
-      "id": 803453051,
-      "name": "legado-3.26.31-comic-arm64-v8a.apk",
+      "id": 803526140,
+      "name": "legado-4.0.1-comic-arm64-v8a.apk",
       "state": "uploaded",
-      "url": "https://api.github.com/repos/GutsGo/legado-with-MD3/releases/assets/803453051"
+      "url": "https://api.github.com/repos/GutsGo/legado-with-MD3/releases/assets/803526140"
     },
     {
-      "browser_download_url": "https://github.com/GutsGo/legado-with-MD3/releases/download/3.26.31/legado-3.26.31-comic-armeabi-v7a.apk",
+      "browser_download_url": "https://github.com/GutsGo/legado-with-MD3/releases/download/4.0.1/legado-4.0.1-comic-armeabi-v7a.apk",
       "content_type": "application/vnd.android.package-archive",
-      "created_at": "2026-11-28T06:03:27Z",
+      "created_at": "2026-11-28T06:32:38Z",
       "download_count": 0,
-      "id": 803453049,
-      "name": "legado-3.26.31-comic-armeabi-v7a.apk",
+      "id": 803526138,
+      "name": "legado-4.0.1-comic-armeabi-v7a.apk",
       "state": "uploaded",
-      "url": "https://api.github.com/repos/GutsGo/legado-with-MD3/releases/assets/803453049"
+      "url": "https://api.github.com/repos/GutsGo/legado-with-MD3/releases/assets/803526138"
     },
     {
-      "browser_download_url": "https://github.com/GutsGo/legado-with-MD3/releases/download/3.26.31/legado-3.26.31-comic-universal.apk",
+      "browser_download_url": "https://github.com/GutsGo/legado-with-MD3/releases/download/4.0.1/legado-4.0.1-comic-universal.apk",
       "content_type": "application/vnd.android.package-archive",
-      "created_at": "2026-11-28T06:03:27Z",
+      "created_at": "2026-11-28T06:32:38Z",
       "download_count": 0,
-      "id": 803453053,
-      "name": "legado-3.26.31-comic-universal.apk",
+      "id": 803526147,
+      "name": "legado-4.0.1-comic-universal.apk",
       "state": "uploaded",
-      "url": "https://api.github.com/repos/GutsGo/legado-with-MD3/releases/assets/803453053"
+      "url": "https://api.github.com/repos/GutsGo/legado-with-MD3/releases/assets/803526147"
     },
     {
-      "browser_download_url": "https://github.com/GutsGo/legado-with-MD3/releases/download/3.26.31/legado-3.26.31-core-arm64-v8a.apk",
+      "browser_download_url": "https://github.com/GutsGo/legado-with-MD3/releases/download/4.0.1/legado-4.0.1-core-arm64-v8a.apk",
       "content_type": "application/vnd.android.package-archive",
-      "created_at": "2026-11-28T06:03:27Z",
+      "created_at": "2026-11-28T06:32:38Z",
       "download_count": 0,
-      "id": 803453052,
-      "name": "legado-3.26.31-core-arm64-v8a.apk",
+      "id": 803526144,
+      "name": "legado-4.0.1-core-arm64-v8a.apk",
       "state": "uploaded",
-      "url": "https://api.github.com/repos/GutsGo/legado-with-MD3/releases/assets/803453052"
+      "url": "https://api.github.com/repos/GutsGo/legado-with-MD3/releases/assets/803526144"
     },
     {
-      "browser_download_url": "https://github.com/GutsGo/legado-with-MD3/releases/download/3.26.31/legado-3.26.31-core-armeabi-v7a.apk",
+      "browser_download_url": "https://github.com/GutsGo/legado-with-MD3/releases/download/4.0.1/legado-4.0.1-core-armeabi-v7a.apk",
       "content_type": "application/vnd.android.package-archive",
-      "created_at": "2026-11-28T06:03:27Z",
+      "created_at": "2026-11-28T06:32:38Z",
       "download_count": 0,
-      "id": 803453045,
-      "name": "legado-3.26.31-core-armeabi-v7a.apk",
+      "id": 803526142,
+      "name": "legado-4.0.1-core-armeabi-v7a.apk",
       "state": "uploaded",
-      "url": "https://api.github.com/repos/GutsGo/legado-with-MD3/releases/assets/803453045"
+      "url": "https://api.github.com/repos/GutsGo/legado-with-MD3/releases/assets/803526142"
     },
     {
-      "browser_download_url": "https://github.com/GutsGo/legado-with-MD3/releases/download/3.26.31/legado-3.26.31-core-universal.apk",
+      "browser_download_url": "https://github.com/GutsGo/legado-with-MD3/releases/download/4.0.1/legado-4.0.1-core-universal.apk",
       "content_type": "application/vnd.android.package-archive",
-      "created_at": "2026-11-28T06:03:27Z",
+      "created_at": "2026-11-28T06:32:38Z",
       "download_count": 0,
-      "id": 803453046,
-      "name": "legado-3.26.31-core-universal.apk",
+      "id": 803526143,
+      "name": "legado-4.0.1-core-universal.apk",
       "state": "uploaded",
-      "url": "https://api.github.com/repos/GutsGo/legado-with-MD3/releases/assets/803453046"
+      "url": "https://api.github.com/repos/GutsGo/legado-with-MD3/releases/assets/803526143"
     },
     {
-      "browser_download_url": "https://github.com/GutsGo/legado-with-MD3/releases/download/3.26.31/mapping-comic.txt",
+      "browser_download_url": "https://github.com/GutsGo/legado-with-MD3/releases/download/4.0.1/mapping-comic.txt",
       "content_type": "text/plain",
-      "created_at": "2026-11-28T06:03:27Z",
+      "created_at": "2026-11-28T06:32:38Z",
       "download_count": 0,
-      "id": 803453055,
+      "id": 803526139,
       "name": "mapping-comic.txt",
       "state": "uploaded",
-      "url": "https://api.github.com/repos/GutsGo/legado-with-MD3/releases/assets/803453055"
+      "url": "https://api.github.com/repos/GutsGo/legado-with-MD3/releases/assets/803526139"
     },
     {
-      "browser_download_url": "https://github.com/GutsGo/legado-with-MD3/releases/download/3.26.31/mapping-core.txt",
+      "browser_download_url": "https://github.com/GutsGo/legado-with-MD3/releases/download/4.0.1/mapping-core.txt",
       "content_type": "text/plain",
-      "created_at": "2026-11-28T06:03:27Z",
+      "created_at": "2026-11-28T06:32:38Z",
       "download_count": 0,
-      "id": 803453054,
+      "id": 803526141,
       "name": "mapping-core.txt",
       "state": "uploaded",
-      "url": "https://api.github.com/repos/GutsGo/legado-with-MD3/releases/assets/803453054"
+      "url": "https://api.github.com/repos/GutsGo/legado-with-MD3/releases/assets/803526141"
     }
   ]
 }
